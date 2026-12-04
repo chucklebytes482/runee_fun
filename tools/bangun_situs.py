@@ -23,6 +23,7 @@ import re
 import shutil
 import sys
 import tempfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
@@ -90,6 +91,48 @@ def cari_apk(rilis, repo, suffix):
         if aset.get("name") == harapan:
             return aset["browser_download_url"]
     return None
+
+
+WIB = timezone(timedelta(hours=7))
+BULAN_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
+            "Agustus", "September", "Oktober", "November", "Desember"]
+BULAN_EN = ["January", "February", "March", "April", "May", "June", "July",
+            "August", "September", "October", "November", "December"]
+
+# Istilah teknis yang dilarang di panduan pengguna (stddev/08-situs.md §8).
+# Dipindai pada sumber markdown panduan; satu cocok = situs tidak dibangun.
+ISTILAH_TERLARANG = [
+    r"SHA-?1", r"SHA-?256", r"MD5", r"checksums?", r"CHECKSUMS\.txt",
+    r"hash", r"digest", r"sertifikat", r"sidik\s+jari", r"fingerprint",
+    r"CERT_FINGERPRINT", r"signature", r"apksigner", r"keystore",
+    r"ABI", r"arm64(-v8a)?", r"minSdk", r"targetSdk", r"versionCode",
+    r"applicationId", r"AAB", r"Gradle", r"APK", r"commit", r"Git",
+    r"cocokkan",
+]
+POLA_TERLARANG = re.compile(
+    r"(?<![\w-])(" + "|".join(ISTILAH_TERLARANG) + r")(?![\w-])", re.IGNORECASE)
+
+
+class PanduanTerlarang(RuntimeError):
+    pass
+
+
+def periksa_istilah(repo, bahasa, teks):
+    """Gagal bila panduan memuat istilah teknis yang dilarang untuk pengguna."""
+    temuan = sorted({m.group(0) for m in POLA_TERLARANG.finditer(teks)})
+    if temuan:
+        raise PanduanTerlarang(
+            f"{repo} docs/panduan.{bahasa}.md memuat istilah terlarang: {', '.join(temuan)}")
+
+
+def format_rilis(published_at, bahasa):
+    """Tanggal dan jam rilis dalam WIB, mengikuti bahasa halaman. Kosong bila tidak ada."""
+    if not published_at:
+        return ""
+    waktu = datetime.fromisoformat(published_at.replace("Z", "+00:00")).astimezone(WIB)
+    if bahasa == "id":
+        return f"{waktu.day} {BULAN_ID[waktu.month - 1]} {waktu.year}, {waktu:%H.%M} WIB"
+    return f"{waktu.day} {BULAN_EN[waktu.month - 1]} {waktu.year}, {waktu:%H:%M} WIB"
 
 
 CSS = """
@@ -201,6 +244,10 @@ def bangun_halaman_app(app, out_dir):
     tombol_id = f'<a class="tombol" href="{html.escape(app["apk"])}">Unduh APK</a>'
     tombol_en = f'<a class="tombol" href="{html.escape(app["apk"])}">Download APK</a>'
     versi = html.escape(rel.get("tag_name", ""))
+    waktu_id = format_rilis(rel.get("published_at"), "id")
+    waktu_en = format_rilis(rel.get("published_at"), "en")
+    sep_id = f" · {waktu_id}" if waktu_id else ""
+    sep_en = f" · {waktu_en}" if waktu_en else ""
     kepala = (
         '<div class="kepala">'
         f'<img src="ikon.png" alt="">'
@@ -210,7 +257,7 @@ def bangun_halaman_app(app, out_dir):
     )
     unduh = (
         f'<p>{dua_bahasa(tombol_id, tombol_en, "span")}</p>'
-        f'<p class="ringkas">{dua_bahasa(f"Versi {versi}", f"Version {versi}", "span")}</p>'
+        f'<p class="ringkas">{dua_bahasa(f"Versi {versi}{sep_id}", f"Version {versi}{sep_en}", "span")}</p>'
     )
     panduan = (
         '<div class="panduan">'
@@ -270,6 +317,9 @@ def kumpulkan(client, owner, repo, suffix):
         if b is None:
             return None, f"docs/panduan.{lang}.md tidak ada"
         docs[lang] = b.decode("utf-8")
+
+    for lang in ("id", "en"):
+        periksa_istilah(repo, lang, docs[lang])
 
     meta_id, isi_id = pisah_front_matter(docs["id"])
     meta_en, isi_en = pisah_front_matter(docs["en"])
