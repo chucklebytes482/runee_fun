@@ -1,9 +1,78 @@
 <!doctype html>
-<html lang="id">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>runee.fun</title><link rel="icon" type="image/png" href="logo-repo.png"></head>
-<body style="font-family:sans-serif;max-width:640px;margin:48px auto;padding:0 16px">
-<img src="logo-repo.png" alt="repo" width="64" height="64">
-<h1>runee.fun</h1>
-<p><a href="privacy.html">Kebijakan privasi</a></p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>runee.fun</title>
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:Roboto;font-weight:400;src:url(.//brand/fonts/roboto_regular.ttf) format("truetype")}
+@font-face{font-family:Roboto;font-weight:500;src:url(.//brand/fonts/roboto_medium.ttf) format("truetype")}
+:root{--primary:#4285F4;--bg:#FFFFFF;--surface:#FFFFFF;--surface-v:#F1F3F4;
+--outline:#DADCE0;--text:#202124;--text2:#5F6368;--mono:"Roboto Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--primary:#8AB4F8;--bg:#202124;--surface:#292A2D;
+--surface-v:#3C4043;--outline:#5F6368;--text:#E8EAED;--text2:#9AA0A6}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);
+line-height:1.6;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:48px 20px 64px}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.kepala{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.kepala img{width:64px;height:64px;border-radius:14px}
+.merek{display:flex;align-items:center;gap:10px;margin-bottom:32px;color:var(--text);text-decoration:none}
+.merek:hover{text-decoration:none}
+.merek img.lockup{height:40px;width:auto}
+.merek img.ikon-merek{display:none;width:32px;height:32px;border-radius:8px}
+.merek b{display:none;font-weight:500;font-size:20px}
+@media (prefers-color-scheme:dark){
+ .merek img.lockup{display:none}
+ .merek img.ikon-merek,.merek b{display:block}
+ .merek b .t{color:#8AB4F8}}
+h1{font-size:28px;font-weight:400;line-height:36px;margin:0}
+h2{font-size:22px;font-weight:400;margin:32px 0 8px}
+h3{font-size:16px;font-weight:500;margin:24px 0 8px}
+.ringkas{color:var(--text2);margin:4px 0 0}
+.tombol{display:inline-block;background:var(--primary);color:#fff;padding:10px 24px;
+border-radius:20px;font-weight:500;font-size:14px;margin:8px 0 0}
+.tombol:hover{text-decoration:none;filter:brightness(1.05)}
+.tombol.sekunder{background:transparent;color:var(--primary);border:1px solid var(--outline)}
+.kartu{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid var(--outline);
+border-radius:12px;margin:12px 0;color:var(--text)}
+.kartu:hover{text-decoration:none;background:var(--surface-v)}
+.kartu img{width:48px;height:48px;border-radius:10px;flex:none}
+.kartu strong{display:block;font-weight:500;font-size:16px}
+.kartu span{color:var(--text2);font-size:14px}
+.panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
+.panduan img{max-width:100%;height:auto}
+pre,code{font-family:var(--mono);font-size:13px}
+pre{background:var(--surface-v);padding:12px;border-radius:8px;overflow:auto}
+code{background:var(--surface-v);padding:1px 4px;border-radius:4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{border-bottom:1px solid var(--outline);padding:8px;text-align:left;vertical-align:top}
+blockquote{margin:12px 0;padding:4px 16px;border-left:3px solid var(--primary);color:var(--text2)}
+footer{margin-top:48px;color:var(--text2);font-size:12px}
+/* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
+html:not([data-l="id"]) .l-id{display:none!important}
+html[data-l="id"] .l-en{display:none!important}
+</style>
+<link rel="icon" type="image/png" href="./brand/icon-512.png">
+<script>
+(function(){
+  var id=(navigator.language||'').toLowerCase().indexOf('id')===0;
+  document.documentElement.setAttribute('data-l',id?'id':'en');
+  document.documentElement.lang=id?'id':'en';
+})();
+</script>
+
+</head>
+<body>
+<main>
+<a class="merek" href="./"><img class="lockup" src=".//brand/lockup-runee.png" alt="runee.fun"><img class="ikon-merek" src=".//brand/icon-512.png" alt=""><b>runee<span class="t">.fun</span></b></a>
+<div class="kepala"><div><h1>runee.fun</h1></div></div><a class="kartu" href="runeesync/"><img src="runeesync/ikon.png" alt=""><div><strong>RuneeSync</strong><span><span class="l-id" lang="id">Sinkron folder perangkat dengan GitHub dan Google Drive.</span><span class="l-en" lang="en">Sync device folders with GitHub and Google Drive.</span></span></div></a><p class="ringkas"><span class="l-id" lang="id">Kebijakan privasi: </span><span class="l-en" lang="en">Privacy policy: </span><a href="privacy.html">privacy.html</a></p>
+<footer>runee.fun</footer>
+</main>
 </body>
 </html>

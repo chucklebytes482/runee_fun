@@ -41,6 +41,13 @@ def gh_headers(accept="application/vnd.github+json"):
     return h
 
 
+def salin(src, dst):
+    """Salin berkas, lewati bila sumber dan tujuan sama (saat membangun di repo)."""
+    if Path(src).resolve() == Path(dst).resolve():
+        return
+    shutil.copy2(src, dst)
+
+
 def ambil_json(client, url):
     r = client.get(url, headers=gh_headers())
     if r.status_code == 404:
@@ -304,6 +311,8 @@ def bangun(out_dir: Path):
             print(f"OK     {repo}: {app['rilis'].get('tag_name')} -> /{app['slug']}/")
             apps.append(app)
 
+    if not apps:
+        return apps  # jangan menimpa situs bila tidak ada aplikasi
     apps.sort(key=lambda a: (a["urutan"], a["slug"]))
     out_dir.mkdir(parents=True, exist_ok=True)
     for app in apps:
@@ -314,13 +323,13 @@ def bangun(out_dir: Path):
     brand = out_dir / "brand"
     (brand / "fonts").mkdir(parents=True, exist_ok=True)
     for f in ("roboto_regular.ttf", "roboto_medium.ttf"):
-        shutil.copy2(ROOT / "brand" / "fonts" / f, brand / "fonts" / f)
+        salin(ROOT / "brand" / "fonts" / f, brand / "fonts" / f)
     for f in ("lockup-runee.png", "icon-512.png"):
-        shutil.copy2(ROOT / "brand" / "assets" / f, brand / f)
+        salin(ROOT / "brand" / "assets" / f, brand / f)
     for berkas in ("privacy.html", "CNAME"):
         src = ROOT / berkas
         if src.exists():
-            shutil.copy2(src, out_dir / berkas)
+            salin(src, out_dir / berkas)
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     return apps
 
@@ -366,6 +375,9 @@ def main():
 
     out = Path(args.keluar) if args.keluar else ROOT
     apps = bangun(out)
+    if not apps:
+        print("GAGAL: tidak ada aplikasi yang punya rilis; situs tidak diubah.")
+        sys.exit(1)
     print(f"Selesai: {len(apps)} aplikasi di {out}")
 
 

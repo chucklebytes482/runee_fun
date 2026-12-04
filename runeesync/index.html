@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RuneeSync — runee.fun</title>
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:Roboto;font-weight:400;src:url(..//brand/fonts/roboto_regular.ttf) format("truetype")}
+@font-face{font-family:Roboto;font-weight:500;src:url(..//brand/fonts/roboto_medium.ttf) format("truetype")}
+:root{--primary:#4285F4;--bg:#FFFFFF;--surface:#FFFFFF;--surface-v:#F1F3F4;
+--outline:#DADCE0;--text:#202124;--text2:#5F6368;--mono:"Roboto Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--primary:#8AB4F8;--bg:#202124;--surface:#292A2D;
+--surface-v:#3C4043;--outline:#5F6368;--text:#E8EAED;--text2:#9AA0A6}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);
+line-height:1.6;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:48px 20px 64px}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.kepala{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.kepala img{width:64px;height:64px;border-radius:14px}
+.merek{display:flex;align-items:center;gap:10px;margin-bottom:32px;color:var(--text);text-decoration:none}
+.merek:hover{text-decoration:none}
+.merek img.lockup{height:40px;width:auto}
+.merek img.ikon-merek{display:none;width:32px;height:32px;border-radius:8px}
+.merek b{display:none;font-weight:500;font-size:20px}
+@media (prefers-color-scheme:dark){
+ .merek img.lockup{display:none}
+ .merek img.ikon-merek,.merek b{display:block}
+ .merek b .t{color:#8AB4F8}}
+h1{font-size:28px;font-weight:400;line-height:36px;margin:0}
+h2{font-size:22px;font-weight:400;margin:32px 0 8px}
+h3{font-size:16px;font-weight:500;margin:24px 0 8px}
+.ringkas{color:var(--text2);margin:4px 0 0}
+.tombol{display:inline-block;background:var(--primary);color:#fff;padding:10px 24px;
+border-radius:20px;font-weight:500;font-size:14px;margin:8px 0 0}
+.tombol:hover{text-decoration:none;filter:brightness(1.05)}
+.tombol.sekunder{background:transparent;color:var(--primary);border:1px solid var(--outline)}
+.kartu{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid var(--outline);
+border-radius:12px;margin:12px 0;color:var(--text)}
+.kartu:hover{text-decoration:none;background:var(--surface-v)}
+.kartu img{width:48px;height:48px;border-radius:10px;flex:none}
+.kartu strong{display:block;font-weight:500;font-size:16px}
+.kartu span{color:var(--text2);font-size:14px}
+.panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
+.panduan img{max-width:100%;height:auto}
+pre,code{font-family:var(--mono);font-size:13px}
+pre{background:var(--surface-v);padding:12px;border-radius:8px;overflow:auto}
+code{background:var(--surface-v);padding:1px 4px;border-radius:4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{border-bottom:1px solid var(--outline);padding:8px;text-align:left;vertical-align:top}
+blockquote{margin:12px 0;padding:4px 16px;border-left:3px solid var(--primary);color:var(--text2)}
+footer{margin-top:48px;color:var(--text2);font-size:12px}
+/* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
+html:not([data-l="id"]) .l-id{display:none!important}
+html[data-l="id"] .l-en{display:none!important}
+</style>
+<link rel="icon" type="image/png" href="../brand/icon-512.png">
+<script>
+(function(){
+  var id=(navigator.language||'').toLowerCase().indexOf('id')===0;
+  document.documentElement.setAttribute('data-l',id?'id':'en');
+  document.documentElement.lang=id?'id':'en';
+})();
+</script>
+
+</head>
+<body>
+<main>
+<a class="merek" href="../"><img class="lockup" src="..//brand/lockup-runee.png" alt="runee.fun"><img class="ikon-merek" src="..//brand/icon-512.png" alt=""><b>runee<span class="t">.fun</span></b></a>
+<div class="kepala"><img src="ikon.png" alt=""><div><h1>RuneeSync</h1><p class="ringkas"><span class="l-id" lang="id">Sinkron folder perangkat dengan GitHub dan Google Drive.</span><span class="l-en" lang="en">Sync device folders with GitHub and Google Drive.</span></p></div></div><p><span class="l-id" lang="id"><a class="tombol" href="https://github.com/chucklebytes482/RuneeSync/releases/download/v1.0.5/runeesync-latest-arm64-v8a.apk">Unduh APK</a></span><span class="l-en" lang="en"><a class="tombol" href="https://github.com/chucklebytes482/RuneeSync/releases/download/v1.0.5/runeesync-latest-arm64-v8a.apk">Download APK</a></span></p><p class="ringkas"><span class="l-id" lang="id">Versi v1.0.5</span><span class="l-en" lang="en">Version v1.0.5</span></p><div class="panduan"><div class="l-id" lang="id"><h2>Pasang</h2>
+<ol>
+<li>Unduh APK dengan tombol unduh di halaman ini.</li>
+<li>Cocokkan SHA-256 APK dengan <code>CHECKSUMS.txt</code> dan sertifikat dengan <code>CERT_FINGERPRINT.txt</code> dari halaman rilis.</li>
+<li>Buka APK di perangkat Android 8 ke atas. Izinkan pemasangan dari sumber ini bila diminta.</li>
+</ol>
+<h2>Pakai</h2>
+<ol>
+<li>Tambahkan akun GitHub. Buat fine-grained PAT dengan akses Contents ke repositori yang ingin dipakai. Akses tulis diperlukan untuk mengubah berkas.</li>
+<li>Atau sambungkan Google Drive.</li>
+<li>Pilih folder di perangkat, lalu sinkron ke repositori atau Drive. Gunakan "Sinkron sekarang" untuk sekali jalan.</li>
+<li>Aktifkan jadwal per folder bila ingin sinkron otomatis.</li>
+<li>Gunakan "Mirror" untuk menyamakan folder Drive dengan perangkat. Item yang tidak ada di perangkat dipindahkan ke Sampah Drive.</li>
+</ol>
+<h2>Izin</h2>
+<ul>
+<li>Internet: untuk menghubungi GitHub dan Google Drive.</li>
+<li>Akses semua berkas: untuk membaca dan menulis folder yang kamu pilih di perangkat. Aplikasi hanya memakai folder yang kamu tambahkan.</li>
+</ul>
+<h2>Masalah umum</h2>
+<ul>
+<li>Tidak ada koneksi: periksa internet. Daftar tersimpan tetap bisa dibaca.</li>
+<li>PAT tidak valid: buat PAT baru, lalu tambahkan akun lagi.</li>
+<li>Folder tidak bisa dibaca: berikan akses semua berkas di Pengaturan Android, lalu pilih ulang folder.</li>
+<li>Hapus berkas di GitHub: berkas dihapus lewat commit di cabang itu. Riwayat tetap ada di Git.</li>
+</ul></div><div class="l-en" lang="en"><h2>Install</h2>
+<ol>
+<li>Download the APK with the download button on this page.</li>
+<li>Check the APK's SHA-256 against <code>CHECKSUMS.txt</code> and the certificate against <code>CERT_FINGERPRINT.txt</code> from the release page.</li>
+<li>Open the APK on Android 8 or newer. Allow installs from this source if asked.</li>
+</ol>
+<h2>Use</h2>
+<ol>
+<li>Add a GitHub account. Create a fine-grained PAT with Contents access to the repositories you want. Write access is needed to change files.</li>
+<li>Or connect Google Drive.</li>
+<li>Pick a device folder, then sync it to a repository or Drive. Use "Sync now" for a one-time run.</li>
+<li>Turn on the schedule per folder if you want automatic sync.</li>
+<li>Use "Mirror" to match a Drive folder to the device. Items missing on the device are moved to Drive Trash.</li>
+</ol>
+<h2>Permissions</h2>
+<ul>
+<li>Internet: to reach GitHub and Google Drive.</li>
+<li>All files access: to read and write the device folders you add. The app only uses folders you add.</li>
+</ul>
+<h2>Common problems</h2>
+<ul>
+<li>No connection: check your internet. The saved list stays readable.</li>
+<li>PAT invalid: create a new PAT, then add the account again.</li>
+<li>Folder can't be read: grant All files access in Android Settings, then pick the folder again.</li>
+<li>Files deleted on GitHub: they are removed by a commit on that branch. The history stays in Git.</li>
+</ul></div></div><p><a href="../"><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a></p>
+<footer>runee.fun</footer>
+</main>
+</body>
+</html>
