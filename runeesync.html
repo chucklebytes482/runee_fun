@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panduan RuneeSync - runee.fun</title>
+<link rel="icon" type="image/png" href="runeesync-icon.png">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #1b2433; line-height: 1.6; }
+  header { display: flex; align-items: center; gap: 16px; }
+  header img { width: 72px; height: 72px; border-radius: 16px; }
+  h1 { margin: 0; font-size: 1.7rem; }
+  h2 { margin-top: 32px; font-size: 1.2rem; }
+  a.btn { display: inline-block; margin-top: 12px; padding: 10px 18px; background: #0F7F78; color: #fff; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  code { background: #eef2f6; padding: 1px 6px; border-radius: 4px; }
+  footer { margin-top: 40px; font-size: 0.9rem; color: #5b6676; }
+</style>
+</head>
+<body>
+<header>
+  <img src="runeesync-icon.png" alt="Ikon RuneeSync">
+  <div>
+    <h1>RuneeSync</h1>
+    <div>Panduan pemakaian aplikasi Android</div>
+  </div>
+</header>
+
+<a class="btn" href="https://github.com/chucklebytes482/RuneeSync/releases/latest/download/runeesync-latest-arm64-v8a.apk">Unduh APK terbaru</a>
+
+<h2>Yang bisa dilakukan</h2>
+<ul>
+  <li>Menghubungkan akun Google Drive dan melihat isi folder di dalamnya.</li>
+  <li>Menghubungkan akun GitHub lewat PAT (fine-grained) dan mengelola file di cabang repo.</li>
+  <li>Mengunggah file, folder, atau ZIP, mengunduh, mengganti nama, memindahkan, dan menghapus item.</li>
+  <li>Sinkronisasi manual atau terjadwal untuk folder di perangkat.</li>
+</ul>
+
+<h2>Cara pasang</h2>
+<ol>
+  <li>Unduh APK dengan tombol di atas.</li>
+  <li>Buka file APK di ponsel. Jika diminta, izinkan pemasangan dari sumber ini.</li>
+  <li>Pasang, lalu buka RuneeSync.</li>
+</ol>
+<p>Rilis ini memakai ID paket <code>runee.fun.runeesync</code>. Ini paket baru, jadi tidak bisa menimpa aplikasi lama yang memakai ID paket lain. Pasang sebagai aplikasi baru.</p>
+
+<h2>Izin yang diperlukan</h2>
+<ul>
+  <li><strong>Akses semua file</strong>: dibutuhkan untuk membaca folder di perangkat. Aktifkan lewat Pengaturan Android, lalu Akses semua file.</li>
+  <li><strong>Penyimpanan</strong>: dibutuhkan untuk mengunduh file ke perangkat.</li>
+</ul>
+
+<h2>Cara menghubungkan akun</h2>
+<ol>
+  <li>Buka tab Accounts, lalu pilih Connect Google Drive, atau Add GitHub account.</li>
+  <li>Untuk GitHub, masukkan PAT dengan akses Contents ke repo yang dipilih. Akses tulis diperlukan jika ingin mengubah file.</li>
+  <li>Untuk memutus akun, pilih Disconnect. File lokal tidak ikut terhapus.</li>
+</ol>
+
+<h2>Catatan penting</h2>
+<ul>
+  <li>Penghapusan di Google Drive masuk ke Trash Drive. Penghapusan di GitHub dicatat sebagai commit di cabang tersebut.</li>
+  <li>Mode Mirror mencocokkan folder Drive dengan perangkat. Item Drive yang tidak ada di perangkat dipindah ke Trash.</li>
+  <li>Aplikasi butuh internet. Tanpa koneksi, daftar yang tersimpan tetap bisa dibuka.</li>
+</ul>
+
+<footer>
+  Kebijakan privasi: <a href="privacy.html">runee.fun/privacy.html</a> · Kembali ke <a href="index.html">runee.fun</a>
+</footer>
+</body>
+</html>
