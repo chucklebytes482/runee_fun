@@ -139,7 +139,7 @@ def format_rilis(published_at, bahasa):
     waktu = datetime.fromisoformat(published_at.replace("Z", "+00:00")).astimezone(WIB)
     if bahasa == "id":
         return f"{waktu.day} {BULAN_ID[waktu.month - 1]} {waktu.year}, {waktu:%H.%M} WIB"
-    return f"{waktu.day} {BULAN_EN[waktu.month - 1]} {waktu.year}, {waktu:%H:%M} WIB"
+    return f"{waktu.day} {BULAN_EN[waktu.month - 1]} {waktu.year}, {waktu:%H:%M} UTC+7"
 
 
 CSS = """
