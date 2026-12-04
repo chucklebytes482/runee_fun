@@ -1,5 +1,10 @@
 {
   "owner": "chucklebytes482",
-  "apk_suffix": "-latest-arm64-v8a.apk",
-  "repos": ["RuneeSync", "idatzi", "Petapikir"]
+  "apk_nama": "{slug}-{tag}-arm64-v8a-release.apk",
+  "apk_lama": "-latest-arm64-v8a.apk",
+  "repos": [
+    "RuneeSync",
+    "idatzi",
+    "Petapikir"
+  ]
 }

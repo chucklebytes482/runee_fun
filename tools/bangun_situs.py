@@ -84,13 +84,20 @@ def render_md(teks):
     return markdown.markdown(teks, extensions=["tables", "fenced_code", "sane_lists"])
 
 
-def cari_apk(rilis, repo, suffix):
-    """Cari aset APK rilis. Nama aset diharapkan `<repo-lower><suffix>`."""
-    harapan = repo.lower() + suffix
-    for aset in rilis.get("assets", []):
-        if aset.get("name") == harapan:
-            return aset["browser_download_url"]
-    return None
+def cari_apk(rilis, repo, cfg):
+    """Cari aset APK rilis. Nama baru `apk_nama` (stddev/08-situs.md §2), mis.
+    `keyboard-v1.1.22-arm64-v8a-release.apk`. Nama lama `<repo-lower><apk_lama>` diterima
+    selama masa transisi, sampai aplikasi berganti format."""
+    tag = rilis.get("tag_name", "")
+    harapan = [
+        cfg["apk_nama"].format(slug=repo.lower(), tag=tag),
+        repo.lower() + cfg["apk_lama"],
+    ]
+    for nama in harapan:
+        for aset in rilis.get("assets", []):
+            if aset.get("name") == nama:
+                return aset["browser_download_url"], nama
+    return None, harapan[0]
 
 
 WIB = timezone(timedelta(hours=7))
@@ -303,13 +310,13 @@ def bangun_index(apps, out_dir):
     (out_dir / "index.html").write_text(halaman("runee.fun", isi, akar=""), encoding="utf-8")
 
 
-def kumpulkan(client, owner, repo, suffix):
+def kumpulkan(client, owner, repo, cfg):
     rilis = ambil_json(client, f"{API}/repos/{owner}/{repo}/releases/latest")
     if rilis is None:
         return None, "tanpa rilis"
-    apk = cari_apk(rilis, repo, suffix)
+    apk, harapan = cari_apk(rilis, repo, cfg)
     if not apk:
-        return None, f"aset {repo.lower() + suffix} tidak ada di rilis {rilis.get('tag_name')}"
+        return None, f"aset {harapan} tidak ada di rilis {rilis.get('tag_name')}"
 
     docs = {}
     for lang in ("id", "en"):
@@ -350,11 +357,10 @@ def kumpulkan(client, owner, repo, suffix):
 def bangun(out_dir: Path):
     cfg = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
     owner = cfg["owner"]
-    suffix = cfg["apk_suffix"]
     apps = []
     with httpx.Client(timeout=30, follow_redirects=True, headers=gh_headers()) as client:
         for repo in cfg["repos"]:
-            app, status = kumpulkan(client, owner, repo, suffix)
+            app, status = kumpulkan(client, owner, repo, cfg)
             if app is None:
                 print(f"LEWAT  {repo}: {status}")
                 continue
