@@ -4,7 +4,6 @@
   "apk_lama": "-latest-arm64-v8a.apk",
   "repos": [
     "RuneeSync",
-    "idatzi",
-    "Petapikir"
+    "keyboard"
   ]
 }
