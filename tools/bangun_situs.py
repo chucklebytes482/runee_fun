@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""Bangun situs runee.fun dari repo aplikasi di GitHub.
+
+Untuk tiap repo di apps.json:
+- ambil GitHub Release terbaru; tanpa release -> dilewati (tidak tampil).
+- ambil docs/panduan.id.md dan docs/panduan.en.md dari branch main.
+- tulis <slug>/index.html, <slug>/ikon.png, dan <slug>.html (redirect).
+Lalu tulis index.html dan salin privacy.html, CNAME, .nojekyll.
+
+Pemakaian:
+  python3 tools/bangun_situs.py            # bangun ke folder repo ini
+  python3 tools/bangun_situs.py --cek      # bangun ke folder sementara, lalu cek
+  python3 tools/bangun_situs.py --keluar DIR
+Env: GH_TOKEN (opsional, menaikkan batas API).
+"""
+import argparse
+import base64
+import html
+import json
+import os
+import posixpath
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+import httpx
+import markdown
+
+ROOT = Path(__file__).resolve().parent.parent
+API = "https://api.github.com"
+
+
+def gh_headers(accept="application/vnd.github+json"):
+    h = {"Accept": accept, "X-GitHub-Api-Version": "2022-11-28",
+         "User-Agent": "runee-fun-situs"}
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        h["Authorization"] = f"Bearer {token}"
+    return h
+
+
+def ambil_json(client, url):
+    r = client.get(url, headers=gh_headers())
+    if r.status_code == 404:
+        return None
+    r.raise_for_status()
+    return r.json()
+
+
+def ambil_isi(client, owner, repo, path):
+    """Isi berkas dari branch main. Mengembalikan bytes atau None."""
+    data = ambil_json(client, f"{API}/repos/{owner}/{repo}/contents/{path}?ref=main")
+    if data is None or data.get("type") != "file":
+        return None
+    return base64.b64decode(data["content"])
+
+
+def pisah_front_matter(teks):
+    """Mengembalikan (dict, isi). Front matter sederhana: baris `kunci: nilai`."""
+    meta = {}
+    if not teks.startswith("---"):
+        return meta, teks
+    parts = teks.split("---", 2)
+    if len(parts) < 3:
+        return meta, teks
+    for baris in parts[1].splitlines():
+        if ":" in baris:
+            k, v = baris.split(":", 1)
+            meta[k.strip()] = v.strip().strip('"').strip("'")
+    return meta, parts[2].lstrip("\n")
+
+
+def render_md(teks):
+    return markdown.markdown(teks, extensions=["tables", "fenced_code", "sane_lists"])
+
+
+def cari_apk(rilis, repo, suffix):
+    """Cari aset APK rilis. Nama aset diharapkan `<repo-lower><suffix>`."""
+    harapan = repo.lower() + suffix
+    for aset in rilis.get("assets", []):
+        if aset.get("name") == harapan:
+            return aset["browser_download_url"]
+    return None
+
+
+CSS = """
+@font-face{font-family:Roboto;font-weight:400;src:url(AKAR/brand/fonts/roboto_regular.ttf) format("truetype")}
+@font-face{font-family:Roboto;font-weight:500;src:url(AKAR/brand/fonts/roboto_medium.ttf) format("truetype")}
+:root{--primary:#4285F4;--bg:#FFFFFF;--surface:#FFFFFF;--surface-v:#F1F3F4;
+--outline:#DADCE0;--text:#202124;--text2:#5F6368;--mono:"Roboto Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--primary:#8AB4F8;--bg:#202124;--surface:#292A2D;
+--surface-v:#3C4043;--outline:#5F6368;--text:#E8EAED;--text2:#9AA0A6}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);
+line-height:1.6;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:48px 20px 64px}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.kepala{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.kepala img{width:64px;height:64px;border-radius:14px}
+.merek{display:flex;align-items:center;gap:10px;margin-bottom:32px;color:var(--text);text-decoration:none}
+.merek:hover{text-decoration:none}
+.merek img.lockup{height:40px;width:auto}
+.merek img.ikon-merek{display:none;width:32px;height:32px;border-radius:8px}
+.merek b{display:none;font-weight:500;font-size:20px}
+@media (prefers-color-scheme:dark){
+ .merek img.lockup{display:none}
+ .merek img.ikon-merek,.merek b{display:block}
+ .merek b .t{color:#8AB4F8}}
+h1{font-size:28px;font-weight:400;line-height:36px;margin:0}
+h2{font-size:22px;font-weight:400;margin:32px 0 8px}
+h3{font-size:16px;font-weight:500;margin:24px 0 8px}
+.ringkas{color:var(--text2);margin:4px 0 0}
+.tombol{display:inline-block;background:var(--primary);color:#fff;padding:10px 24px;
+border-radius:20px;font-weight:500;font-size:14px;margin:8px 0 0}
+.tombol:hover{text-decoration:none;filter:brightness(1.05)}
+.tombol.sekunder{background:transparent;color:var(--primary);border:1px solid var(--outline)}
+.kartu{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid var(--outline);
+border-radius:12px;margin:12px 0;color:var(--text)}
+.kartu:hover{text-decoration:none;background:var(--surface-v)}
+.kartu img{width:48px;height:48px;border-radius:10px;flex:none}
+.kartu strong{display:block;font-weight:500;font-size:16px}
+.kartu span{color:var(--text2);font-size:14px}
+.panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
+.panduan img{max-width:100%;height:auto}
+pre,code{font-family:var(--mono);font-size:13px}
+pre{background:var(--surface-v);padding:12px;border-radius:8px;overflow:auto}
+code{background:var(--surface-v);padding:1px 4px;border-radius:4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{border-bottom:1px solid var(--outline);padding:8px;text-align:left;vertical-align:top}
+blockquote{margin:12px 0;padding:4px 16px;border-left:3px solid var(--primary);color:var(--text2)}
+footer{margin-top:48px;color:var(--text2);font-size:12px}
+/* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
+html:not([data-l="id"]) .l-id{display:none!important}
+html[data-l="id"] .l-en{display:none!important}
+"""
+
+JS = """
+(function(){
+  var id=(navigator.language||'').toLowerCase().indexOf('id')===0;
+  document.documentElement.setAttribute('data-l',id?'id':'en');
+  document.documentElement.lang=id?'id':'en';
+})();
+"""
+
+
+def dua_bahasa(id_html, en_html, tag="div"):
+    return (f'<{tag} class="l-id" lang="id">{id_html}</{tag}>'
+            f'<{tag} class="l-en" lang="en">{en_html}</{tag}>')
+
+
+MEREK = (
+    '<a class="merek" href="AKAR">'
+    '<img class="lockup" src="AKAR/brand/lockup-runee.png" alt="runee.fun">'
+    '<img class="ikon-merek" src="AKAR/brand/icon-512.png" alt="">'
+    '<b>runee<span class="t">.fun</span></b></a>'
+)
+
+
+def halaman(judul, isi, akar="", head_extra=""):
+    merek = MEREK.replace("AKAR", akar or "./")
+    css = CSS.replace("AKAR", akar or "./")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(judul)}</title>
+<meta name="color-scheme" content="light dark">
+<style>{css}</style>
+<link rel="icon" type="image/png" href="{akar or './'}brand/icon-512.png">
+<script>{JS}</script>
+{head_extra}
+</head>
+<body>
+<main>
+{merek}
+{isi}
+<footer>runee.fun</footer>
+</main>
+</body>
+</html>
+"""
+
+
+def bangun_halaman_app(app, out_dir):
+    slug = app["slug"]
+    rel = app["rilis"]
+    nama = app["nama"]
+    tombol_id = f'<a class="tombol" href="{html.escape(app["apk"])}">Unduh APK</a>'
+    tombol_en = f'<a class="tombol" href="{html.escape(app["apk"])}">Download APK</a>'
+    versi = html.escape(rel.get("tag_name", ""))
+    kepala = (
+        '<div class="kepala">'
+        f'<img src="ikon.png" alt="">'
+        f'<div><h1>{html.escape(nama["id"] or nama["en"])}</h1>'
+        f'<p class="ringkas">{dua_bahasa(html.escape(app["ringkas"]["id"]), html.escape(app["ringkas"]["en"]), "span")}</p></div>'
+        "</div>"
+    )
+    unduh = (
+        f'<p>{dua_bahasa(tombol_id, tombol_en, "span")}</p>'
+        f'<p class="ringkas">{dua_bahasa(f"Versi {versi}", f"Version {versi}", "span")}</p>'
+    )
+    panduan = (
+        '<div class="panduan">'
+        f'{dua_bahasa(app["panduan"]["id"], app["panduan"]["en"])}'
+        "</div>"
+    )
+    isi = kepala + unduh + panduan + (
+        f'<p><a href="../">{dua_bahasa("Semua aplikasi", "All apps", "span")}</a></p>'
+    )
+    judul = f'{app["nama"]["en"]} — runee.fun'
+    (out_dir / slug).mkdir(parents=True, exist_ok=True)
+    (out_dir / slug / "index.html").write_text(halaman(judul, isi, akar="../"), encoding="utf-8")
+    if app.get("ikon_bytes"):
+        (out_dir / slug / "ikon.png").write_bytes(app["ikon_bytes"])
+    # Alamat lama <slug>.html tetap berfungsi lewat redirect.
+    (out_dir / f"{slug}.html").write_text(
+        '<!doctype html><meta charset="utf-8">'
+        f'<meta http-equiv="refresh" content="0; url=./{slug}/">'
+        f'<link rel="canonical" href="./{slug}/">'
+        f'<a href="./{slug}/">{html.escape(nama["en"])}</a>',
+        encoding="utf-8",
+    )
+
+
+def bangun_index(apps, out_dir):
+    kartu = []
+    for app in apps:
+        ikon = f'<img src="{app["slug"]}/ikon.png" alt="">' if app.get("ikon_bytes") else ""
+        kartu.append(
+            f'<a class="kartu" href="{app["slug"]}/">{ikon}<div>'
+            f'<strong>{html.escape(app["nama"]["en"])}</strong>'
+            f'<span>{dua_bahasa(html.escape(app["ringkas"]["id"]), html.escape(app["ringkas"]["en"]), "span")}</span>'
+            "</div></a>"
+        )
+    if not kartu:
+        kartu.append(f'<p class="ringkas">{dua_bahasa("Belum ada aplikasi.", "No apps yet.", "span")}</p>')
+    isi = (
+        '<div class="kepala"><div><h1>runee.fun</h1></div></div>'
+        + "".join(kartu)
+        + f'<p class="ringkas">{dua_bahasa("Kebijakan privasi: ", "Privacy policy: ", "span")}'
+        '<a href="privacy.html">privacy.html</a></p>'
+    )
+    (out_dir / "index.html").write_text(halaman("runee.fun", isi, akar=""), encoding="utf-8")
+
+
+def kumpulkan(client, owner, repo, suffix):
+    rilis = ambil_json(client, f"{API}/repos/{owner}/{repo}/releases/latest")
+    if rilis is None:
+        return None, "tanpa rilis"
+    apk = cari_apk(rilis, repo, suffix)
+    if not apk:
+        return None, f"aset {repo.lower() + suffix} tidak ada di rilis {rilis.get('tag_name')}"
+
+    docs = {}
+    for lang in ("id", "en"):
+        b = ambil_isi(client, owner, repo, f"docs/panduan.{lang}.md")
+        if b is None:
+            return None, f"docs/panduan.{lang}.md tidak ada"
+        docs[lang] = b.decode("utf-8")
+
+    meta_id, isi_id = pisah_front_matter(docs["id"])
+    meta_en, isi_en = pisah_front_matter(docs["en"])
+    ikon_rel = meta_id.get("ikon") or meta_en.get("ikon")
+    ikon_bytes = None
+    if ikon_rel:
+        jalur = posixpath.normpath(posixpath.join("docs", ikon_rel))
+        ikon_bytes = ambil_isi(client, owner, repo, jalur)
+
+    def ambil_meta(kunci, default):
+        return {
+            "id": meta_id.get(kunci, default),
+            "en": meta_en.get(kunci, default),
+        }
+
+    return {
+        "slug": repo.lower(),
+        "nama": {"id": meta_id.get("nama", repo), "en": meta_en.get("nama", repo)},
+        "ringkas": ambil_meta("ringkas", ""),
+        "urutan": int(meta_id.get("urutan", meta_en.get("urutan", 100)) or 100),
+        "panduan": {"id": render_md(isi_id), "en": render_md(isi_en)},
+        "apk": apk,
+        "rilis": rilis,
+        "ikon_bytes": ikon_bytes,
+    }, "ok"
+
+
+def bangun(out_dir: Path):
+    cfg = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
+    owner = cfg["owner"]
+    suffix = cfg["apk_suffix"]
+    apps = []
+    with httpx.Client(timeout=30, follow_redirects=True, headers=gh_headers()) as client:
+        for repo in cfg["repos"]:
+            app, status = kumpulkan(client, owner, repo, suffix)
+            if app is None:
+                print(f"LEWAT  {repo}: {status}")
+                continue
+            print(f"OK     {repo}: {app['rilis'].get('tag_name')} -> /{app['slug']}/")
+            apps.append(app)
+
+    apps.sort(key=lambda a: (a["urutan"], a["slug"]))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for app in apps:
+        bangun_halaman_app(app, out_dir)
+    bangun_index(apps, out_dir)
+
+    # Berkas statis yang tetap dipertahankan.
+    brand = out_dir / "brand"
+    (brand / "fonts").mkdir(parents=True, exist_ok=True)
+    for f in ("roboto_regular.ttf", "roboto_medium.ttf"):
+        shutil.copy2(ROOT / "brand" / "fonts" / f, brand / "fonts" / f)
+    for f in ("lockup-runee.png", "icon-512.png"):
+        shutil.copy2(ROOT / "brand" / "assets" / f, brand / f)
+    for berkas in ("privacy.html", "CNAME"):
+        src = ROOT / berkas
+        if src.exists():
+            shutil.copy2(src, out_dir / berkas)
+    (out_dir / ".nojekyll").write_text("", encoding="utf-8")
+    return apps
+
+
+def cek(out_dir: Path, apps):
+    galat = []
+    wajib = ["index.html", "privacy.html", "CNAME", ".nojekyll", "runeesync.html",
+             "brand/lockup-runee.png", "brand/icon-512.png", "brand/fonts/roboto_regular.ttf"]
+    for app in apps:
+        wajib += [f"{app['slug']}/index.html"]
+        if app.get("ikon_bytes"):
+            wajib += [f"{app['slug']}/ikon.png"]
+    for berkas in wajib:
+        if not (out_dir / berkas).exists():
+            galat.append(f"hilang: {berkas}")
+    for app in apps:
+        teks = (out_dir / app["slug"] / "index.html").read_text(encoding="utf-8")
+        if app["apk"] not in teks:
+            galat.append(f"tautan APK tidak ada di {app['slug']}")
+        if "<script" not in teks or "data-l" not in teks:
+            galat.append(f"skrip bahasa tidak ada di {app['slug']}")
+    if galat:
+        print("GAGAL CEK:")
+        for g in galat:
+            print("  -", g)
+        return False
+    print("CEK OK:", ", ".join(wajib))
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cek", action="store_true", help="bangun ke folder sementara lalu cek")
+    ap.add_argument("--keluar", help="folder keluaran (default: root repo)")
+    args = ap.parse_args()
+
+    if args.cek:
+        tmp = Path(tempfile.mkdtemp(prefix="runee-situs-"))
+        apps = bangun(tmp)
+        ok = cek(tmp, apps)
+        print("Keluaran:", tmp)
+        sys.exit(0 if ok else 1)
+
+    out = Path(args.keluar) if args.keluar else ROOT
+    apps = bangun(out)
+    print(f"Selesai: {len(apps)} aplikasi di {out}")
+
+
+if __name__ == "__main__":
+    main()
