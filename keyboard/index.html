@@ -61,9 +61,24 @@ html[data-l="id"] .l-en{display:none!important}
 <link rel="icon" type="image/png" href="../brand/icon-512.png">
 <script>
 (function(){
-  var id=(navigator.language||'').toLowerCase().indexOf('id')===0;
-  document.documentElement.setAttribute('data-l',id?'id':'en');
-  document.documentElement.lang=id?'id':'en';
+  var root=document.documentElement;
+  // Bahasa perangkat = preferensi teratas. "in" adalah kode lama Indonesia (sebagian Android).
+  function bahasa(){
+    var daftar=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+    var utama=String(daftar[0]||'').toLowerCase().split('-')[0];
+    return (utama==='id'||utama==='in')?'id':'en';
+  }
+  function terapkan(){
+    var b=bahasa();
+    if(root.getAttribute('data-l')!==b)root.setAttribute('data-l',b);
+    if(root.lang!==b)root.lang=b;
+  }
+  terapkan();
+  // Bahasa perangkat berubah saat halaman terbuka: langsung berganti tanpa muat ulang.
+  window.addEventListener('languagechange',terapkan);
+  // Halaman dari cache (tombol back/forward) dan tab yang kembali aktif.
+  window.addEventListener('pageshow',terapkan);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)terapkan();});
 })();
 </script>
 
