@@ -122,9 +122,9 @@ Kata yang dihindari / Words to avoid:
 
 ## 8. Ikon dan aset toko / Icon and store assets
 
-Ikon: empat tile aplikasi dalam grid 2x2 (satu tujuan, ringan dan cepat, data di perangkat, mudah dipasang), Primary `#4285F4` di atas putih. Sumber: `assets/icon-master.svg`. Semua PNG dibuat ulang dari sumber itu oleh `buat-aset.py`.
+Ikon: empat tile aplikasi dalam grid 2x2 (satu tujuan, ringan dan cepat, data di perangkat, mudah dipasang), Primary `#4285F4` di atas putih. Sumber: `brand/assets/icon-master.svg`. Semua PNG dibuat ulang dari sumber itu oleh `buat-aset.py`.
 
-Icon: a 2x2 grid of app tiles (one purpose, light and fast, data on device, easy install), Primary `#4285F4` on white. Source: `assets/icon-master.svg`. All PNGs are regenerated from it by `buat-aset.py`.
+Icon: a 2x2 grid of app tiles (one purpose, light and fast, data on device, easy install), Primary `#4285F4` on white. Source: `brand/assets/icon-master.svg`. All PNGs are regenerated from it by `buat-aset.py`.
 
 | Berkas / File | Ukuran / Size | Fungsi / Purpose |
 |---|---|---|
@@ -153,7 +153,7 @@ Aturan pakai / Usage rules:
 Regenerasi / Regenerate (dari root repo / from repo root):
 
 ```
-python3 branding/buat-aset.py
+python3 brand/buat-aset.py
 ```
 
 Butuh ImageMagick (`magick`). / Requires ImageMagick (`magick`).
@@ -161,5 +161,5 @@ Butuh ImageMagick (`magick`). / Requires ImageMagick (`magick`).
 ## 9. Lisensi / License
 
 - Roboto (`fonts/`): Apache License 2.0.
-- Ikon branding (`assets/icon-master.svg`): buatan sendiri, tidak memakai Material Symbols. / Brand icon: original work, does not use Material Symbols.
+- Ikon branding (`brand/assets/icon-master.svg`): buatan sendiri, tidak memakai Material Symbols. / Brand icon: original work, does not use Material Symbols.
 - Ikon UI aplikasi (`pustaka/ikon/`): Material Symbols, Apache 2.0. Lihat `pustaka/README.md`. / App UI icons (`pustaka/ikon/`): Material Symbols, Apache 2.0. See `pustaka/README.md`.
