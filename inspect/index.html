@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inspect — runee.fun</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121417">
+<meta property="og:title" content="Inspect — runee.fun">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://runee.fun/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<style>
+@font-face{font-family:Geist;font-weight:400;src:url(../assets/fonts/geist_regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Geist;font-weight:500;src:url(../assets/fonts/geist_medium.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Geist Mono";font-weight:400;src:url(../assets/fonts/geist_mono_regular.ttf) format("truetype");font-display:swap}
+:root{--primary:#111827;--primary-soft:#6B7280;--on-primary:#FFFFFF;--bg:#FFFFFF;
+--surface:#FAFAFA;--surface-v:#F4F4F5;--outline:#E5E7EB;--text:#111827;--text2:#52525B;
+--sans:Geist,Inter,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--primary:#F3F4F6;--primary-soft:#9CA3AF;
+--on-primary:#121417;--bg:#121417;--surface:#181B20;--surface-v:#22262C;
+--outline:#272A30;--text:#F3F4F6;--text2:#9CA3AF}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font-family:var(--sans);color:var(--text);line-height:1.6;font-size:16px}
+main{max-width:840px;margin:0 auto;padding:48px 20px 64px}
+a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.kepala{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.kepala img{width:64px;height:64px;border-radius:14px}
+.merek{display:flex;align-items:center;gap:10px;margin-bottom:32px;color:var(--text);text-decoration:none}
+.merek img{width:32px;height:32px}
+.merek img.mark-gelap{display:none}
+.merek b{font-weight:500;font-size:20px;letter-spacing:-.01em}
+@media (prefers-color-scheme:dark){
+ .merek img.mark-terang{display:none}
+ .merek img.mark-gelap{display:block}}
+h1{font-size:28px;font-weight:500;line-height:36px;margin:0;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:500;margin:32px 0 8px}
+h3{font-size:16px;font-weight:500;margin:24px 0 8px}
+.ringkas{color:var(--text2);margin:4px 0 0}
+.tombol{display:inline-block;background:var(--primary);color:var(--on-primary);
+padding:10px 24px;border-radius:10px;font-weight:500;font-size:14px;margin:8px 0 0;
+text-decoration:none}
+.tombol.sekunder{background:var(--surface-v);color:var(--text)}
+.kartu{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 0;
+border-bottom:1px solid var(--outline);color:var(--text);text-decoration:none}
+.kartu:first-of-type{border-top:1px solid var(--outline)}
+.kartu img{width:48px;height:48px;border-radius:10px;flex:none}
+.kartu strong{display:block;font-weight:500;font-size:16px}
+.kartu span{color:var(--text2);font-size:14px}
+.demo-sesi{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
+.demo-bingkai{width:100%;height:610px;border:1px solid var(--outline);background:var(--bg);display:block}
+@media (max-width:700px){.demo-bingkai{height:760px}}
+.panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
+.panduan img{max-width:100%;height:auto}
+pre,code{font-family:var(--mono);font-size:13px}
+pre{background:var(--surface-v);padding:12px;overflow:auto}
+code{background:var(--surface-v);padding:1px 4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{border-bottom:1px solid var(--outline);padding:8px;text-align:left;vertical-align:top}
+blockquote{margin:12px 0;padding:4px 16px;border-left:3px solid var(--primary-soft);color:var(--text2)}
+footer{margin-top:48px;color:var(--text2);font-size:12px;font-family:var(--mono)}
+/* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
+html:not([data-l="id"]) .l-id{display:none!important}
+html[data-l="id"] .l-en{display:none!important}
+</style>
+<link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png">
+<link rel="apple-touch-icon" href="../assets/icon-512.png">
+<script>
+(function(){
+  var root=document.documentElement;
+  // Bahasa perangkat = preferensi teratas. "in" adalah kode lama Indonesia (sebagian Android).
+  function bahasa(){
+    var daftar=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+    var utama=String(daftar[0]||'').toLowerCase().split('-')[0];
+    return (utama==='id'||utama==='in')?'id':'en';
+  }
+  function terapkan(){
+    var b=bahasa();
+    if(root.getAttribute('data-l')!==b)root.setAttribute('data-l',b);
+    if(root.lang!==b)root.lang=b;
+  }
+  terapkan();
+  // Bahasa perangkat berubah saat halaman terbuka: langsung berganti tanpa muat ulang.
+  window.addEventListener('languagechange',terapkan);
+  // Halaman dari cache (tombol back/forward) dan tab yang kembali aktif.
+  window.addEventListener('pageshow',terapkan);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)terapkan();});
+})();
+</script>
+
+</head>
+<body>
+<main>
+<a class="merek" href="../"><img class="mark-terang" src="../assets/mark.svg" alt=""><img class="mark-gelap" src="../assets/mark-dark.svg" alt=""><b>runee.fun</b></a>
+<div class="kepala"><img src="ikon.png" alt=""><div><h1>Inspect</h1><p class="ringkas"><span class="l-id" lang="id">Pratinjau UI, penjelajah Markdown dan JSON GitHub, serta ruang kerja.</span><span class="l-en" lang="en">UI preview, GitHub Markdown and JSON browser, and workspace viewer.</span></p></div></div><p><span class="l-id" lang="id"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/inspect-v1.0.13/inspect-v1.0.13-arm64-v8a.apk">Unduh APK</a></span><span class="l-en" lang="en"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/inspect-v1.0.13/inspect-v1.0.13-arm64-v8a.apk">Download APK</a></span></p><p class="ringkas"><span class="l-id" lang="id">Versi v1.0.13 · 26 Desember 2026, 02.02 WIB</span><span class="l-en" lang="en">Version v1.0.13 · 26 December 2026, 02:02 UTC+7</span></p><section class="demo-sesi"><h2><span class="l-id" lang="id">Coba langsung</span><span class="l-en" lang="en">Try it interactively</span></h2><iframe class="demo-bingkai" src="demo/?guide=1" title="Inspect" loading="lazy"></iframe></section><div class="panduan"><div class="l-id" lang="id"><h2>Pasang</h2>
+<ol>
+<li>Unduh dengan tombol unduh di halaman ini.</li>
+<li>Buka berkas yang sudah diunduh. Aplikasi butuh Android 8 atau lebih baru. Izinkan pemasangan dari sumber ini bila diminta.</li>
+</ol>
+<h2>Pakai</h2>
+<ol>
+<li>Tambahkan akun GitHub dengan token pribadi (PAT) yang memiliki izin membaca dan mengubah isi repositori.</li>
+<li>Buka tab <strong>Pratinjau</strong> untuk mengunduh dan melihat tampilan antarmuka aplikasi secara luring.</li>
+<li>Buka tab <strong>Repo</strong> untuk menjelajahi repositori, membaca berkas Markdown terformat dan JSON dengan pembungkus teks aktif, menyalin tautan GitHub, atau mengedit dan menyimpan perubahan langsung ke GitHub.</li>
+<li>Buka tab <strong>Ruang</strong> untuk melihat dan mengubah berkas JSON ruang dari repositori GitHub Anda sendiri, bila repositori Anda menyediakannya. Isi dan jumlah ruang mengikuti berkas di repositori Anda, jadi bisa berbeda untuk setiap pengguna. Tombol <strong>Dengar</strong>, bila tersedia pada kartu, membacakan teks dengan suara yang mengikuti bahasanya, Indonesia atau Inggris, secara otomatis.</li>
+</ol>
+<h2>Izin</h2>
+<ul>
+<li>Internet: untuk memuat pratinjau, isi repositori GitHub, dan berkas JSON ruang.</li>
+</ul>
+<h2>Masalah umum</h2>
+<ul>
+<li>Tidak ada koneksi: periksa internet. Pratinjau yang sudah tersimpan tetap bisa dibuka secara luring.</li>
+<li>Token tidak valid: buat token GitHub baru, lalu hubungkan ulang akun di dalam aplikasi.</li>
+</ul>
+<h2>Tampilan</h2>
+<p>Aplikasi memakai tampilan netral monokrom tanpa batas kartu dengan dok mengambang tiga tab, font Geist, dan ikon Phosphor. Tema terang dan gelap mengikuti sistem perangkat. Baris <strong>Web panduan</strong> berada di urutan teratas tab <strong>Pratinjau</strong>. Atribusi lisensi sumber terbuka: Geist (OFL-1.1) dan Phosphor Icons (MIT).</p></div><div class="l-en" lang="en"><h2>Install</h2>
+<ol>
+<li>Download using the button on this page.</li>
+<li>Open the downloaded file. Android 8 or newer is required. Allow installation from this source if prompted.</li>
+</ol>
+<h2>Use</h2>
+<ol>
+<li>Add your GitHub account with a personal access token (PAT) that can read and write repository contents.</li>
+<li>Open the <strong>Preview</strong> tab to fetch and inspect app interfaces offline.</li>
+<li>Open the <strong>Repo</strong> tab to browse repositories, read formatted Markdown and JSON with word wrap enabled, copy GitHub links, or edit and push changes directly to GitHub.</li>
+<li>Open the <strong>Spaces</strong> tab to view and edit space JSON files from your own GitHub repository, if your repository provides them. The contents and number of spaces follow the files in your repository, so they can differ for every user. The <strong>Listen</strong> button, where available on a card, reads text aloud in a voice that automatically follows its language, Indonesian or English.</li>
+</ol>
+<h2>Permissions</h2>
+<ul>
+<li>Internet: used to load previews, GitHub repository contents, and space JSON files.</li>
+</ul>
+<h2>Troubleshooting</h2>
+<ul>
+<li>No connection: check your internet. Cached previews remain readable offline.</li>
+<li>Invalid token: generate a new GitHub token and reconnect your account in the app.</li>
+</ul>
+<h2>Design</h2>
+<p>The app uses a neutral monochrome borderless layout with a floating three-tab pill dock, Geist typography, and Phosphor icons. Light and dark themes follow the system setting. The <strong>Web guide</strong> row sits at the top of the <strong>Preview</strong> tab. Open-source license attributions: Geist (OFL-1.1) and Phosphor Icons (MIT).</p></div></div><p><a href="../"><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a></p>
+<footer>runee.fun</footer>
+</main>
+</body>
+</html>
