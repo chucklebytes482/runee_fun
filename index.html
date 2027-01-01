@@ -26,14 +26,8 @@ body{margin:0;font-family:var(--sans);color:var(--text);line-height:1.6;font-siz
 main{max-width:840px;margin:0 auto;padding:48px 20px 64px}
 a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 .kepala{display:flex;align-items:center;gap:16px;margin-bottom:24px}
-.kepala img{width:64px;height:64px;border-radius:14px}
 .merek{display:flex;align-items:center;gap:10px;margin-bottom:32px;color:var(--text);text-decoration:none}
-.merek img{width:32px;height:32px}
-.merek img.mark-gelap{display:none}
 .merek b{font-weight:500;font-size:20px;letter-spacing:-.01em}
-@media (prefers-color-scheme:dark){
- .merek img.mark-terang{display:none}
- .merek img.mark-gelap{display:block}}
 h1{font-size:28px;font-weight:500;line-height:36px;margin:0;letter-spacing:-.01em}
 h2{font-size:22px;font-weight:500;margin:32px 0 8px}
 h3{font-size:16px;font-weight:500;margin:24px 0 8px}
@@ -45,14 +39,15 @@ text-decoration:none}
 .kartu{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 0;
 border-bottom:1px solid var(--outline);color:var(--text);text-decoration:none}
 .kartu:first-of-type{border-top:1px solid var(--outline)}
-.kartu img{width:48px;height:48px;border-radius:10px;flex:none}
 .kartu strong{display:block;font-weight:500;font-size:16px}
 .kartu span{color:var(--text2);font-size:14px}
-.tampilan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
-.tampilan figure{margin:0 auto;max-width:420px}
-.tampilan svg{width:100%;height:auto;display:block;border:1px solid var(--outline);border-radius:18px;background:var(--surface)}
 .panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
-.panduan img{max-width:100%;height:auto}
+.panduan p{margin:12px 0}
+.panduan ul,.panduan ol{margin:12px 0;padding-left:24px}
+.panduan li{margin:6px 0}
+.panduan li>p{margin:6px 0}
+.panduan hr{border:0;border-top:1px solid var(--outline);margin:24px 0}
+.panduan a{overflow-wrap:anywhere}
 pre,code{font-family:var(--mono);font-size:13px}
 pre{background:var(--surface-v);padding:12px;overflow:auto}
 code{background:var(--surface-v);padding:1px 4px}

@@ -26,14 +26,8 @@ body{margin:0;font-family:var(--sans);color:var(--text);line-height:1.6;font-siz
 main{max-width:840px;margin:0 auto;padding:48px 20px 64px}
 a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 .kepala{display:flex;align-items:center;gap:16px;margin-bottom:24px}
-.kepala img{width:64px;height:64px;border-radius:14px}
 .merek{display:flex;align-items:center;gap:10px;margin-bottom:32px;color:var(--text);text-decoration:none}
-.merek img{width:32px;height:32px}
-.merek img.mark-gelap{display:none}
 .merek b{font-weight:500;font-size:20px;letter-spacing:-.01em}
-@media (prefers-color-scheme:dark){
- .merek img.mark-terang{display:none}
- .merek img.mark-gelap{display:block}}
 h1{font-size:28px;font-weight:500;line-height:36px;margin:0;letter-spacing:-.01em}
 h2{font-size:22px;font-weight:500;margin:32px 0 8px}
 h3{font-size:16px;font-weight:500;margin:24px 0 8px}
@@ -45,14 +39,15 @@ text-decoration:none}
 .kartu{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 0;
 border-bottom:1px solid var(--outline);color:var(--text);text-decoration:none}
 .kartu:first-of-type{border-top:1px solid var(--outline)}
-.kartu img{width:48px;height:48px;border-radius:10px;flex:none}
 .kartu strong{display:block;font-weight:500;font-size:16px}
 .kartu span{color:var(--text2);font-size:14px}
-.tampilan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
-.tampilan figure{margin:0 auto;max-width:420px}
-.tampilan svg{width:100%;height:auto;display:block;border:1px solid var(--outline);border-radius:18px;background:var(--surface)}
 .panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
-.panduan img{max-width:100%;height:auto}
+.panduan p{margin:12px 0}
+.panduan ul,.panduan ol{margin:12px 0;padding-left:24px}
+.panduan li{margin:6px 0}
+.panduan li>p{margin:6px 0}
+.panduan hr{border:0;border-top:1px solid var(--outline);margin:24px 0}
+.panduan a{overflow-wrap:anywhere}
 pre,code{font-family:var(--mono);font-size:13px}
 pre{background:var(--surface-v);padding:12px;overflow:auto}
 code{background:var(--surface-v);padding:1px 4px}
@@ -101,7 +96,7 @@ html[data-l="id"] .l-en{display:none!important}
 <ol>
 <li>Hubungkan akun Google Drive dari layar utama.</li>
 <li>Berikan izin akses semua berkas bila diminta agar daftar folder perangkat terbaca.</li>
-<li>Pada daftar folder perangkat, ketuk ikon sinkron untuk mirror folder itu ke Drive sekarang; kemajuan tampil sebagai persentase. Ketuk ikon kalender di folder yang sama untuk menyalakan/mematikan penjadwalan mingguan (satu putaran sekarang, lalu tiap 7 hari lewat WorkManager walau aplikasi tidak dibuka; bisa tertunda oleh penghemat baterai). Ikon kalender berwarna berarti jadwal mingguan aktif. Isi Drive disamakan 100% dengan perangkat: berkas yang sama dilewati, yang berubah ditimpa, dan item Drive yang tidak ada lagi di perangkat dipindah ke Sampah, termasuk folder Drive dari folder perangkat di documents yang sudah dihapus (terdeteksi pada putaran folder mana pun yang masih ada atau jadwal mingguan folder itu sendiri).</li>
+<li>Ketuk ikon sinkron pada folder untuk mirror sekarang (kemajuan tampil sebagai persentase), ikon kalender untuk jadwal mingguan. Isi Drive disamakan 100% dengan perangkat; item Drive yang hilang di perangkat dipindah ke Sampah.</li>
 </ol>
 <h2>Izin</h2>
 <ul>
@@ -115,7 +110,7 @@ html[data-l="id"] .l-en{display:none!important}
 <li>Akses Google Drive perlu diperbarui: putuskan akun dari layar utama lalu hubungkan kembali.</li>
 </ul>
 <h2>Tampilan</h2>
-<p>Aplikasi memakai tampilan netral monokrom tanpa batas kartu: daftar datar, font Geist, dan ikon Phosphor. Tema terang dan gelap mengikuti sistem perangkat. Baris <strong>Web panduan</strong> berada di urutan teratas layar utama. Atribusi lisensi sumber terbuka: Geist (OFL-1.1) dan Phosphor Icons (MIT).</p></div><div class="l-en" lang="en"><h2>Install</h2>
+<p>Tema terang/gelap mengikuti sistem. Atribusi: Geist (OFL-1.1), Phosphor Icons (MIT).</p></div><div class="l-en" lang="en"><h2>Install</h2>
 <ol>
 <li>Download with the download button on this page.</li>
 <li>Open the downloaded file. The app needs Android 8 or newer. Allow installs from this source if asked.</li>
@@ -124,7 +119,7 @@ html[data-l="id"] .l-en{display:none!important}
 <ol>
 <li>Connect your Google Drive account from the main screen.</li>
 <li>Grant All files access when prompted so your device folders can be listed.</li>
-<li>On the device folder list, tap the sync icon to mirror that folder to Drive now; progress shows as a percentage. Tap the calendar icon on the same folder to turn the weekly schedule on/off (one run now, then every 7 days via WorkManager even if the app is not opened; battery saving may delay it). A colored calendar icon means the weekly schedule is on. Drive is matched 100% to the device: unchanged files are skipped, changed files are overwritten, and Drive items missing on the device are moved to Trash, including the Drive folder of a device folder in documents that was deleted (detected on any remaining folder's run or that folder's own weekly schedule).</li>
+<li>Tap a folder's sync icon to mirror it now (progress shows as a percentage), the calendar icon for the weekly schedule. Drive is made 100% identical to the device; Drive items gone from the device move to Trash.</li>
 </ol>
 <h2>Permissions</h2>
 <ul>
@@ -138,7 +133,7 @@ html[data-l="id"] .l-en{display:none!important}
 <li>Google Drive access expired: disconnect the account from the main screen and connect again.</li>
 </ul>
 <h2>Appearance</h2>
-<p>The app uses a neutral monochrome, borderless design: flat lists, the Geist typeface, and Phosphor icons. Light and dark themes follow the device system. The <strong>Web guide</strong> row sits at the top of the main screen. Open-source license attribution: Geist (OFL-1.1) and Phosphor Icons (MIT).</p></div></div><p><a href="../"><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a></p>
+<p>Light/dark theme follows the system. Attribution: Geist (OFL-1.1), Phosphor Icons (MIT).</p></div></div><p><a href="../"><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a></p>
 <footer>runee.fun</footer>
 </main>
 </body>
