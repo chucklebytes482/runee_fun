@@ -20,6 +20,8 @@ jobs:
           python-version: "3.12"
       - name: Pasang dependensi
         run: pip install httpx markdown
+      - name: Uji pemindai istilah panduan
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
       - name: Bangun situs
         env:
           GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
