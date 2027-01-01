@@ -20,11 +20,8 @@ import json
 import os
 import posixpath
 import re
-import io
 import shutil
-import subprocess
 import sys
-import tarfile
 import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -60,9 +57,9 @@ def ambil_json(client, url):
     return r.json()
 
 
-def ambil_isi(client, owner, repo, path):
-    """Isi berkas dari branch main. Mengembalikan bytes atau None."""
-    data = ambil_json(client, f"{API}/repos/{owner}/{repo}/contents/{path}?ref=main")
+def ambil_isi(client, owner, repo, path, ref="main"):
+    """Isi berkas dari branch ref. Mengembalikan bytes atau None."""
+    data = ambil_json(client, f"{API}/repos/{owner}/{repo}/contents/{path}?ref={ref}")
     if data is None or data.get("type") != "file":
         return None
     return base64.b64decode(data["content"])
@@ -190,9 +187,9 @@ border-bottom:1px solid var(--outline);color:var(--text);text-decoration:none}
 .kartu img{width:48px;height:48px;border-radius:10px;flex:none}
 .kartu strong{display:block;font-weight:500;font-size:16px}
 .kartu span{color:var(--text2);font-size:14px}
-.demo-sesi{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
-.demo-bingkai{width:100%;height:610px;border:1px solid var(--outline);background:var(--bg);display:block}
-@media (max-width:700px){.demo-bingkai{height:760px}}
+.tampilan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
+.tampilan figure{margin:0 auto;max-width:420px}
+.tampilan svg{width:100%;height:auto;display:block;border:1px solid var(--outline);border-radius:18px;background:var(--surface)}
 .panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
 .panduan img{max-width:100%;height:auto}
 pre,code{font-family:var(--mono);font-size:13px}
@@ -302,11 +299,11 @@ def bangun_halaman_app(app, out_dir):
         f'<p class="ringkas">{dua_bahasa(f"Versi {versi}{sep_id}", f"Version {versi}{sep_en}", "span")}</p>'
     )
     demo = ""
-    if app.get("punya_demo"):
+    if app.get("punya_screenshot"):
         demo = (
-            '<section class="demo-sesi">'
-            f'<h2>{dua_bahasa("Coba langsung", "Try it interactively", "span")}</h2>'
-            f'<iframe class="demo-bingkai" src="demo/?guide=1" title="{html.escape(nama["en"])}" loading="lazy"></iframe>'
+            '<section class="tampilan">'
+            f'<h2>{dua_bahasa("Tampilan aplikasi", "App preview", "span")}</h2>'
+            f'<figure>{svg_beranotasi(nama["en"], app.get("katalog", []))}</figure>'
             "</section>"
         )
     panduan = (
@@ -375,7 +372,6 @@ def kumpulkan(client, owner, repo, cfg):
         guide_b = ambil_isi(client, owner, repo, path_rel)
         if guide_b is not None:
             periksa_istilah(repo, path_rel, guide_b.decode("utf-8"))
-    punya_preview = ambil_isi(client, owner, repo, "preview/package.json") is not None
 
     meta_id, isi_id = pisah_front_matter(docs["id"])
     meta_en, isi_en = pisah_front_matter(docs["en"])
@@ -400,54 +396,59 @@ def kumpulkan(client, owner, repo, cfg):
         "apk": apk,
         "rilis": rilis,
         "ikon_bytes": ikon_bytes,
-        "has_preview": punya_preview,
     }, "ok"
 
 
-def bangun_demo(client, owner, repo, out_slug_dir: Path, skip_demo: bool) -> bool:
-    """Bangun bundel panduan interaktif statis dari <repo>/preview/ ke <slug>/demo/."""
-    existing = (out_slug_dir / "demo" / "index.html").is_file()
-    if skip_demo or shutil.which("npm") is None:
-        return existing
-    r = client.get(f"{API}/repos/{owner}/{repo}/tarball/main", headers=gh_headers(), timeout=120)
-    r.raise_for_status()
-    tmp = Path(tempfile.mkdtemp(prefix=f"runee-demo-{repo.lower()}-"))
-    try:
-        with tarfile.open(fileobj=io.BytesIO(r.content), mode="r:gz") as tf:
-            for m in tf.getmembers():
-                parts = Path(m.name).parts
-                if len(parts) >= 2 and parts[1] == "preview":
-                    rel = Path(*parts[1:])
-                    target = (tmp / rel).resolve()
-                    if not str(target).startswith(str(tmp.resolve())):
-                        continue
-                    if m.isdir():
-                        target.mkdir(parents=True, exist_ok=True)
-                    elif m.isfile():
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        src = tf.extractfile(m)
-                        if src is not None:
-                            target.write_bytes(src.read())
-        preview_dir = tmp / "preview"
-        if not (preview_dir / "package.json").is_file():
-            return existing
-        demo_out = out_slug_dir / "demo"
-        if demo_out.exists():
-            shutil.rmtree(demo_out)
-        demo_out.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            ["npm", "install", "--no-audit", "--no-fund", "--silent"],
-            cwd=preview_dir,
-            check=True,
-        )
-        subprocess.run(
-            ["npx", "vite", "build", "--base=./", "--outDir", str(demo_out.resolve())],
-            cwd=preview_dir,
-            check=True,
-        )
-        return (demo_out / "index.html").is_file()
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+def svg_beranotasi(nama, items):
+    """Screenshot dengan penjelasan langsung di gambar: panah + label katalog.
+
+    Label katalog diletakkan bergantian kiri/kanan dengan panah menunjuk ke
+    badan screenshot. Tanpa JS/klik.
+    """
+    label = items[:6] or ["Tampilan utama"]
+    tinggi = 900
+    bagian = [
+        f'<svg viewBox="0 0 720 {tinggi}" role="img" '
+        f'aria-label="Screenshot {html.escape(nama)}">',
+        '<defs><marker id="panah" markerWidth="8" markerHeight="8" refX="7" refY="4" '
+        'orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#E11D48"/></marker></defs>',
+        '<image href="screenshot.png" x="180" y="20" width="360" height="800" '
+        'preserveAspectRatio="xMidYMin slice"/>',
+    ]
+    for i, teks in enumerate(label):
+        y = 110 + i * 130
+        kiri = i % 2 == 0
+        x_label = 8 if kiri else 712
+        anchor = "start" if kiri else "end"
+        x_panah = 176 if kiri else 544
+        x_mulai = 150 if kiri else 570
+        bagian.append(
+            f'<line x1="{x_mulai}" y1="{y}" x2="{x_panah}" y2="{y}" '
+            f'stroke="#E11D48" stroke-width="4" marker-end="url(#panah)"/>'
+            f'<text x="{x_label}" y="{y - 10}" text-anchor="{anchor}" '
+            f'font-size="21" font-weight="600" fill="currentColor">'
+            f'{html.escape(str(teks)[:26])}</text>')
+    bagian.append("</svg>")
+    return "".join(bagian)
+
+
+def ambil_screenshot(client, owner, repo, out_slug_dir: Path) -> bool:
+    """Ambil screenshot emulator + katalog dari cabang preview-dist repo aplikasi."""
+    shot = ambil_isi(client, owner, repo, "screenshot.png", ref="preview-dist")
+    if not shot:
+        return False
+    katalog_b = ambil_isi(client, owner, repo, "catalog.json", ref="preview-dist")
+    items = []
+    if katalog_b:
+        try:
+            items = json.loads(katalog_b.decode("utf-8")).get("items", [])
+        except (ValueError, UnicodeDecodeError):
+            items = []
+    out_slug_dir.mkdir(parents=True, exist_ok=True)
+    (out_slug_dir / "screenshot.png").write_bytes(shot)
+    (out_slug_dir / "katalog.json").write_text(
+        json.dumps({"items": items}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return True
 
 
 def bangun(out_dir: Path, skip_demo: bool = False):
@@ -462,11 +463,12 @@ def bangun(out_dir: Path, skip_demo: bool = False):
                 print(f"LEWAT  {repo}: {status}")
                 continue
             print(f"OK     {repo}: {app['rilis'].get('tag_name')} -> /{app['slug']}/")
-            app["punya_demo"] = False
-            if app.get("has_preview"):
-                app["punya_demo"] = bangun_demo(
-                    client, owner, repo, out_dir / app["slug"], skip_demo
-                )
+            app["punya_screenshot"] = False
+            app["katalog"] = []
+            if not skip_demo and ambil_screenshot(client, owner, repo, out_dir / app["slug"]):
+                app["punya_screenshot"] = True
+                katalog_path = out_dir / app["slug"] / "katalog.json"
+                app["katalog"] = json.loads(katalog_path.read_text(encoding="utf-8")).get("items", [])
             apps.append(app)
 
     if not apps:
@@ -500,8 +502,8 @@ def cek(out_dir: Path, apps):
         wajib += [f"{app['slug']}/index.html"]
         if app.get("ikon_bytes"):
             wajib += [f"{app['slug']}/ikon.png"]
-        if app.get("punya_demo"):
-            wajib += [f"{app['slug']}/demo/index.html"]
+        if app.get("punya_screenshot"):
+            wajib += [f"{app['slug']}/screenshot.png"]
     for berkas in wajib:
         if not (out_dir / berkas).exists():
             galat.append(f"hilang: {berkas}")
@@ -511,8 +513,8 @@ def cek(out_dir: Path, apps):
             galat.append(f"tautan APK tidak ada di {app['slug']}")
         if "<script" not in teks or "data-l" not in teks:
             galat.append(f"skrip bahasa tidak ada di {app['slug']}")
-        if app.get("punya_demo") and "demo/?guide=1" not in teks:
-            galat.append(f"sematan demo interaktif tidak ada di {app['slug']}")
+        if app.get("punya_screenshot") and ("screenshot.png" not in teks or "marker-end" not in teks):
+            galat.append(f"screenshot beranotasi tidak ada di {app['slug']}")
     if galat:
         print("GAGAL CEK:")
         for g in galat:
@@ -526,7 +528,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cek", action="store_true", help="bangun ke folder sementara lalu cek")
     ap.add_argument("--keluar", help="folder keluaran (default: root repo)")
-    ap.add_argument("--tanpa-demo", action="store_true", help="lewati pembangunan demo interaktif")
+    ap.add_argument("--tanpa-demo", action="store_true", help="lewati pengambilan screenshot preview")
     args = ap.parse_args()
 
     if args.cek:
