@@ -4,7 +4,7 @@
 Untuk tiap repo di apps.json:
 - ambil GitHub Release terbaru; tanpa release -> dilewati (tidak tampil).
 - ambil docs/panduan.id.md dan docs/panduan.en.md dari branch main.
-- tulis <slug>/index.html berisi panduan teks Markdown saja, <slug>/ikon.png, dan <slug>.html (redirect).
+- tulis <slug>/index.html berisi panduan teks Markdown saja tanpa gambar, dan <slug>.html (redirect).
 Lalu tulis index.html dan salin privacy.html, CNAME, .nojekyll.
 
 Pemakaian:
@@ -18,7 +18,6 @@ import base64
 import html
 import json
 import os
-import posixpath
 import re
 import shutil
 import sys
@@ -81,7 +80,10 @@ def pisah_front_matter(teks):
 
 
 def render_md(teks):
-    return markdown.markdown(teks, extensions=["tables", "fenced_code", "sane_lists"])
+    # Situs cukup panduan teks: gambar Markdown tidak ditampilkan.
+    teks = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", teks)
+    html_md = markdown.markdown(teks, extensions=["tables", "fenced_code", "sane_lists"])
+    return re.sub(r"<img[^>]*>", "", html_md)
 
 
 def cari_apk(rilis, repo, cfg):
@@ -176,14 +178,8 @@ body{margin:0;font-family:var(--sans);color:var(--text);line-height:1.6;font-siz
 main{max-width:840px;margin:0 auto;padding:48px 20px 64px}
 a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 .kepala{display:flex;align-items:center;gap:16px;margin-bottom:24px}
-.kepala img{width:64px;height:64px;border-radius:14px}
 .merek{display:flex;align-items:center;gap:10px;margin-bottom:32px;color:var(--text);text-decoration:none}
-.merek img{width:32px;height:32px}
-.merek img.mark-gelap{display:none}
 .merek b{font-weight:500;font-size:20px;letter-spacing:-.01em}
-@media (prefers-color-scheme:dark){
- .merek img.mark-terang{display:none}
- .merek img.mark-gelap{display:block}}
 h1{font-size:28px;font-weight:500;line-height:36px;margin:0;letter-spacing:-.01em}
 h2{font-size:22px;font-weight:500;margin:32px 0 8px}
 h3{font-size:16px;font-weight:500;margin:24px 0 8px}
@@ -195,11 +191,9 @@ text-decoration:none}
 .kartu{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 0;
 border-bottom:1px solid var(--outline);color:var(--text);text-decoration:none}
 .kartu:first-of-type{border-top:1px solid var(--outline)}
-.kartu img{width:48px;height:48px;border-radius:10px;flex:none}
 .kartu strong{display:block;font-weight:500;font-size:16px}
 .kartu span{color:var(--text2);font-size:14px}
 .panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
-.panduan img{max-width:100%;height:auto}
 .panduan p{margin:12px 0}
 .panduan ul,.panduan ol{margin:12px 0;padding-left:24px}
 .panduan li{margin:6px 0}
@@ -248,12 +242,7 @@ def dua_bahasa(id_html, en_html, tag="div"):
             f'<{tag} class="l-en" lang="en">{en_html}</{tag}>')
 
 
-MEREK = (
-    '<a class="merek" href="AKAR">'
-    '<img class="mark-terang" src="AKARassets/mark.svg" alt="">'
-    '<img class="mark-gelap" src="AKARassets/mark-dark.svg" alt="">'
-    '<b>runee.fun</b></a>'
-)
+MEREK = '<a class="merek" href="AKAR"><b>runee.fun</b></a>'
 
 
 def halaman(judul, isi, akar="", head_extra=""):
@@ -270,12 +259,8 @@ def halaman(judul, isi, akar="", head_extra=""):
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121417">
 <meta property="og:title" content="{html.escape(judul)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://runee.fun/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
 <style>{css}</style>
-<link rel="icon" type="image/svg+xml" href="{akar or './'}assets/mark.svg">
-<link rel="icon" type="image/png" sizes="512x512" href="{akar or './'}assets/icon-512.png">
-<link rel="apple-touch-icon" href="{akar or './'}assets/icon-512.png">
 <script>{JS}</script>
 {head_extra}
 </head>
@@ -303,7 +288,6 @@ def bangun_halaman_app(app, out_dir):
     sep_en = f" · {waktu_en}" if waktu_en else ""
     kepala = (
         '<div class="kepala">'
-        f'<img src="ikon.png" alt="">'
         f'<div><h1>{html.escape(nama["id"] or nama["en"])}</h1>'
         f'<p class="ringkas">{dua_bahasa(html.escape(app["ringkas"]["id"]), html.escape(app["ringkas"]["en"]), "span")}</p></div>'
         "</div>"
@@ -323,10 +307,8 @@ def bangun_halaman_app(app, out_dir):
     judul = f'{app["nama"]["en"]} — runee.fun'
     (out_dir / slug).mkdir(parents=True, exist_ok=True)
     (out_dir / slug / "index.html").write_text(halaman(judul, isi, akar="../"), encoding="utf-8")
-    for usang in ("katalog.json", "screenshot.png"):
+    for usang in ("katalog.json", "screenshot.png", "ikon.png"):
         (out_dir / slug / usang).unlink(missing_ok=True)
-    if app.get("ikon_bytes"):
-        (out_dir / slug / "ikon.png").write_bytes(app["ikon_bytes"])
     # Alamat lama <slug>.html tetap berfungsi lewat redirect.
     (out_dir / f"{slug}.html").write_text(
         '<!doctype html><meta charset="utf-8">'
@@ -340,9 +322,8 @@ def bangun_halaman_app(app, out_dir):
 def bangun_index(apps, out_dir):
     kartu = []
     for app in apps:
-        ikon = f'<img src="{app["slug"]}/ikon.png" alt="">' if app.get("ikon_bytes") else ""
         kartu.append(
-            f'<a class="kartu" href="{app["slug"]}/">{ikon}<div>'
+            f'<a class="kartu" href="{app["slug"]}/"><div>'
             f'<strong>{html.escape(app["nama"]["en"])}</strong>'
             f'<span>{dua_bahasa(html.escape(app["ringkas"]["id"]), html.escape(app["ringkas"]["en"]), "span")}</span>'
             "</div></a>"
@@ -377,19 +358,8 @@ def kumpulkan(client, owner, repo, cfg):
     for lang in ("id", "en"):
         periksa_istilah(repo, lang, docs[lang])
         periksa_panjang(repo, lang, docs[lang])
-    for path_rel in ("preview/src/data/guideCatalog.ts", "preview/src/components/GuideView.tsx"):
-        guide_b = ambil_isi(client, owner, repo, path_rel)
-        if guide_b is not None:
-            periksa_istilah(repo, path_rel, guide_b.decode("utf-8"))
-
     meta_id, isi_id = pisah_front_matter(docs["id"])
     meta_en, isi_en = pisah_front_matter(docs["en"])
-    ikon_rel = meta_id.get("ikon") or meta_en.get("ikon")
-    ikon_bytes = None
-    if ikon_rel:
-        jalur = posixpath.normpath(posixpath.join("docs", ikon_rel))
-        ikon_bytes = ambil_isi(client, owner, repo, jalur)
-
     def ambil_meta(kunci, default):
         return {
             "id": meta_id.get(kunci, default),
@@ -405,7 +375,6 @@ def kumpulkan(client, owner, repo, cfg):
         "panduan": {"id": render_md(isi_id), "en": render_md(isi_en)},
         "apk": apk,
         "rilis": rilis,
-        "ikon_bytes": ikon_bytes,
     }, "ok"
 
 
@@ -435,8 +404,6 @@ def bangun(out_dir: Path):
     (assets / "fonts").mkdir(parents=True, exist_ok=True)
     for f in ("geist_regular.ttf", "geist_medium.ttf", "geist_mono_regular.ttf"):
         salin(ROOT / "assets" / "fonts" / f, assets / "fonts" / f)
-    for f in ("mark.svg", "mark-dark.svg", "icon-512.png"):
-        salin(ROOT / "assets" / f, assets / f)
     for berkas in ("privacy.html", "CNAME"):
         src = ROOT / berkas
         if src.exists():
@@ -448,12 +415,9 @@ def bangun(out_dir: Path):
 def cek(out_dir: Path, apps):
     galat = []
     wajib = ["index.html", "privacy.html", "CNAME", ".nojekyll", "autosync.html",
-             "assets/mark.svg", "assets/mark-dark.svg", "assets/icon-512.png",
              "assets/fonts/geist_regular.ttf", "assets/fonts/geist_mono_regular.ttf"]
     for app in apps:
         wajib += [f"{app['slug']}/index.html"]
-        if app.get("ikon_bytes"):
-            wajib += [f"{app['slug']}/ikon.png"]
     for berkas in wajib:
         if not (out_dir / berkas).exists():
             galat.append(f"hilang: {berkas}")
@@ -463,7 +427,7 @@ def cek(out_dir: Path, apps):
             galat.append(f"tautan APK tidak ada di {app['slug']}")
         if "<script" not in teks or "data-l" not in teks:
             galat.append(f"skrip bahasa tidak ada di {app['slug']}")
-        if 'class="katalog"' in teks or "data-salin=" in teks or "screenshot.png" in teks:
+        if 'class="katalog"' in teks or "data-salin=" in teks or "screenshot.png" in teks or "<img" in teks:
             galat.append(f"bagian non-panduan masih ada di {app['slug']}")
     if galat:
         print("GAGAL CEK:")

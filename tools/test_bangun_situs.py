@@ -50,7 +50,6 @@ class TestHalamanPanduanMarkdown(unittest.TestCase):
             },
             "apk": "https://example.invalid/inspect.apk",
             "rilis": {"tag_name": "v1.0.0", "published_at": "2027-01-02T00:00:00Z"},
-            "ikon_bytes": None,
             # Data katalog lama tidak boleh ikut tampil di situs.
             "katalog": [{"title": "Tab Repo", "path": "app/GithubBrowserScreen.kt"}],
         }
@@ -59,10 +58,12 @@ class TestHalamanPanduanMarkdown(unittest.TestCase):
             (out / "inspect").mkdir()
             (out / "inspect" / "katalog.json").write_text("{}", encoding="utf-8")
             (out / "inspect" / "screenshot.png").write_bytes(b"lama")
+            (out / "inspect" / "ikon.png").write_bytes(b"lama")
             bangun_situs.bangun_halaman_app(app, out)
             teks = (out / "inspect" / "index.html").read_text(encoding="utf-8")
             self.assertFalse((out / "inspect" / "katalog.json").exists())
             self.assertFalse((out / "inspect" / "screenshot.png").exists())
+            self.assertFalse((out / "inspect" / "ikon.png").exists())
         self.assertIn('<div class="panduan">', teks)
         self.assertIn("<h2>Pasang</h2>", teks)
         self.assertIn("<li>Unduh aplikasi.</li>", teks)
@@ -70,6 +71,12 @@ class TestHalamanPanduanMarkdown(unittest.TestCase):
         self.assertNotIn("data-salin=", teks)
         self.assertNotIn("screenshot.png", teks)
         self.assertNotIn("GithubBrowserScreen.kt", teks)
+        self.assertNotIn("<img", teks)
+
+    def test_render_md_tanpa_gambar(self):
+        html_md = bangun_situs.render_md("## Pasang\n\n![tangkapan](gambar.png)\n\nTeks.")
+        self.assertNotIn("<img", html_md)
+        self.assertIn("Teks.", html_md)
 
 
 if __name__ == "__main__":
