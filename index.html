@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>runee.fun</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121417">
+<meta property="og:title" content="runee.fun">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://runee.fun/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<style>
+@font-face{font-family:Geist;font-weight:400;src:url(./assets/fonts/geist_regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Geist;font-weight:500;src:url(./assets/fonts/geist_medium.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Geist Mono";font-weight:400;src:url(./assets/fonts/geist_mono_regular.ttf) format("truetype");font-display:swap}
+:root{--primary:#111827;--primary-soft:#6B7280;--on-primary:#FFFFFF;--bg:#FFFFFF;
+--surface:#FAFAFA;--surface-v:#F4F4F5;--outline:#E5E7EB;--text:#111827;--text2:#52525B;
+--sans:Geist,Inter,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--primary:#F3F4F6;--primary-soft:#9CA3AF;
+--on-primary:#121417;--bg:#121417;--surface:#181B20;--surface-v:#22262C;
+--outline:#272A30;--text:#F3F4F6;--text2:#9CA3AF}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font-family:var(--sans);color:var(--text);line-height:1.6;font-size:16px}
+main{max-width:840px;margin:0 auto;padding:48px 20px 64px}
+a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.kepala{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.kepala img{width:64px;height:64px;border-radius:14px}
+.merek{display:flex;align-items:center;gap:10px;margin-bottom:32px;color:var(--text);text-decoration:none}
+.merek img{width:32px;height:32px}
+.merek img.mark-gelap{display:none}
+.merek b{font-weight:500;font-size:20px;letter-spacing:-.01em}
+@media (prefers-color-scheme:dark){
+ .merek img.mark-terang{display:none}
+ .merek img.mark-gelap{display:block}}
+h1{font-size:28px;font-weight:500;line-height:36px;margin:0;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:500;margin:32px 0 8px}
+h3{font-size:16px;font-weight:500;margin:24px 0 8px}
+.ringkas{color:var(--text2);margin:4px 0 0}
+.tombol{display:inline-block;background:var(--primary);color:var(--on-primary);
+padding:10px 24px;border-radius:10px;font-weight:500;font-size:14px;margin:8px 0 0;
+text-decoration:none}
+.tombol.sekunder{background:var(--surface-v);color:var(--text)}
+.kartu{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 0;
+border-bottom:1px solid var(--outline);color:var(--text);text-decoration:none}
+.kartu:first-of-type{border-top:1px solid var(--outline)}
+.kartu img{width:48px;height:48px;border-radius:10px;flex:none}
+.kartu strong{display:block;font-weight:500;font-size:16px}
+.kartu span{color:var(--text2);font-size:14px}
+.demo-sesi{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
+.demo-bingkai{width:100%;height:610px;border:1px solid var(--outline);background:var(--bg);display:block}
+@media (max-width:700px){.demo-bingkai{height:760px}}
+.panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
+.panduan img{max-width:100%;height:auto}
+pre,code{font-family:var(--mono);font-size:13px}
+pre{background:var(--surface-v);padding:12px;overflow:auto}
+code{background:var(--surface-v);padding:1px 4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{border-bottom:1px solid var(--outline);padding:8px;text-align:left;vertical-align:top}
+blockquote{margin:12px 0;padding:4px 16px;border-left:3px solid var(--primary-soft);color:var(--text2)}
+footer{margin-top:48px;color:var(--text2);font-size:12px;font-family:var(--mono)}
+/* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
+html:not([data-l="id"]) .l-id{display:none!important}
+html[data-l="id"] .l-en{display:none!important}
+</style>
+<link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./assets/icon-512.png">
+<link rel="apple-touch-icon" href="./assets/icon-512.png">
+<script>
+(function(){
+  var root=document.documentElement;
+  // Bahasa perangkat = preferensi teratas. "in" adalah kode lama Indonesia (sebagian Android).
+  function bahasa(){
+    var daftar=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+    var utama=String(daftar[0]||'').toLowerCase().split('-')[0];
+    return (utama==='id'||utama==='in')?'id':'en';
+  }
+  function terapkan(){
+    var b=bahasa();
+    if(root.getAttribute('data-l')!==b)root.setAttribute('data-l',b);
+    if(root.lang!==b)root.lang=b;
+  }
+  terapkan();
+  // Bahasa perangkat berubah saat halaman terbuka: langsung berganti tanpa muat ulang.
+  window.addEventListener('languagechange',terapkan);
+  // Halaman dari cache (tombol back/forward) dan tab yang kembali aktif.
+  window.addEventListener('pageshow',terapkan);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)terapkan();});
+})();
+</script>
+
+</head>
+<body>
+<main>
+<a class="merek" href="./"><img class="mark-terang" src="./assets/mark.svg" alt=""><img class="mark-gelap" src="./assets/mark-dark.svg" alt=""><b>runee.fun</b></a>
+<div class="kepala"><div><h1>runee.fun</h1><p class="ringkas"><span class="l-id" lang="id">Aplikasi kecil, untuk satu tujuan.</span><span class="l-en" lang="en">Small apps, one purpose each.</span></p></div></div><a class="kartu" href="autosync/"><img src="autosync/ikon.png" alt=""><div><strong>AutoSync</strong><span><span class="l-id" lang="id">Sinkron dan mirror otomatis folder perangkat ke Google Drive.</span><span class="l-en" lang="en">Automatically sync and mirror device folders to Google Drive.</span></span></div></a><a class="kartu" href="keyboard/"><img src="keyboard/ikon.png" alt=""><div><strong>Keyboard</strong><span><span class="l-id" lang="id">Keyboard Android ringan dengan tombol Ctrl, papan klip, kamus pribadi, kode OTP, dan cadangan terenkripsi di perangkat.</span><span class="l-en" lang="en">A light Android keyboard with a Ctrl key, clipboard history, a personal dictionary, OTP codes, and encrypted local backup.</span></span></div></a><a class="kartu" href="inspect/"><img src="inspect/ikon.png" alt=""><div><strong>Inspect</strong><span><span class="l-id" lang="id">Pratinjau UI, penjelajah Markdown dan JSON GitHub, serta ruang kerja.</span><span class="l-en" lang="en">UI preview, GitHub Markdown and JSON browser, and workspace viewer.</span></span></div></a><p class="ringkas"><span class="l-id" lang="id">Kebijakan privasi: </span><span class="l-en" lang="en">Privacy policy: </span><a href="privacy.html">privacy.html</a></p>
+<footer>runee.fun</footer>
+</main>
+</body>
+</html>
