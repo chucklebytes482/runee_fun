@@ -21,6 +21,11 @@ class TestPeriksaIstilah(unittest.TestCase):
                 with self.assertRaises(bangun_situs.PanduanTerlarang):
                     bangun_situs.periksa_istilah("keyboard", "id", teks)
 
+    def test_panduan_panjang_ditolak(self):
+        with self.assertRaises(bangun_situs.PanduanTerlarang):
+            bangun_situs.periksa_panjang("keyboard", "id", "\n".join(["x"] * 46))
+        bangun_situs.periksa_panjang("keyboard", "id", "\n".join(["x"] * 45))
+
     def test_teks_pengguna_lolos(self):
         bangun_situs.periksa_istilah(
             "keyboard", "id",

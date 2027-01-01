@@ -128,6 +128,17 @@ class PanduanTerlarang(RuntimeError):
     pass
 
 
+MAKS_BARIS_PANDUAN = 45
+
+
+def periksa_panjang(repo, bahasa, teks):
+    """Panduan ringkas saja: gagal bila melebihi MAKS_BARIS_PANDUAN baris."""
+    baris = len(teks.splitlines())
+    if baris > MAKS_BARIS_PANDUAN:
+        raise PanduanTerlarang(
+            f"{repo} docs/panduan.{bahasa}.md {baris} baris, maks {MAKS_BARIS_PANDUAN}")
+
+
 def periksa_istilah(repo, bahasa, teks):
     """Gagal bila panduan memuat istilah teknis yang dilarang untuk pengguna."""
     temuan = sorted({m.group(0) for m in POLA_TERLARANG.finditer(teks)})
@@ -368,6 +379,7 @@ def kumpulkan(client, owner, repo, cfg):
 
     for lang in ("id", "en"):
         periksa_istilah(repo, lang, docs[lang])
+        periksa_panjang(repo, lang, docs[lang])
     for path_rel in ("preview/src/data/guideCatalog.ts", "preview/src/components/GuideView.tsx"):
         guide_b = ambil_isi(client, owner, repo, path_rel)
         if guide_b is not None:
