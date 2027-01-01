@@ -49,9 +49,9 @@ border-bottom:1px solid var(--outline);color:var(--text);text-decoration:none}
 .kartu img{width:48px;height:48px;border-radius:10px;flex:none}
 .kartu strong{display:block;font-weight:500;font-size:16px}
 .kartu span{color:var(--text2);font-size:14px}
-.demo-sesi{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
-.demo-bingkai{width:100%;height:610px;border:1px solid var(--outline);background:var(--bg);display:block}
-@media (max-width:700px){.demo-bingkai{height:760px}}
+.tampilan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
+.tampilan figure{margin:0 auto;max-width:420px}
+.tampilan svg{width:100%;height:auto;display:block;border:1px solid var(--outline);border-radius:18px;background:var(--surface)}
 .panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
 .panduan img{max-width:100%;height:auto}
 pre,code{font-family:var(--mono);font-size:13px}
@@ -96,7 +96,7 @@ html[data-l="id"] .l-en{display:none!important}
 <body>
 <main>
 <a class="merek" href="../"><img class="mark-terang" src="../assets/mark.svg" alt=""><img class="mark-gelap" src="../assets/mark-dark.svg" alt=""><b>runee.fun</b></a>
-<div class="kepala"><img src="ikon.png" alt=""><div><h1>AutoSync</h1><p class="ringkas"><span class="l-id" lang="id">Sinkron dan mirror otomatis folder perangkat ke Google Drive.</span><span class="l-en" lang="en">Automatically sync and mirror device folders to Google Drive.</span></p></div></div><p><span class="l-id" lang="id"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/autosync-v1.0.16/autosync-v1.0.16-arm64-v8a.apk">Unduh APK</a></span><span class="l-en" lang="en"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/autosync-v1.0.16/autosync-v1.0.16-arm64-v8a.apk">Download APK</a></span></p><p class="ringkas"><span class="l-id" lang="id">Versi v1.0.16 · 28 Desember 2026, 18.47 WIB</span><span class="l-en" lang="en">Version v1.0.16 · 28 December 2026, 18:47 UTC+7</span></p><section class="demo-sesi"><h2><span class="l-id" lang="id">Coba langsung</span><span class="l-en" lang="en">Try it interactively</span></h2><iframe class="demo-bingkai" src="demo/?guide=1" title="AutoSync" loading="lazy"></iframe></section><div class="panduan"><div class="l-id" lang="id"><h2>Pasang</h2>
+<div class="kepala"><img src="ikon.png" alt=""><div><h1>AutoSync</h1><p class="ringkas"><span class="l-id" lang="id">Sinkron dan mirror otomatis folder perangkat ke Google Drive.</span><span class="l-en" lang="en">Automatically sync and mirror device folders to Google Drive.</span></p></div></div><p><span class="l-id" lang="id"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/autosync-v1.0.18/autosync-v1.0.18-arm64-v8a.apk">Unduh APK</a></span><span class="l-en" lang="en"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/autosync-v1.0.18/autosync-v1.0.18-arm64-v8a.apk">Download APK</a></span></p><p class="ringkas"><span class="l-id" lang="id">Versi v1.0.18 · 1 Januari 2027, 22.22 WIB</span><span class="l-en" lang="en">Version v1.0.18 · 1 January 2027, 22:22 UTC+7</span></p><div class="panduan"><div class="l-id" lang="id"><h2>Pasang</h2>
 <ol>
 <li>Unduh dengan tombol unduh di halaman ini.</li>
 <li>Buka berkas yang sudah diunduh. Aplikasi butuh Android 8 atau lebih baru. Izinkan pemasangan dari sumber ini bila diminta.</li>
@@ -105,9 +105,7 @@ html[data-l="id"] .l-en{display:none!important}
 <ol>
 <li>Hubungkan akun Google Drive dari layar utama.</li>
 <li>Berikan izin akses semua berkas bila diminta agar daftar folder perangkat terbaca.</li>
-<li>Pada daftar folder perangkat, ketuk <strong>Sinkron sekarang</strong> untuk mirror folder itu ke Drive; kemajuan tampil sebagai persentase. Isi Drive disamakan 100% dengan perangkat: berkas yang sama dilewati, yang berubah ditimpa, dan item Drive yang tidak ada lagi di perangkat dipindah ke Sampah.</li>
-<li>Ketuk baris akun Google Drive untuk membuka penjelajah folder Drive (buat folder baru, unggah berkas atau folder, atau pindahkan item ke Sampah Drive).</li>
-<li>Saat mengunggah folder dengan opsi <strong>Mirror</strong>, item yang tidak ada lagi di perangkat dipindahkan ke Sampah Drive.</li>
+<li>Pada daftar folder perangkat, ketuk ikon sinkron untuk mirror folder itu ke Drive sekarang; kemajuan tampil sebagai persentase. Ketuk ikon kalender di folder yang sama untuk menyalakan/mematikan penjadwalan mingguan (satu putaran sekarang, lalu tiap 7 hari lewat WorkManager walau aplikasi tidak dibuka; bisa tertunda oleh penghemat baterai). Ikon kalender berwarna berarti jadwal mingguan aktif. Isi Drive disamakan 100% dengan perangkat: berkas yang sama dilewati, yang berubah ditimpa, dan item Drive yang tidak ada lagi di perangkat dipindah ke Sampah, termasuk folder Drive dari folder perangkat di documents yang sudah dihapus (terdeteksi pada putaran folder mana pun yang masih ada atau jadwal mingguan folder itu sendiri).</li>
 </ol>
 <h2>Izin</h2>
 <ul>
@@ -130,9 +128,7 @@ html[data-l="id"] .l-en{display:none!important}
 <ol>
 <li>Connect your Google Drive account from the main screen.</li>
 <li>Grant All files access when prompted so your device folders can be listed.</li>
-<li>On the device folder list, tap <strong>Sync now</strong> to mirror that folder to Drive; progress shows as a percentage. Drive is matched 100% to the device: unchanged files are skipped, changed files are overwritten, and Drive items missing on the device are moved to Trash.</li>
-<li>Tap the Google Drive account row to browse Drive folders (create folders, upload files or folders, or move items to Drive Trash).</li>
-<li>When uploading folders with <strong>Mirror</strong> enabled, items missing on the device are moved to Drive Trash.</li>
+<li>On the device folder list, tap the sync icon to mirror that folder to Drive now; progress shows as a percentage. Tap the calendar icon on the same folder to turn the weekly schedule on/off (one run now, then every 7 days via WorkManager even if the app is not opened; battery saving may delay it). A colored calendar icon means the weekly schedule is on. Drive is matched 100% to the device: unchanged files are skipped, changed files are overwritten, and Drive items missing on the device are moved to Trash, including the Drive folder of a device folder in documents that was deleted (detected on any remaining folder's run or that folder's own weekly schedule).</li>
 </ol>
 <h2>Permissions</h2>
 <ul>
