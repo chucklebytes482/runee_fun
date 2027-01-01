@@ -5,7 +5,9 @@ Panduan pengguna yang memuat istilah teknis terlarang membuat
 bangun_situs gagal; pemindai harus tetap menangkapnya dan teks
 pengguna biasa harus lolos.
 """
+import tempfile
 import unittest
+from pathlib import Path
 
 import bangun_situs
 
@@ -33,6 +35,41 @@ class TestPeriksaIstilah(unittest.TestCase):
         bangun_situs.periksa_istilah(
             "coder", "en",
             "the verified fastest stable complete model for building apps")
+
+
+class TestHalamanPanduanMarkdown(unittest.TestCase):
+    def test_halaman_cukup_panduan_teks_markdown_rapi(self):
+        app = {
+            "slug": "inspect",
+            "repo_full": "chucklebytes482/inspect",
+            "nama": {"id": "Inspect", "en": "Inspect"},
+            "ringkas": {"id": "Panduan singkat.", "en": "Short guide."},
+            "panduan": {
+                "id": bangun_situs.render_md("## Pasang\n\n- Unduh aplikasi.\n- Buka aplikasi."),
+                "en": bangun_situs.render_md("## Install\n\n- Download the app.\n- Open the app."),
+            },
+            "apk": "https://example.invalid/inspect.apk",
+            "rilis": {"tag_name": "v1.0.0", "published_at": "2027-01-02T00:00:00Z"},
+            "ikon_bytes": None,
+            # Data katalog lama tidak boleh ikut tampil di situs.
+            "katalog": [{"title": "Tab Repo", "path": "app/GithubBrowserScreen.kt"}],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "inspect").mkdir()
+            (out / "inspect" / "katalog.json").write_text("{}", encoding="utf-8")
+            (out / "inspect" / "screenshot.png").write_bytes(b"lama")
+            bangun_situs.bangun_halaman_app(app, out)
+            teks = (out / "inspect" / "index.html").read_text(encoding="utf-8")
+            self.assertFalse((out / "inspect" / "katalog.json").exists())
+            self.assertFalse((out / "inspect" / "screenshot.png").exists())
+        self.assertIn('<div class="panduan">', teks)
+        self.assertIn("<h2>Pasang</h2>", teks)
+        self.assertIn("<li>Unduh aplikasi.</li>", teks)
+        self.assertNotIn('class="katalog"', teks)
+        self.assertNotIn("data-salin=", teks)
+        self.assertNotIn("screenshot.png", teks)
+        self.assertNotIn("GithubBrowserScreen.kt", teks)
 
 
 if __name__ == "__main__":

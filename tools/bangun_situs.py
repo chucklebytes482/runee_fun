@@ -4,7 +4,7 @@
 Untuk tiap repo di apps.json:
 - ambil GitHub Release terbaru; tanpa release -> dilewati (tidak tampil).
 - ambil docs/panduan.id.md dan docs/panduan.en.md dari branch main.
-- tulis <slug>/index.html, <slug>/ikon.png, dan <slug>.html (redirect).
+- tulis <slug>/index.html berisi panduan teks Markdown saja, <slug>/ikon.png, dan <slug>.html (redirect).
 Lalu tulis index.html dan salin privacy.html, CNAME, .nojekyll.
 
 Pemakaian:
@@ -198,11 +198,14 @@ border-bottom:1px solid var(--outline);color:var(--text);text-decoration:none}
 .kartu img{width:48px;height:48px;border-radius:10px;flex:none}
 .kartu strong{display:block;font-weight:500;font-size:16px}
 .kartu span{color:var(--text2);font-size:14px}
-.tampilan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
-.tampilan figure{margin:0 auto;max-width:420px}
-.tampilan svg{width:100%;height:auto;display:block;border:1px solid var(--outline);border-radius:18px;background:var(--surface)}
 .panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
 .panduan img{max-width:100%;height:auto}
+.panduan p{margin:12px 0}
+.panduan ul,.panduan ol{margin:12px 0;padding-left:24px}
+.panduan li{margin:6px 0}
+.panduan li>p{margin:6px 0}
+.panduan hr{border:0;border-top:1px solid var(--outline);margin:24px 0}
+.panduan a{overflow-wrap:anywhere}
 pre,code{font-family:var(--mono);font-size:13px}
 pre{background:var(--surface-v);padding:12px;overflow:auto}
 code{background:var(--surface-v);padding:1px 4px}
@@ -309,25 +312,19 @@ def bangun_halaman_app(app, out_dir):
         f'<p>{dua_bahasa(tombol_id, tombol_en, "span")}</p>'
         f'<p class="ringkas">{dua_bahasa(f"Versi {versi}{sep_id}", f"Version {versi}{sep_en}", "span")}</p>'
     )
-    demo = ""
-    if app.get("punya_screenshot"):
-        demo = (
-            '<section class="tampilan">'
-            f'<h2>{dua_bahasa("Tampilan aplikasi", "App preview", "span")}</h2>'
-            f'<figure>{svg_beranotasi(nama["en"], app.get("katalog", []))}</figure>'
-            "</section>"
-        )
     panduan = (
         '<div class="panduan">'
         f'{dua_bahasa(app["panduan"]["id"], app["panduan"]["en"])}'
         "</div>"
     )
-    isi = kepala + unduh + demo + panduan + (
+    isi = kepala + unduh + panduan + (
         f'<p><a href="../">{dua_bahasa("Semua aplikasi", "All apps", "span")}</a></p>'
     )
     judul = f'{app["nama"]["en"]} — runee.fun'
     (out_dir / slug).mkdir(parents=True, exist_ok=True)
     (out_dir / slug / "index.html").write_text(halaman(judul, isi, akar="../"), encoding="utf-8")
+    for usang in ("katalog.json", "screenshot.png"):
+        (out_dir / slug / usang).unlink(missing_ok=True)
     if app.get("ikon_bytes"):
         (out_dir / slug / "ikon.png").write_bytes(app["ikon_bytes"])
     # Alamat lama <slug>.html tetap berfungsi lewat redirect.
@@ -401,6 +398,7 @@ def kumpulkan(client, owner, repo, cfg):
 
     return {
         "slug": repo.lower(),
+        "repo_full": f"{owner}/{repo}",
         "nama": {"id": meta_id.get("nama", repo), "en": meta_en.get("nama", repo)},
         "ringkas": ambil_meta("ringkas", ""),
         "urutan": int(meta_id.get("urutan", meta_en.get("urutan", 100)) or 100),
@@ -411,59 +409,7 @@ def kumpulkan(client, owner, repo, cfg):
     }, "ok"
 
 
-def svg_beranotasi(nama, items):
-    """Screenshot dengan penjelasan langsung di gambar: panah + label katalog.
-
-    Label katalog diletakkan bergantian kiri/kanan dengan panah menunjuk ke
-    badan screenshot. Tanpa JS/klik.
-    """
-    label = items[:6] or ["Tampilan utama"]
-    tinggi = 900
-    bagian = [
-        f'<svg viewBox="0 0 720 {tinggi}" role="img" '
-        f'aria-label="Screenshot {html.escape(nama)}">',
-        '<defs><marker id="panah" markerWidth="8" markerHeight="8" refX="7" refY="4" '
-        'orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#E11D48"/></marker></defs>',
-        '<image href="screenshot.png" x="180" y="20" width="360" height="800" '
-        'preserveAspectRatio="xMidYMin slice"/>',
-    ]
-    for i, teks in enumerate(label):
-        y = 110 + i * 130
-        kiri = i % 2 == 0
-        x_label = 8 if kiri else 712
-        anchor = "start" if kiri else "end"
-        x_panah = 176 if kiri else 544
-        x_mulai = 150 if kiri else 570
-        bagian.append(
-            f'<line x1="{x_mulai}" y1="{y}" x2="{x_panah}" y2="{y}" '
-            f'stroke="#E11D48" stroke-width="4" marker-end="url(#panah)"/>'
-            f'<text x="{x_label}" y="{y - 10}" text-anchor="{anchor}" '
-            f'font-size="21" font-weight="600" fill="currentColor">'
-            f'{html.escape(str(teks)[:26])}</text>')
-    bagian.append("</svg>")
-    return "".join(bagian)
-
-
-def ambil_screenshot(client, owner, repo, out_slug_dir: Path) -> bool:
-    """Ambil screenshot emulator + katalog dari cabang preview-dist repo aplikasi."""
-    shot = ambil_isi(client, owner, repo, "screenshot.png", ref="preview-dist")
-    if not shot:
-        return False
-    katalog_b = ambil_isi(client, owner, repo, "catalog.json", ref="preview-dist")
-    items = []
-    if katalog_b:
-        try:
-            items = json.loads(katalog_b.decode("utf-8")).get("items", [])
-        except (ValueError, UnicodeDecodeError):
-            items = []
-    out_slug_dir.mkdir(parents=True, exist_ok=True)
-    (out_slug_dir / "screenshot.png").write_bytes(shot)
-    (out_slug_dir / "katalog.json").write_text(
-        json.dumps({"items": items}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return True
-
-
-def bangun(out_dir: Path, skip_demo: bool = False):
+def bangun(out_dir: Path):
     cfg = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
     owner = cfg["owner"]
     apps = []
@@ -475,12 +421,6 @@ def bangun(out_dir: Path, skip_demo: bool = False):
                 print(f"LEWAT  {repo}: {status}")
                 continue
             print(f"OK     {repo}: {app['rilis'].get('tag_name')} -> /{app['slug']}/")
-            app["punya_screenshot"] = False
-            app["katalog"] = []
-            if not skip_demo and ambil_screenshot(client, owner, repo, out_dir / app["slug"]):
-                app["punya_screenshot"] = True
-                katalog_path = out_dir / app["slug"] / "katalog.json"
-                app["katalog"] = json.loads(katalog_path.read_text(encoding="utf-8")).get("items", [])
             apps.append(app)
 
     if not apps:
@@ -514,8 +454,6 @@ def cek(out_dir: Path, apps):
         wajib += [f"{app['slug']}/index.html"]
         if app.get("ikon_bytes"):
             wajib += [f"{app['slug']}/ikon.png"]
-        if app.get("punya_screenshot"):
-            wajib += [f"{app['slug']}/screenshot.png"]
     for berkas in wajib:
         if not (out_dir / berkas).exists():
             galat.append(f"hilang: {berkas}")
@@ -525,8 +463,8 @@ def cek(out_dir: Path, apps):
             galat.append(f"tautan APK tidak ada di {app['slug']}")
         if "<script" not in teks or "data-l" not in teks:
             galat.append(f"skrip bahasa tidak ada di {app['slug']}")
-        if app.get("punya_screenshot") and ("screenshot.png" not in teks or "marker-end" not in teks):
-            galat.append(f"screenshot beranotasi tidak ada di {app['slug']}")
+        if 'class="katalog"' in teks or "data-salin=" in teks or "screenshot.png" in teks:
+            galat.append(f"bagian non-panduan masih ada di {app['slug']}")
     if galat:
         print("GAGAL CEK:")
         for g in galat:
@@ -540,18 +478,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cek", action="store_true", help="bangun ke folder sementara lalu cek")
     ap.add_argument("--keluar", help="folder keluaran (default: root repo)")
-    ap.add_argument("--tanpa-demo", action="store_true", help="lewati pengambilan screenshot preview")
     args = ap.parse_args()
 
     if args.cek:
         tmp = Path(tempfile.mkdtemp(prefix="runee-situs-"))
-        apps = bangun(tmp, skip_demo=args.tanpa_demo)
+        apps = bangun(tmp)
         ok = cek(tmp, apps)
         print("Keluaran:", tmp)
         sys.exit(0 if ok else 1)
 
     out = Path(args.keluar) if args.keluar else ROOT
-    apps = bangun(out, skip_demo=args.tanpa_demo)
+    apps = bangun(out)
     if not apps:
         print("GAGAL: tidak ada aplikasi yang punya rilis; situs tidak diubah.")
         sys.exit(1)
