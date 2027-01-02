@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
-"""Uji regresi pemindai istilah panduan situs (stddev/09-situs.md §8).
-
-Panduan pengguna yang memuat istilah teknis terlarang membuat
-bangun_situs gagal; pemindai harus tetap menangkapnya dan teks
-pengguna biasa harus lolos.
-"""
+"""Uji regresi pemindai istilah, ikon APK, Panduan Umum, TOC, dan fitur Markdown situs."""
 import tempfile
 import unittest
 from pathlib import Path
 
 import bangun_situs
+
+PNG_DUMMY = b"\x89PNG\r\n\x1a\n" + b"\x00" * 24
 
 
 class TestPeriksaIstilah(unittest.TestCase):
@@ -36,15 +33,21 @@ class TestPeriksaIstilah(unittest.TestCase):
             "coder", "en",
             "the verified fastest stable complete model for building apps")
 
+    def test_panduan_umum_bebas_istilah_terlarang(self):
+        bangun_situs.periksa_istilah("runee_fun", "id", bangun_situs.PANDUAN_UMUM_ID)
+        bangun_situs.periksa_istilah("runee_fun", "en", bangun_situs.PANDUAN_UMUM_EN)
+
 
 class TestHalamanPanduanMarkdown(unittest.TestCase):
-    def test_halaman_cukup_panduan_teks_markdown_rapi(self):
+    def test_halaman_app_ikon_apk_toc_admonition_dan_warna(self):
         panduan_id, toc_id = bangun_situs.render_md_dan_toc(
-            "## Pasang\n\n- Unduh aplikasi.\n- Buka aplikasi.\n\n## Pakai\n\nMulai cepat.",
+            '## Pasang\n\n!!! tip "Aman"\n    Unduh dari situs resmi.\n\n'
+            '| Fitur | Status |\n| --- | --- |\n| Tema gelap | Ya |\n| Iklan | Tidak |\n\n'
+            '## Pakai\n\nMulai cepat.',
             prefix="id-",
         )
         panduan_en, toc_en = bangun_situs.render_md_dan_toc(
-            "## Install\n\n- Download the app.\n- Open the app.\n\n## Use\n\nQuick start.",
+            '## Install\n\n!!! info "Info"\n    Download from the official site.\n\n## Use\n\nQuick start.',
             prefix="en-",
         )
         app = {
@@ -54,9 +57,10 @@ class TestHalamanPanduanMarkdown(unittest.TestCase):
             "ringkas": {"id": "Panduan singkat.", "en": "Short guide."},
             "panduan": {"id": panduan_id, "en": panduan_en},
             "toc": {"id": toc_id, "en": toc_en},
+            "icon_bytes": PNG_DUMMY,
+            "has_icon": True,
             "apk": "https://example.invalid/inspect.apk",
             "rilis": {"tag_name": "v1.0.0", "published_at": "2027-01-02T00:00:00Z"},
-            # Data katalog lama tidak boleh ikut tampil di situs.
             "katalog": [{"title": "Tab Repo", "path": "app/GithubBrowserScreen.kt"}],
         }
         with tempfile.TemporaryDirectory() as tmp:
@@ -65,26 +69,29 @@ class TestHalamanPanduanMarkdown(unittest.TestCase):
             (out / "inspect" / "katalog.json").write_text("{}", encoding="utf-8")
             (out / "inspect" / "screenshot.png").write_bytes(b"lama")
             (out / "inspect" / "ikon.png").write_bytes(b"lama")
-            bangun_situs.bangun_halaman_app(app, out)
+            bangun_situs.bangun_halaman_app(app, out, all_apps=[app])
             teks = (out / "inspect" / "index.html").read_text(encoding="utf-8")
+            self.assertTrue((out / "inspect" / "icon.png").exists())
             self.assertFalse((out / "inspect" / "katalog.json").exists())
             self.assertFalse((out / "inspect" / "screenshot.png").exists())
             self.assertFalse((out / "inspect" / "ikon.png").exists())
-        self.assertIn('<div class="panduan">', teks)
+        self.assertIn('class="panduan"', teks)
         self.assertIn('id="id-pasang"', teks)
         self.assertIn('id="en-install"', teks)
-        self.assertIn("<li>Unduh aplikasi.</li>", teks)
+        self.assertIn("h2-ico hi-emerald", teks)
+        self.assertIn("admonition tip", teks)
+        self.assertIn("st-pill st-ok", teks)
+        self.assertIn("st-pill st-no", teks)
+        self.assertIn("sidebar-apps", teks)
         self.assertIn("toc-desktop", teks)
         self.assertIn("toc-mobile", teks)
-        self.assertIn('href="#id-pasang"', teks)
-        self.assertIn('href="#en-use"', teks)
+        self.assertIn("../inspect/icon.png", teks)
         self.assertIn('class="merek-nama" href="../">runee.fun</a>', teks)
-        self.assertIn('href="mailto:abdulkarim94786@gmail.com">by abdulkarim94786@gmail.com</a>', teks)
+        self.assertIn('href="mailto:abdulkarim94786@gmail.com"', teks)
         self.assertNotIn('class="katalog"', teks)
         self.assertNotIn("data-salin=", teks)
         self.assertNotIn("screenshot.png", teks)
         self.assertNotIn("GithubBrowserScreen.kt", teks)
-        self.assertNotIn("<img", teks)
 
     def test_toc_kosong_bila_heading_kurang_dari_dua(self):
         _, toc_html = bangun_situs.render_md_dan_toc("## Tunggal\n\nHanya satu bagian.", prefix="id-")
@@ -95,20 +102,30 @@ class TestHalamanPanduanMarkdown(unittest.TestCase):
         self.assertNotIn("<img", html_md)
         self.assertIn("Teks.", html_md)
 
-    def test_beranda_branding_dua_baris_dan_grid(self):
+    def test_beranda_dan_panduan_umum_lengkap(self):
         apps = [{
             "slug": "inspect",
             "nama": {"id": "Inspect", "en": "Inspect"},
             "ringkas": {"id": "Ringkasan ID.", "en": "EN summary."},
+            "icon_bytes": PNG_DUMMY,
+            "has_icon": True,
+            "rilis": {"tag_name": "v1.0.0", "published_at": "2027-01-02T00:00:00Z"},
         }]
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
+            bangun_situs.bangun_panduan_umum(apps, out)
             bangun_situs.bangun_index(apps, out)
-            teks = (out / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="merek-nama" href="./">runee.fun</a>', teks)
-        self.assertIn('href="mailto:abdulkarim94786@gmail.com">by abdulkarim94786@gmail.com</a>', teks)
-        self.assertIn('class="grid"', teks)
-        self.assertIn('href="inspect/"', teks)
+            idx = (out / "index.html").read_text(encoding="utf-8")
+            pnd = (out / "panduan" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('class="merek-nama" href="./">runee.fun</a>', idx)
+        self.assertIn('href="mailto:abdulkarim94786@gmail.com"', idx)
+        self.assertIn('inspect/icon.png', idx)
+        self.assertIn('id="cari-app"', idx)
+        self.assertIn('overview-box', idx)
+        self.assertIn('st-pill st-ok', idx)
+        self.assertIn('admonition info', pnd)
+        self.assertIn('toc-desktop', pnd)
+        self.assertIn('Daftar Aplikasi Aktif', pnd)
 
 
 if __name__ == "__main__":
