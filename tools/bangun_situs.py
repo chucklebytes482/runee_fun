@@ -659,21 +659,6 @@ border-radius:0 10px 10px 0;color:var(--text)}
 .doc-bawah a{display:inline-flex;align-items:center;gap:6px;color:var(--text2);font-weight:500;text-decoration:none}
 .doc-bawah a:hover{color:var(--accent)}
 .doc-bawah .ico{width:14px;height:14px}
-/* Footer */
-footer{margin-top:52px;border-top:1px solid var(--outline);background:var(--surface);position:relative}
-footer::before{content:"";display:block;height:2px;background:var(--grad-brand);opacity:.7}
-.footer-inner{max-width:1280px;margin:0 auto;padding:24px 20px 36px;display:flex;flex-wrap:wrap;
-align-items:center;justify-content:space-between;gap:18px}
-.footer-links{display:flex;flex-wrap:wrap;gap:10px}
-.footer-links a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;
-border:1px solid var(--outline);background:var(--bg);color:var(--text2);font-size:12px;
-font-family:var(--mono);text-decoration:none;transition:all .12s}
-.footer-links a:hover{color:var(--text);border-color:var(--accent)}
-.footer-links .ico{width:13px;height:13px}
-.footer-links .fl-gh .ico{color:var(--text)}
-.footer-links .fl-mail .ico{color:#EA4335}
-.footer-links .fl-priv .ico{color:var(--emerald)}
-.footer-links .fl-home .ico{color:var(--accent)}
 .ringkas{color:var(--text2);margin:4px 0 0}
 @media (max-width:560px){
   .topbar-inner{padding:10px 14px;gap:10px}
@@ -785,7 +770,7 @@ opacity:0;transform:scale(1.04);transition:opacity 1.6s ease,transform 10s ease-
 .bg-slide.aktif{opacity:1;transform:scale(1.0)}
 .bg-scrim{position:fixed;inset:0;z-index:1;pointer-events:none;
 background:linear-gradient(180deg,rgba(7,11,22,.12) 0%,rgba(9,13,24,.24) 55%,rgba(9,13,24,.38) 100%)}
-.accent-bar,main,footer{position:relative;z-index:2}
+.accent-bar,main{position:relative;z-index:2}
 .accent-bar{height:2px;opacity:.75}
 .topbar{position:sticky;top:0;z-index:30;
 background:linear-gradient(180deg,rgba(9,13,24,.46) 0%,rgba(9,13,24,.16) 100%);
@@ -845,72 +830,85 @@ box-shadow:0 12px 32px -14px rgba(0,0,0,.58)}
 .kartu-meta strong{text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .kartu-desc{color:#E2E8F0;text-shadow:0 1px 4px rgba(0,0,0,.35)}
 .kartu-foot{border-top:0;padding-top:4px}
-.app-hero,.overview-box{background:rgba(11,17,32,.38);backdrop-filter:blur(12px) saturate(135%);
--webkit-backdrop-filter:blur(12px) saturate(135%);
-border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px -16px rgba(0,0,0,.48)}
-.app-hero::before{height:2px;opacity:.65}
-.jendela-halaman{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);
-box-shadow:0 12px 34px -18px rgba(0,0,0,.5)}
+.app-hero,.overview-box{background:rgba(9,13,24,.22);backdrop-filter:blur(5px) saturate(125%);
+-webkit-backdrop-filter:blur(5px) saturate(125%);
+border:0;box-shadow:0 8px 26px -14px rgba(0,0,0,.38)}
+.app-hero::before{height:2px;opacity:.55}
+.app-hero::after{display:none}
+.app-hero h1,.app-hero .ringkas{text-shadow:0 1px 8px rgba(0,0,0,.78),0 0 12px rgba(0,0,0,.42)}
+.jendela-halaman{border-radius:16px;overflow:hidden;border:0;
+box-shadow:0 10px 30px -18px rgba(0,0,0,.38)}
 .buku-bar-atas,.buku-nav,.panduan,.toc-mobile{
-background:rgba(11,17,32,.46);backdrop-filter:blur(14px) saturate(135%);
--webkit-backdrop-filter:blur(14px) saturate(135%);border:0;box-shadow:none}
+background:rgba(9,13,24,.22);backdrop-filter:blur(5px) saturate(125%);
+-webkit-backdrop-filter:blur(5px) saturate(125%);border:0;box-shadow:none}
 .buku-bar-atas{border-radius:0;border-bottom:1px solid rgba(255,255,255,.06)}
 .rel-kemajuan{height:2px;border-left:0;border-right:0;background:rgba(255,255,255,.08)}
 .jendela-halaman .panduan{border-radius:0;border:0}
+.panduan,.panduan h2,.panduan h3,.panduan p,.panduan li,.panduan td,.panduan th,
+.toc-mobile summary,.toc a,.buku-status,.side-judul,.side-item{
+text-shadow:0 1px 6px rgba(0,0,0,.78),0 0 12px rgba(0,0,0,.42)}
 .buku-nav{border-radius:0;border-top:1px solid rgba(255,255,255,.07);box-shadow:none}
-.toc-mobile{border:1px solid rgba(255,255,255,.08)}
-.toc-mobile .toc{border-top:1px solid rgba(255,255,255,.07)}
+.toc-mobile{border:0;border-radius:12px}
+.toc-mobile .toc{border-top:1px solid rgba(255,255,255,.06)}
 .panduan h2{border-bottom:1px solid rgba(255,255,255,.08)}
 .panduan hr{border-top:1px solid rgba(255,255,255,.08)}
-pre{background:rgba(11,17,32,.48);border:1px solid rgba(255,255,255,.08)}
-code{background:rgba(15,23,42,.52)}
-.tabel-wrap{border:1px solid rgba(255,255,255,.08);background:rgba(11,17,32,.26)}
-th{background:rgba(15,23,42,.42);border-bottom:1px solid rgba(255,255,255,.08)}
+pre{background:rgba(9,13,24,.26);border:1px solid rgba(255,255,255,.07)}
+code{background:rgba(9,13,24,.30)}
+.tabel-wrap{border:1px solid rgba(255,255,255,.07);background:rgba(9,13,24,.16)}
+th{background:rgba(9,13,24,.24);border-bottom:1px solid rgba(255,255,255,.08)}
 td{border-bottom:1px solid rgba(255,255,255,.06)}
 .admonition{border:0;border-left:3px solid var(--accent)}
-.app-chip{background:rgba(11,17,32,.36);border:1px solid rgba(255,255,255,.10);
-backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.btn-page{background:rgba(15,23,42,.42);border:1px solid rgba(255,255,255,.12)}
-.toc-desktop,.sidebar-apps{background:rgba(11,17,32,.26);backdrop-filter:blur(10px) saturate(130%);
--webkit-backdrop-filter:blur(10px) saturate(130%);border:0;border-radius:14px;padding:12px}
+.app-chip{background:rgba(9,13,24,.24);border:1px solid rgba(255,255,255,.10);
+backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.btn-page{background:rgba(9,13,24,.26);border:1px solid rgba(255,255,255,.12)}
+.toc-desktop,.sidebar-apps{background:rgba(9,13,24,.18);backdrop-filter:blur(5px) saturate(120%);
+-webkit-backdrop-filter:blur(5px) saturate(120%);border:0;border-radius:14px;padding:12px}
 .daftar-isi .toc-sub{border-left:1px dashed rgba(245,208,97,.28)}
-footer{background:rgba(9,13,24,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-border-top:1px solid rgba(255,255,255,.07)}
-footer::before{display:none}
-.footer-links a{background:rgba(15,23,42,.36);border:1px solid rgba(255,255,255,.10)}
-.daftar-isi .toc-bab>a.aktif .toc-num{color:#0B1120}
+.daftar-isi .toc-bab>a.aktif .toc-num{color:#0B1120;text-shadow:none}
 .app-icon{background:#0F172A;border:1px solid rgba(255,255,255,.16);
 box-shadow:0 6px 18px -8px rgba(0,0,0,.45)}
 @media (max-width:560px){
-  main{padding:14px 10px 44px}
-  .topbar-inner{flex-direction:column;align-items:stretch;padding:8px 10px;gap:6px}
-  .merek{width:100%;padding:7px 11px 7px 9px}
+  main{padding:8px 0 36px}
+  .topbar-inner{flex-direction:column;align-items:stretch;padding:0;gap:2px}
+  .merek{width:100%;padding:9px 16px;border-radius:0;border-left:0;border-right:0}
   .merek-mark{width:34px;height:34px;padding:4px}
   .merek-nama{font-size:16px}
   .merek-by{font-size:clamp(9.5px,2.7vw,11px)}
-  .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;width:100%;
+  .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:100%;
     background:none;border:0;border-radius:0;padding:0}
-  .nav a{justify-content:center;padding:6px 4px;font-size:11.5px;gap:4px;border-radius:8px;min-height:36px}
+  .nav a{justify-content:center;padding:8px 4px;font-size:11.5px;gap:4px;border-radius:0;min-height:38px}
   .nav a span.nav-txt{display:inline!important;font-size:11.5px;white-space:nowrap}
   .nav a .ico{width:14px;height:14px}
-  .hero{padding:22px 14px}
-  .kartu{padding:16px;gap:11px}
-  .app-hero{padding:16px 14px}
+  .hero{padding:20px 16px;border-radius:0;border-left:0;border-right:0;margin-bottom:14px}
+  .toolbar{gap:8px;margin-bottom:12px}
+  .toolbar h2{padding:0 16px}
+  .search-wrap{flex:1 1 100%;max-width:none}
+  .search-wrap .ico{left:16px}
+  .search-input{border-radius:0;border-left:0;border-right:0;padding:11px 16px 11px 42px}
+  .grid{gap:10px}
+  .kartu{padding:16px;gap:11px;border-radius:0;border-left:0;border-right:0}
+  .breadcrumb{padding:0 16px;margin-bottom:10px}
+  .app-chips-mobile{padding:0 16px;margin-bottom:12px}
+  .app-hero{padding:16px;border-radius:0;border-left:0;border-right:0;margin-bottom:12px}
   .app-hero-id{gap:12px;align-items:flex-start}
   .app-hero h1{font-size:23px}
   .app-icon.lg{width:56px;height:56px;border-radius:14px}
   .app-aksi{width:100%;align-items:stretch}
   .app-aksi .tombol{width:100%}
-  .buku-bar-atas{padding:9px 12px;font-size:11px;flex-wrap:wrap;gap:6px}
-  .buku-nav{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"ind ind" "prev next";padding:10px 12px;gap:8px;align-items:center}
+  .toc-mobile{border-radius:0;border-left:0;border-right:0;margin-bottom:12px}
+  .toc-mobile summary{padding:12px 16px}
+  .toc-mobile .toc{padding:8px 16px 14px}
+  .jendela-halaman{border-radius:0;border-left:0;border-right:0}
+  .buku-bar-atas{padding:9px 16px;font-size:11px;flex-wrap:wrap;gap:6px}
+  .buku-nav{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"ind ind" "prev next";padding:10px 16px;gap:8px;align-items:center}
   .indikator-hal{grid-area:ind;justify-self:center;font-size:11.5px;padding:4px 12px}
   .btn-prev{grid-area:prev;justify-content:center;width:100%}
   .btn-next{grid-area:next;justify-content:center;width:100%}
   .btn-page{padding:10px 12px;font-size:13px;min-height:42px}
   .panduan h2,.panduan h3,.jendela-halaman{scroll-margin-top:148px}
-  .panduan{padding:16px 14px}
-  .overview-box{padding:16px 12px}
-  .doc-bawah{flex-wrap:wrap}
+  .panduan{padding:16px}
+  .overview-box{margin-top:16px;padding:16px;border-radius:0;border-left:0;border-right:0}
+  .doc-bawah{flex-wrap:wrap;padding:16px 16px 0}
 }
 @media (prefers-reduced-motion:reduce){.bg-slide{transition:none!important;transform:none!important}}
 /* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
@@ -1285,17 +1283,6 @@ def halaman(judul, isi, akar="", head_extra=""):
         f'<a class="nav-gh" href="{GITHUB_OWNER_URL}" target="_blank" rel="noopener" title="GitHub">{ico("github")}<span class="nav-txt">GitHub</span></a>'
         '</nav></div></header>'
     )
-    footer = (
-        '<footer><div class="footer-inner">'
-        f'{blok_merek(akar_url, pakai_mark=True)}'
-        '<div class="footer-links">'
-        f'<a class="fl-home" href="{akar_url}">{ico("globe")}{dua_bahasa("Beranda", "Home", "span")}</a>'
-        f'<a class="fl-home" href="{akar_url}panduan/">{ico("book")}{dua_bahasa("Panduan", "Guide", "span")}</a>'
-        f'<a class="fl-priv" href="{akar_url}privacy.html">{ico("shield")}{dua_bahasa("Privasi", "Privacy", "span")}</a>'
-        f'<a class="fl-gh" href="{GITHUB_OWNER_URL}" target="_blank" rel="noopener">{ico("github")}GitHub</a>'
-        f'<a class="fl-mail" href="mailto:{EMAIL_KONTAK}">{ico("gmail")}Email</a>'
-        '</div></div></footer>'
-    )
     bg_stage = (
         '<div class="bg-stage" aria-hidden="true">'
         f'<div class="bg-slide aktif" style="background-image:url({akar_url}assets/bg/bg-1.jpg)"></div>'
@@ -1324,7 +1311,6 @@ def halaman(judul, isi, akar="", head_extra=""):
 <main id="atas">
 {isi}
 </main>
-{footer}
 </body>
 </html>
 """
