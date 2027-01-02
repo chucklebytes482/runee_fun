@@ -79,15 +79,43 @@ def pisah_front_matter(teks):
     return meta, parts[2].lstrip("\n")
 
 
-def render_md(teks):
-    # Situs cukup panduan teks: gambar Markdown tidak ditampilkan.
+def _slug_heading(value, separator, prefix=""):
+    slug = re.sub(r"[^a-z0-9]+", separator, value.lower()).strip(separator)
+    slug = slug or "bagian"
+    return f"{prefix}{slug}" if prefix else slug
+
+
+def render_md_dan_toc(teks, prefix=""):
+    """Render Markdown teks saja tanpa gambar, beserta HTML Daftar isi (h2/h3)."""
     teks = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", teks)
-    html_md = markdown.markdown(teks, extensions=["tables", "fenced_code", "sane_lists"])
-    return re.sub(r"<img[^>]*>", "", html_md)
+    md = markdown.Markdown(
+        extensions=["tables", "fenced_code", "sane_lists", "toc"],
+        extension_configs={
+            "toc": {
+                "permalink": "#",
+                "permalink_class": "anchor",
+                "permalink_title": "",
+                "toc_depth": "2-3",
+                "slugify": lambda val, sep: _slug_heading(val, sep, prefix),
+            }
+        },
+    )
+    html_md = md.convert(teks)
+    html_md = re.sub(r"<img[^>]*>", "", html_md)
+    # Bungkus tabel agar bisa digeser horizontal di layar HP.
+    html_md = re.sub(r"(<table\b.*?</table>)", r'<div class="tabel-wrap">\1</div>', html_md, flags=re.S)
+    jumlah_item = len(re.findall(r"<a\b", md.toc))
+    toc_html = md.toc if jumlah_item >= 2 else ""
+    return html_md, toc_html
+
+
+def render_md(teks, prefix=""):
+    html_md, _ = render_md_dan_toc(teks, prefix=prefix)
+    return html_md
 
 
 def cari_apk(rilis, repo, cfg):
-    """Cari aset APK rilis. Nama `apk_nama` (stddev/10-situs.md §2), mis.
+    """Cari aset APK rilis. Nama `apk_nama` (stddev/09-situs.md §2), mis.
     `keyboard-v1.1.22-arm64-v8a.apk`; pola `-arm64-v8a-release.apk` dan `<repo-lower><apk_lama>`
     juga diterima."""
     tag = rilis.get("tag_name", "")
@@ -112,7 +140,7 @@ BULAN_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
 BULAN_EN = ["January", "February", "March", "April", "May", "June", "July",
             "August", "September", "October", "November", "December"]
 
-# Istilah teknis yang dilarang di panduan pengguna (stddev/10-situs.md §8).
+# Istilah teknis yang dilarang di panduan pengguna (stddev/09-situs.md §8).
 # Dipindai pada sumber markdown panduan; satu cocok = situs tidak dibangun.
 ISTILAH_TERLARANG = [
     r"SHA-?1", r"SHA-?256", r"MD5", r"checksums?", r"CHECKSUMS\.txt",
@@ -130,11 +158,12 @@ class PanduanTerlarang(RuntimeError):
     pass
 
 
-MAKS_BARIS_PANDUAN = 45
+MAKS_BARIS_PANDUAN = 200
+EMAIL_KONTAK = "abdulkarim94786@gmail.com"
 
 
 def periksa_panjang(repo, bahasa, teks):
-    """Panduan ringkas saja: gagal bila melebihi MAKS_BARIS_PANDUAN baris."""
+    """Panduan ringkas sampai panjang menengah: gagal bila melebihi MAKS_BARIS_PANDUAN baris."""
     baris = len(teks.splitlines())
     if baris > MAKS_BARIS_PANDUAN:
         raise PanduanTerlarang(
@@ -159,55 +188,133 @@ def format_rilis(published_at, bahasa):
     return f"{waktu.day} {BULAN_EN[waktu.month - 1]} {waktu.year}, {waktu:%H:%M} UTC+7"
 
 
-# Token dari plan/brand/tokens.json (netral monokrom, Geist + Geist Mono,
-# daftar datar tanpa batas kartu). brand/buat-aset.py --export-css saat ini
-# gagal (KeyError: 'shape'), jadi nilai disalin persis dari tokens.json.
+# Token dari plan/brand/tokens.json (netral monokrom, Geist + Geist Mono).
 CSS = """
 @font-face{font-family:Geist;font-weight:400;src:url(AKARassets/fonts/geist_regular.ttf) format("truetype");font-display:swap}
 @font-face{font-family:Geist;font-weight:500;src:url(AKARassets/fonts/geist_medium.ttf) format("truetype");font-display:swap}
 @font-face{font-family:"Geist Mono";font-weight:400;src:url(AKARassets/fonts/geist_mono_regular.ttf) format("truetype");font-display:swap}
 :root{--primary:#111827;--primary-soft:#6B7280;--on-primary:#FFFFFF;--bg:#FFFFFF;
 --surface:#FAFAFA;--surface-v:#F4F4F5;--outline:#E5E7EB;--text:#111827;--text2:#52525B;
+--header-bg:rgba(255,255,255,.86);
 --sans:Geist,Inter,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
 @media (prefers-color-scheme:dark){:root{--primary:#F3F4F6;--primary-soft:#9CA3AF;
 --on-primary:#121417;--bg:#121417;--surface:#181B20;--surface-v:#22262C;
---outline:#272A30;--text:#F3F4F6;--text2:#9CA3AF}}
+--outline:#272A30;--text:#F3F4F6;--text2:#9CA3AF;--header-bg:rgba(18,20,23,.86)}}
 *{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;font-family:var(--sans);color:var(--text);line-height:1.6;font-size:16px}
-main{max-width:840px;margin:0 auto;padding:48px 20px 64px}
-a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
-.kepala{display:flex;align-items:center;gap:16px;margin-bottom:24px}
-.merek{display:flex;align-items:center;gap:10px;margin-bottom:32px;color:var(--text);text-decoration:none}
-.merek b{font-weight:500;font-size:20px;letter-spacing:-.01em}
-h1{font-size:28px;font-weight:500;line-height:36px;margin:0;letter-spacing:-.01em}
-h2{font-size:22px;font-weight:500;margin:32px 0 8px}
-h3{font-size:16px;font-weight:500;margin:24px 0 8px}
-.ringkas{color:var(--text2);margin:4px 0 0}
-.tombol{display:inline-block;background:var(--primary);color:var(--on-primary);
-padding:10px 24px;border-radius:10px;font-weight:500;font-size:14px;margin:8px 0 0;
-text-decoration:none}
-.tombol.sekunder{background:var(--surface-v);color:var(--text)}
-.kartu{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 0;
-border-bottom:1px solid var(--outline);color:var(--text);text-decoration:none}
-.kartu:first-of-type{border-top:1px solid var(--outline)}
-.kartu strong{display:block;font-weight:500;font-size:16px}
-.kartu span{color:var(--text2);font-size:14px}
-.panduan{margin-top:24px;border-top:1px solid var(--outline);padding-top:8px}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--text);line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--primary-soft)}
+a:hover{text-decoration-color:var(--text)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--outline)}
+.topbar-inner{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;
+justify-content:space-between;gap:16px}
+.merek{display:flex;align-items:center;gap:12px;min-width:0}
+.merek-mark{flex:0 0 auto;width:32px;height:32px;display:block}
+.merek-teks{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.merek-nama{font-weight:500;font-size:17px;letter-spacing:-.02em;text-decoration:none;color:var(--text)}
+.merek-nama:hover{text-decoration:underline}
+.merek-by{font-family:var(--mono);font-size:11px;color:var(--text2);text-decoration:none;
+overflow-wrap:anywhere;white-space:normal}
+.merek-by:hover{color:var(--text);text-decoration:underline}
+.nav{display:flex;align-items:center;gap:16px;flex:0 0 auto}
+.nav a{font-size:13px;color:var(--text2);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--text)}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+.hero{padding:20px 0 28px;border-bottom:1px solid var(--outline);margin-bottom:28px}
+.hero h1{font-size:34px;font-weight:500;line-height:1.2;margin:0 0 8px;letter-spacing:-.03em}
+.hero p{color:var(--text2);font-size:16px;margin:0;max-width:600px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.kartu{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 20px;
+background:var(--surface);border:1px solid var(--outline);border-radius:12px;
+color:var(--text);text-decoration:none;transition:border-color .15s,background .15s}
+.kartu:hover{border-color:var(--primary-soft);background:var(--surface-v)}
+.kartu strong{display:block;font-weight:500;font-size:16px;margin-bottom:4px;letter-spacing:-.01em}
+.kartu span{color:var(--text2);font-size:14px;display:block;line-height:1.5}
+.kartu .panah{color:var(--text2);font-size:18px;flex:0 0 auto;line-height:1.2}
+.breadcrumb{font-size:13px;color:var(--text2);margin:0 0 20px}
+.breadcrumb a{color:var(--text2);text-decoration:none}
+.breadcrumb a:hover{color:var(--text);text-decoration:underline}
+.app-header{padding:24px;background:var(--surface);border:1px solid var(--outline);
+border-radius:14px;margin-bottom:28px;display:flex;flex-direction:column;gap:16px}
+@media (min-width:700px){.app-header{flex-direction:row;align-items:center;justify-content:space-between}}
+.app-header h1{font-size:28px;font-weight:500;line-height:1.25;margin:0 0 6px;letter-spacing:-.02em}
+.app-header .ringkas{margin:0;color:var(--text2);max-width:600px}
+.app-aksi{display:flex;flex-direction:column;gap:8px;align-items:flex-start;flex:0 0 auto}
+@media (min-width:700px){.app-aksi{align-items:flex-end;text-align:right}}
+.versi{font-family:var(--mono);font-size:12px;color:var(--text2);margin:0}
+.tombol{display:inline-flex;align-items:center;justify-content:center;background:var(--primary);
+color:var(--on-primary);padding:10px 20px;border-radius:10px;font-weight:500;font-size:14px;
+text-decoration:none;white-space:nowrap}
+.tombol:hover{opacity:.9;text-decoration:none}
+.tombol.sekunder{background:var(--surface-v);color:var(--text);border:1px solid var(--outline)}
+.layout-doc{display:block}
+.toc-desktop{display:none}
+.toc-mobile{margin:0 0 24px;border:1px solid var(--outline);border-radius:12px;background:var(--surface)}
+.toc-mobile summary{padding:12px 16px;font-weight:500;font-size:14px;cursor:pointer;list-style:none}
+.toc-mobile summary::-webkit-details-marker{display:none}
+.toc-mobile summary::after{content:"▾";float:right;color:var(--text2)}
+.toc-mobile[open] summary::after{content:"▴"}
+.toc-mobile .toc{padding:0 16px 14px;border-top:1px solid var(--outline)}
+@media (min-width:960px){
+  .layout-doc.ada-toc{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:40px;align-items:start}
+  .toc-mobile{display:none}
+  .toc-desktop{display:block;position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;
+    padding-left:16px;border-left:1px solid var(--outline)}
+}
+.toc-judul{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;
+color:var(--text2);margin:0 0 10px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc ul ul{padding-left:12px;margin-top:4px}
+.toc li{margin:5px 0;line-height:1.4}
+.toc a{font-size:13px;color:var(--text2);text-decoration:none;display:block;padding:2px 0;
+border-left:2px solid transparent;padding-left:8px;margin-left:-9px}
+.toc a:hover{color:var(--text)}
+.toc a.aktif{color:var(--text);font-weight:500;border-left-color:var(--primary)}
+.panduan{min-width:0}
+.panduan h2{font-size:21px;font-weight:500;margin:32px 0 10px;padding-bottom:6px;
+border-bottom:1px solid var(--outline);letter-spacing:-.01em;scroll-margin-top:84px}
+.panduan h2:first-child{margin-top:0}
+.panduan h3{font-size:16px;font-weight:500;margin:22px 0 8px;scroll-margin-top:84px}
+.panduan .anchor{margin-left:6px;font-weight:400;color:var(--text2);text-decoration:none;
+opacity:0;font-size:.85em;transition:opacity .12s}
+.panduan h2:hover .anchor,.panduan h3:hover .anchor,.panduan .anchor:focus{opacity:1}
 .panduan p{margin:12px 0}
-.panduan ul,.panduan ol{margin:12px 0;padding-left:24px}
+.panduan ul,.panduan ol{margin:12px 0;padding-left:22px}
 .panduan li{margin:6px 0}
 .panduan li>p{margin:6px 0}
 .panduan hr{border:0;border-top:1px solid var(--outline);margin:24px 0}
 .panduan a{overflow-wrap:anywhere}
 pre,code{font-family:var(--mono);font-size:13px}
-pre{background:var(--surface-v);padding:12px;overflow:auto}
-code{background:var(--surface-v);padding:1px 4px}
-pre code{background:none;padding:0}
-table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
-th,td{border-bottom:1px solid var(--outline);padding:8px;text-align:left;vertical-align:top}
-blockquote{margin:12px 0;padding:4px 16px;border-left:3px solid var(--primary-soft);color:var(--text2)}
-footer{margin-top:48px;color:var(--text2);font-size:12px;font-family:var(--mono)}
+pre{background:var(--surface-v);border:1px solid var(--outline);border-radius:10px;padding:14px;overflow:auto}
+code{background:var(--surface-v);padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0;border-radius:0}
+.tabel-wrap{width:100%;overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+th,td{border-bottom:1px solid var(--outline);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--text2);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+blockquote{margin:14px 0;padding:8px 16px;background:var(--surface);border-left:3px solid var(--primary-soft);
+border-radius:0 8px 8px 0;color:var(--text2)}
+.doc-bawah{margin-top:36px;padding-top:18px;border-top:1px solid var(--outline);
+display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--text2)}
+.doc-bawah a{color:var(--text2);text-decoration:none}
+.doc-bawah a:hover{color:var(--text);text-decoration:underline}
+footer{border-top:1px solid var(--outline);margin-top:48px}
+.footer-inner{max-width:1080px;margin:0 auto;padding:24px 20px 36px;display:flex;flex-wrap:wrap;
+align-items:center;justify-content:space-between;gap:16px;font-size:12px;color:var(--text2)}
+.footer-inner a{color:var(--text2);text-decoration:none}
+.footer-inner a:hover{color:var(--text);text-decoration:underline}
+.footer-links{display:flex;gap:16px;font-family:var(--mono)}
+.ringkas{color:var(--text2);margin:4px 0 0}
+@media (max-width:520px){
+  .topbar-inner{padding:10px 16px}
+  .merek-mark{width:28px;height:28px}
+  .merek-nama{font-size:16px}
+  .merek-by{font-size:10px}
+  .nav{gap:10px}
+  .nav a{font-size:12px}
+}
 /* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
 html:not([data-l="id"]) .l-id{display:none!important}
 html[data-l="id"] .l-en{display:none!important}
@@ -228,11 +335,34 @@ JS = """
     if(root.lang!==b)root.lang=b;
   }
   terapkan();
-  // Bahasa perangkat berubah saat halaman terbuka: langsung berganti tanpa muat ulang.
   window.addEventListener('languagechange',terapkan);
-  // Halaman dari cache (tombol back/forward) dan tab yang kembali aktif.
   window.addEventListener('pageshow',terapkan);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)terapkan();});
+  // Scroll spy Daftar isi (aktif pada bahasa yang sedang tampil).
+  function pasangScrollSpy(){
+    var links=[].slice.call(document.querySelectorAll('.toc-desktop a[href^="#"]'));
+    if(!links.length)return;
+    function update(){
+      var b=root.getAttribute('data-l')||'en';
+      var panel=document.querySelector('.toc-desktop .l-'+b);
+      if(!panel)return;
+      var items=[].slice.call(panel.querySelectorAll('a[href^="#"]'));
+      var y=window.scrollY+110;
+      var aktif=null;
+      for(var i=0;i<items.length;i++){
+        var id=items[i].getAttribute('href').slice(1);
+        var el=document.getElementById(id);
+        if(el&&el.offsetTop<=y)aktif=items[i];
+      }
+      if(!aktif&&items.length)aktif=items[0];
+      items.forEach(function(a){a.classList.toggle('aktif',a===aktif);});
+    }
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('languagechange',update);
+    update();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pasangScrollSpy);
+  else pasangScrollSpy();
 })();
 """
 
@@ -242,12 +372,43 @@ def dua_bahasa(id_html, en_html, tag="div"):
             f'<{tag} class="l-en" lang="en">{en_html}</{tag}>')
 
 
-MEREK = '<a class="merek" href="AKAR"><b>runee.fun</b></a>'
+MARK_SVG = (
+    '<svg class="merek-mark" viewBox="0 0 1024 1024" aria-hidden="true">'
+    '<rect x="210" y="210" width="372" height="372" rx="66" fill="none" stroke="var(--primary)" stroke-width="92"/>'
+    '<rect x="442" y="442" width="372" height="372" rx="66" fill="none" stroke="var(--primary-soft)" stroke-width="92"/>'
+    '</svg>'
+)
+
+
+def blok_merek(akar, pakai_mark=True):
+    mark = MARK_SVG if pakai_mark else ""
+    return (
+        f'<div class="merek">{mark}'
+        '<div class="merek-teks">'
+        f'<a class="merek-nama" href="{akar}">runee.fun</a>'
+        f'<a class="merek-by" href="mailto:{EMAIL_KONTAK}">by {EMAIL_KONTAK}</a>'
+        '</div></div>'
+    )
 
 
 def halaman(judul, isi, akar="", head_extra=""):
-    merek = MEREK.replace("AKAR", akar or "./")
-    css = CSS.replace("AKAR", akar or "./")
+    akar_url = akar or "./"
+    header = (
+        '<header class="topbar"><div class="topbar-inner">'
+        f'{blok_merek(akar_url, pakai_mark=True)}'
+        '<nav class="nav">'
+        f'<a href="{akar_url}">{dua_bahasa("Aplikasi", "Apps", "span")}</a>'
+        f'<a href="{akar_url}privacy.html">{dua_bahasa("Privasi", "Privacy", "span")}</a>'
+        '</nav></div></header>'
+    )
+    footer = (
+        '<footer><div class="footer-inner">'
+        f'{blok_merek(akar_url, pakai_mark=False)}'
+        '<div class="footer-links">'
+        f'<a href="{akar_url}">{dua_bahasa("Beranda", "Home", "span")}</a>'
+        f'<a href="{akar_url}privacy.html">{dua_bahasa("Privasi", "Privacy", "span")}</a>'
+        '</div></div></footer>'
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -260,16 +421,16 @@ def halaman(judul, isi, akar="", head_extra=""):
 <meta property="og:title" content="{html.escape(judul)}">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<style>{css}</style>
+<style>{CSS.replace("AKAR", akar_url)}</style>
 <script>{JS}</script>
 {head_extra}
 </head>
 <body>
-<main>
-{merek}
+{header}
+<main id="atas">
 {isi}
-<footer>runee.fun</footer>
 </main>
+{footer}
 </body>
 </html>
 """
@@ -286,24 +447,53 @@ def bangun_halaman_app(app, out_dir):
     waktu_en = format_rilis(rel.get("published_at"), "en")
     sep_id = f" · {waktu_id}" if waktu_id else ""
     sep_en = f" · {waktu_en}" if waktu_en else ""
+    toc_id = (app.get("toc") or {}).get("id", "")
+    toc_en = (app.get("toc") or {}).get("en", "")
+    ada_toc = bool(toc_id or toc_en)
+    breadcrumb = f'<p class="breadcrumb"><a href="../">← {dua_bahasa("Semua aplikasi", "All apps", "span")}</a></p>'
     kepala = (
-        '<div class="kepala">'
+        '<section class="app-header">'
         f'<div><h1>{html.escape(nama["id"] or nama["en"])}</h1>'
         f'<p class="ringkas">{dua_bahasa(html.escape(app["ringkas"]["id"]), html.escape(app["ringkas"]["en"]), "span")}</p></div>'
-        "</div>"
+        '<div class="app-aksi">'
+        f'{dua_bahasa(tombol_id, tombol_en, "span")}'
+        f'<p class="versi">{dua_bahasa(f"Versi {versi}{sep_id}", f"Version {versi}{sep_en}", "span")}</p>'
+        '</div></section>'
     )
-    unduh = (
-        f'<p>{dua_bahasa(tombol_id, tombol_en, "span")}</p>'
-        f'<p class="ringkas">{dua_bahasa(f"Versi {versi}{sep_id}", f"Version {versi}{sep_en}", "span")}</p>'
-    )
+    toc_mobile = ""
+    toc_desktop = ""
+    if ada_toc:
+        toc_id_box = f'<div class="toc">{toc_id}</div>' if toc_id else ""
+        toc_en_box = f'<div class="toc">{toc_en}</div>' if toc_en else ""
+        toc_mobile = (
+            '<details class="toc-mobile">'
+            f'<summary>{dua_bahasa("Daftar isi", "Contents", "span")}</summary>'
+            f'{dua_bahasa(toc_id_box, toc_en_box)}'
+            '</details>'
+        )
+        toc_desktop = (
+            '<aside class="toc-desktop" aria-label="Table of contents">'
+            f'<p class="toc-judul">{dua_bahasa("Daftar isi", "Contents", "span")}</p>'
+            f'{dua_bahasa(toc_id_box, toc_en_box)}'
+            '</aside>'
+        )
+    kelas_layout = "layout-doc ada-toc" if ada_toc else "layout-doc"
     panduan = (
+        f'<div class="{kelas_layout}">'
         '<div class="panduan">'
+        f'{toc_mobile}'
         f'{dua_bahasa(app["panduan"]["id"], app["panduan"]["en"])}'
-        "</div>"
+        '</div>'
+        f'{toc_desktop}'
+        '</div>'
     )
-    isi = kepala + unduh + panduan + (
-        f'<p><a href="../">{dua_bahasa("Semua aplikasi", "All apps", "span")}</a></p>'
+    bawah = (
+        '<div class="doc-bawah">'
+        f'<a href="../">← {dua_bahasa("Semua aplikasi", "All apps", "span")}</a>'
+        f'<a href="#atas">↑ {dua_bahasa("Kembali ke atas", "Back to top", "span")}</a>'
+        '</div>'
     )
+    isi = breadcrumb + kepala + panduan + bawah
     judul = f'{app["nama"]["en"]} — runee.fun'
     (out_dir / slug).mkdir(parents=True, exist_ok=True)
     (out_dir / slug / "index.html").write_text(halaman(judul, isi, akar="../"), encoding="utf-8")
@@ -326,16 +516,14 @@ def bangun_index(apps, out_dir):
             f'<a class="kartu" href="{app["slug"]}/"><div>'
             f'<strong>{html.escape(app["nama"]["en"])}</strong>'
             f'<span>{dua_bahasa(html.escape(app["ringkas"]["id"]), html.escape(app["ringkas"]["en"]), "span")}</span>'
-            "</div></a>"
+            '</div><span class="panah" aria-hidden="true">→</span></a>'
         )
     if not kartu:
         kartu.append(f'<p class="ringkas">{dua_bahasa("Belum ada aplikasi.", "No apps yet.", "span")}</p>')
     isi = (
-        '<div class="kepala"><div><h1>runee.fun</h1>'
-        f'<p class="ringkas">{dua_bahasa("Aplikasi kecil, untuk satu tujuan.", "Small apps, one purpose each.", "span")}</p></div></div>'
-        + "".join(kartu)
-        + f'<p class="ringkas">{dua_bahasa("Kebijakan privasi: ", "Privacy policy: ", "span")}'
-        '<a href="privacy.html">privacy.html</a></p>'
+        '<section class="hero"><h1>runee.fun</h1>'
+        f'<p>{dua_bahasa("Aplikasi kecil, untuk satu tujuan.", "Small apps, one purpose each.", "span")}</p></section>'
+        f'<section class="grid">{"".join(kartu)}</section>'
     )
     (out_dir / "index.html").write_text(halaman("runee.fun", isi, akar=""), encoding="utf-8")
 
@@ -366,13 +554,16 @@ def kumpulkan(client, owner, repo, cfg):
             "en": meta_en.get(kunci, default),
         }
 
+    panduan_id, toc_id = render_md_dan_toc(isi_id, prefix="id-")
+    panduan_en, toc_en = render_md_dan_toc(isi_en, prefix="en-")
     return {
         "slug": repo.lower(),
         "repo_full": f"{owner}/{repo}",
         "nama": {"id": meta_id.get("nama", repo), "en": meta_en.get("nama", repo)},
         "ringkas": ambil_meta("ringkas", ""),
         "urutan": int(meta_id.get("urutan", meta_en.get("urutan", 100)) or 100),
-        "panduan": {"id": render_md(isi_id), "en": render_md(isi_en)},
+        "panduan": {"id": panduan_id, "en": panduan_en},
+        "toc": {"id": toc_id, "en": toc_en},
         "apk": apk,
         "rilis": rilis,
     }, "ok"
