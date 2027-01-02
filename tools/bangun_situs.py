@@ -43,7 +43,6 @@ GITHUB_OWNER_URL = "https://github.com/chucklebytes482"
 AKSEN_PRESET = {
     "autosync": ("#0D9488", "#2DD4BF", "#F0FDFA", "rgba(45,212,191,.14)", "linear-gradient(135deg,#0D9488,#0284C7)"),
     "keyboard": ("#4F46E5", "#818CF8", "#EEF2FF", "rgba(129,140,248,.14)", "linear-gradient(135deg,#4F46E5,#7C3AED)"),
-    "inspect":  ("#D97706", "#FBBF24", "#FFFBEB", "rgba(251,191,36,.14)", "linear-gradient(135deg,#D97706,#EA580C)"),
 }
 AKSEN_CADANGAN = [
     ("#2563EB", "#60A5FA", "#EFF6FF", "rgba(96,165,250,.14)", "linear-gradient(135deg,#2563EB,#0891B2)"),
@@ -473,11 +472,6 @@ font-size:12px;font-weight:500;border:1px solid var(--outline);background:var(--
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .toolbar h2{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:500;margin:0;letter-spacing:-.01em}
 .toolbar h2 .ico{width:18px;height:18px;color:var(--accent)}
-.search-wrap{position:relative;flex:1 1 240px;max-width:340px}
-.search-wrap .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--text3);pointer-events:none}
-.search-input{width:100%;padding:9px 12px 9px 36px;border-radius:10px;border:1px solid var(--outline);
-background:var(--surface);color:var(--text);font:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
-.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 /* Grid Kartu Aplikasi */
 .grid{display:grid;grid-template-columns:1fr;gap:16px}
 @media (min-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -510,8 +504,6 @@ font-family:var(--mono);font-size:11px;font-weight:400;line-height:1.5}
 border-top:1px solid var(--outline);font-size:13px;font-weight:500;color:var(--app-accent)}
 .kartu-foot .ico{width:15px;height:15px;transition:transform .15s}
 .kartu:hover .kartu-foot .ico{transform:translateX(3px)}
-.kosong-cari{display:none;padding:28px;text-align:center;border:1px dashed var(--outline);
-border-radius:14px;color:var(--text2)}
 /* Halaman Aplikasi: Layout 3 Kolom ala MkDocs Material / Starlight */
 .docs-shell{display:block}
 .sidebar-apps{display:none}
@@ -817,10 +809,6 @@ backdrop-filter:blur(8px);transition:all .15s}
 .bg-dot:hover{background:rgba(15,23,42,.62);border-color:#F5D061;color:#FFFFFF}
 .bg-dot.aktif{background:#F5D061;color:#0F172A;border-color:#FFF3B0;box-shadow:0 2px 10px rgba(245,208,97,.4)}
 .toolbar h2,.breadcrumb,.doc-bawah a{color:#F1F5F9;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.search-input{background:rgba(11,17,32,.34);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-border:1px solid rgba(255,255,255,.12);color:#F8FAFC}
-.search-input::placeholder{color:rgba(226,232,240,.64)}
-.search-input:focus{background:rgba(11,17,32,.48);border-color:rgba(245,208,97,.45);box-shadow:0 0 0 3px rgba(245,208,97,.12)}
 .kartu{background:rgba(11,17,32,.36);backdrop-filter:blur(12px) saturate(135%);
 -webkit-backdrop-filter:blur(12px) saturate(135%);
 border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 28px -14px rgba(0,0,0,.48)}
@@ -882,9 +870,6 @@ box-shadow:0 6px 18px -8px rgba(0,0,0,.45)}
   .hero{padding:20px 16px;border-radius:0;border-left:0;border-right:0;margin-bottom:14px}
   .toolbar{gap:8px;margin-bottom:12px}
   .toolbar h2{padding:0 16px}
-  .search-wrap{flex:1 1 100%;max-width:none}
-  .search-wrap .ico{left:16px}
-  .search-input{border-radius:0;border-left:0;border-right:0;padding:11px 16px 11px 42px}
   .grid{gap:10px}
   .kartu{padding:16px;gap:11px;border-radius:0;border-left:0;border-right:0}
   .breadcrumb{padding:0 16px;margin-bottom:10px}
@@ -1181,22 +1166,6 @@ JS = """
     initWallpapers();
     initSparkles();
     initBuku();
-    // Filter cari aplikasi instan di beranda.
-    var cari=document.getElementById('cari-app');
-    if(cari){
-      var kartu=[].slice.call(document.querySelectorAll('.grid .kartu'));
-      var kosong=document.getElementById('kosong-cari');
-      cari.addEventListener('input',function(){
-        var q=cari.value.trim().toLowerCase();
-        var n=0;
-        kartu.forEach(function(k){
-          var ok=!q||k.textContent.toLowerCase().indexOf(q)!==-1;
-          k.style.display=ok?'':'none';
-          if(ok)n++;
-        });
-        if(kosong)kosong.style.display=n===0?'block':'none';
-      });
-    }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initUI);
   else initUI();
@@ -1728,17 +1697,6 @@ def bangun_index(apps, out_dir):
         f'<div class="hero-kicker">{ico("sparkles")}{dua_bahasa("Ringan, bersih, tanpa pelacak", "Lightweight, clean, zero trackers", "span")}</div>'
         f'<h1><span class="grad">runee.fun</span></h1>'
         f'<p>{dua_bahasa("Aplikasi kecil untuk satu tujuan — lengkap dengan ikon asli, panduan terstruktur, dan unduhan langsung.", "Small apps built for one purpose each — with real icons, structured guides, and direct downloads.", "span")}</p>'
-        '<div class="hero-chips">'
-        f'<span class="chip c-emerald">{ico("android")}Android 8+</span>'
-        f'<span class="chip c-indigo">{ico("zap")}{dua_bahasa("Ringan & cepat", "Fast & lightweight", "span")}</span>'
-        f'<span class="chip c-sky">{ico("globe")}{dua_bahasa("Bahasa otomatis ID/EN", "Auto ID/EN language", "span")}</span>'
-        f'<span class="chip c-violet">{ico("sunmoon")}{dua_bahasa("Terang & gelap", "Light & dark", "span")}</span>'
-        f'<span class="chip c-amber">{ico("book")}{dua_bahasa("Panduan & tabel otomatis", "Guides & auto tables", "span")}</span>'
-        '</div>'
-        '<div class="hero-cta-row">'
-        f'<a class="tombol-ghost" href="panduan/">{ico("book")}{dua_bahasa("Baca Panduan Umum", "Read General Guide", "span")}{ico("arrow_right")}</a>'
-        f'<a class="tombol-ghost" href="privacy.html">{ico("shield")}{dua_bahasa("Kebijakan Privasi", "Privacy Policy", "span")}</a>'
-        '</div>'
         '<div class="bg-picker" role="group" aria-label="Wallpaper">'
         f'<button type="button" class="bg-dot aktif" data-bg="0">{ico("palette")}01</button>'
         f'<button type="button" class="bg-dot" data-bg="1">{ico("palette")}02</button>'
@@ -1748,37 +1706,10 @@ def bangun_index(apps, out_dir):
     toolbar = (
         '<div class="toolbar">'
         f'<h2>{ico("grid")}{dua_bahasa(f"Aplikasi ({len(apps)})", f"Apps ({len(apps)})", "span")}</h2>'
-        f'<div class="search-wrap">{ico("search")}'
-        '<input id="cari-app" class="search-input" type="search" placeholder="Cari aplikasi / Search apps..." aria-label="Search apps">'
-        '</div></div>'
+        '</div>'
     )
-    kosong = f'<p id="kosong-cari" class="kosong-cari">{dua_bahasa("Tidak ada aplikasi yang cocok.", "No matching apps found.", "span")}</p>'
 
-    # Tabel perbandingan cepat otomatis di beranda (berwarna + status pill).
-    overview = ""
-    if apps:
-        rows_id = ["| Aplikasi | Versi | Rilis | Status |", "| --- | --- | --- | --- |"]
-        rows_en = ["| App | Version | Released | Status |", "| --- | --- | --- | --- |"]
-        for a in apps:
-            rel = a.get("rilis") or {}
-            tag = rel.get("tag_name", "-")
-            w_id = format_rilis(rel.get("published_at"), "id") or "-"
-            w_en = format_rilis(rel.get("published_at"), "en") or "-"
-            rows_id.append(f'| [{a["nama"]["en"]}]({a["slug"]}/) | `{tag}` | {w_id} | Tersedia |')
-            rows_en.append(f'| [{a["nama"]["en"]}]({a["slug"]}/) | `{tag}` | {w_en} | Available |')
-        tbl_id = render_md("\n".join(rows_id), prefix="home-id-")
-        tbl_en = render_md("\n".join(rows_en), prefix="home-en-")
-        overview = (
-            '<section class="overview-box">'
-            '<div class="overview-head">'
-            f'<h2>{ico("list")}{dua_bahasa("Ringkasan Rilis & Status", "Release & Status Overview", "span")}</h2>'
-            f'<a class="tombol-ghost" href="panduan/">{ico("book")}{dua_bahasa("Panduan lengkap", "Full guide", "span")}</a>'
-            '</div>'
-            f'{dua_bahasa(tbl_id, tbl_en)}'
-            '</section>'
-        )
-
-    isi = hero + toolbar + f'<section class="grid">{"".join(kartu)}</section>' + kosong + overview
+    isi = hero + toolbar + f'<section class="grid">{"".join(kartu)}</section>'
     (out_dir / "index.html").write_text(halaman("runee.fun", isi, akar=""), encoding="utf-8")
 
 
