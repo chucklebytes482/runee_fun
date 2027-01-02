@@ -35,7 +35,7 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.github.com"
 
-MAKS_BARIS_PANDUAN = 200
+MAKS_BARIS_PANDUAN = 600
 EMAIL_KONTAK = "abdulkarim94786@gmail.com"
 GITHUB_OWNER_URL = "https://github.com/chucklebytes482"
 
@@ -189,12 +189,75 @@ def _ikon_heading(judul):
 
 def _hiasi_heading_h2(html_md):
     pola = re.compile(r'(<h2\s+id="[^"]+">)(.*?)(<a class="anchor"[^>]*>.*?</a>)(</h2>)', re.S)
+    nomor = [0]
     def ganti(m):
+        nomor[0] += 1
+        num_str = f"{nomor[0]:02d}"
         teks_bersih = re.sub(r"<[^>]+>", "", m.group(2)).strip()
         nama_ikon, warna = _ikon_heading(teks_bersih)
+        num_badge = f'<span class="h2-num">{num_str}</span>'
         badge = f'<span class="h2-ico {warna}" aria-hidden="true">{IKON[nama_ikon]}</span>'
-        return f"{m.group(1)}{badge}<span class=\"h2-txt\">{m.group(2)}</span>{m.group(3)}{m.group(4)}"
+        return f'{m.group(1)}{num_badge}{badge}<span class="h2-txt">{m.group(2)}</span>{m.group(3)}{m.group(4)}'
     return pola.sub(ganti, html_md)
+
+
+def _hiasi_toc(toc_html):
+    """Ubah daftar isi h2 menjadi bernomor (01, 02, ...) dan subbab h3 berbutir."""
+    if not toc_html:
+        return ""
+    m = re.search(r'<div class="toc">\s*<ul>(.*)</ul>\s*</div>', toc_html, re.S)
+    if not m:
+        return toc_html
+    inner = m.group(1)
+    # Pisah <li> tingkat teratas berdasarkan kedalaman <ul>.
+    out = []
+    pos = 0
+    nomor = 0
+    while pos < len(inner):
+        li_start = inner.find("<li>", pos)
+        if li_start == -1:
+            break
+        depth = 0
+        i = li_start + 4
+        li_end = -1
+        while i < len(inner):
+            if inner.startswith("<ul>", i):
+                depth += 1
+                i += 4
+            elif inner.startswith("</ul>", i):
+                depth -= 1
+                i += 5
+            elif inner.startswith("<li>", i):
+                depth += 1
+                i += 4
+            elif inner.startswith("</li>", i):
+                if depth == 0:
+                    li_end = i
+                    break
+                depth -= 1
+                i += 5
+            else:
+                i += 1
+        if li_end == -1:
+            break
+        blok = inner[li_start + 4:li_end]
+        nomor += 1
+        num_str = f"{nomor:02d}"
+        sub_m = re.search(r"(<a\b[^>]*>)(.*?)(</a>)", blok, re.S)
+        if sub_m:
+            sisa = blok[sub_m.end():]
+            sisa = sisa.replace("<ul>", '<ul class="toc-sub">')
+            a_open = sub_m.group(1)
+            a_txt = sub_m.group(2).strip()
+            a_close = sub_m.group(3)
+            out.append(
+                f'<li class="toc-bab">{a_open}<span class="toc-num">{num_str}</span>'
+                f'<span class="toc-label">{a_txt}</span>{a_close}{sisa}</li>'
+            )
+        else:
+            out.append(f'<li class="toc-bab">{blok}</li>')
+        pos = li_end + 5
+    return f'<div class="toc daftar-isi"><ol class="toc-ol">{"".join(out)}</ol></div>'
 
 
 ADMONITION_META = {
@@ -235,7 +298,7 @@ def _warnai_status_tabel(html_md):
 
 
 def render_md_dan_toc(teks, prefix=""):
-    """Render Markdown lengkap tanpa gambar (TOC, admonition berwarna, tabel otomatis)."""
+    """Render Markdown lengkap tanpa gambar (TOC bernomor, admonition, tabel otomatis)."""
     teks = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", teks)
     md = markdown.Markdown(
         extensions=["tables", "fenced_code", "sane_lists", "toc", "admonition", "attr_list", "md_in_html"],
@@ -257,7 +320,7 @@ def render_md_dan_toc(teks, prefix=""):
     # Bungkus tabel agar bisa digeser horizontal di layar HP.
     html_md = re.sub(r"(<table\b.*?</table>)", r'<div class="tabel-wrap">\1</div>', html_md, flags=re.S)
     jumlah_item = len(re.findall(r"<a\b", md.toc))
-    toc_html = md.toc if jumlah_item >= 2 else ""
+    toc_html = _hiasi_toc(md.toc) if jumlah_item >= 2 else ""
     return html_md, toc_html
 
 
@@ -640,6 +703,103 @@ font-family:var(--mono);text-decoration:none;transition:all .12s}
   .hero{padding:24px 18px}
   .panduan{padding:20px 16px}
 }
+/* === Kilau Emas Metalik, Daftar Isi Bernomor & Paginasi Buku (~70% Layar) === */
+:root{
+  --gold:#C59B27;--gold-hi:#F5D76E;--gold-deep:#8C640B;
+  --gold-grad:linear-gradient(110deg,#8C640B 0%,#D4AF37 28%,#FFF1A8 48%,#D4AF37 68%,#059669 100%);
+  --gold-pill:linear-gradient(135deg,#FBF3CF 0%,#F5E09B 100%);
+  --gold-border:rgba(212,175,55,.42);
+}
+@media (prefers-color-scheme:dark){:root{
+  --gold:#F5D061;--gold-hi:#FFF3B0;--gold-deep:#B8860B;
+  --gold-grad:linear-gradient(110deg,#F5D061 0%,#FFF6C2 32%,#D4AF37 56%,#34D399 100%);
+  --gold-pill:linear-gradient(135deg,rgba(245,208,97,.22) 0%,rgba(212,175,55,.12) 100%);
+  --gold-border:rgba(245,208,97,.40);
+}}
+@keyframes goldSweep{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes sheen{0%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(220%) skewX(-20deg)}}
+@keyframes pageFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.accent-bar{height:4px;background:var(--gold-grad);background-size:260% 100%;animation:goldSweep 7s ease infinite}
+.merek-mark{position:relative;overflow:hidden;width:40px;height:40px;border-radius:12px;
+background:linear-gradient(135deg,#0B1120 0%,#064E3B 55%,#78550A 100%);
+border:1.5px solid var(--gold-border);padding:6px;
+box-shadow:0 4px 14px -4px rgba(212,175,55,.45),inset 0 1px 0 rgba(255,243,176,.5)}
+.merek-mark::after{content:"";position:absolute;inset:0;width:45%;
+background:linear-gradient(90deg,transparent,rgba(255,243,176,.65),transparent);
+animation:sheen 4.2s ease-in-out infinite}
+.merek-mark .spark{animation:twinkle 2.4s ease-in-out infinite;transform-origin:center}
+.merek-nama{background:var(--gold-grad);background-size:240% 100%;animation:goldSweep 6s ease infinite;
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:500;font-size:19px}
+.hero{border-color:var(--gold-border)}
+.hero-sparkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero>*:not(.hero-sparkles){position:relative;z-index:1}
+.hero h1 .grad{background:var(--gold-grad);background-size:240% 100%;animation:goldSweep 6s ease infinite;
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.app-icon{border:1.5px solid var(--gold-border);box-shadow:0 6px 18px -6px rgba(212,175,55,.35),0 4px 10px -4px rgba(15,23,42,.18)}
+.tombol,.btn-next{position:relative;overflow:hidden}
+.tombol::after,.btn-next::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,248,209,.45),transparent);
+animation:sheen 3.6s ease-in-out infinite;pointer-events:none}
+/* Penomoran bab h2 + Daftar isi bernomor 01, 02... & subbab berbutir */
+.h2-num{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);
+font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.04em;
+min-width:28px;height:26px;padding:0 7px;border-radius:7px;
+background:var(--gold-pill);color:var(--gold-deep);border:1px solid var(--gold-border);flex:0 0 auto}
+.daftar-isi .toc-ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.daftar-isi .toc-bab>a{display:flex;align-items:center;gap:8px;padding:6px 8px;margin-left:0;
+border:1px solid transparent;border-radius:9px;font-size:13px;font-weight:500;color:var(--text);
+letter-spacing:-.01em;transition:all .14s}
+.daftar-isi .toc-bab>a:hover{background:var(--surface-v);border-color:var(--gold-border)}
+.daftar-isi .toc-bab>a.aktif{background:var(--gold-pill);color:var(--gold-deep);
+border-color:var(--gold-border);box-shadow:0 2px 10px -4px rgba(212,175,55,.4)}
+.toc-num{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);
+font-size:10.5px;font-weight:500;font-variant-numeric:tabular-nums;min-width:22px;height:20px;
+padding:0 5px;border-radius:6px;background:var(--surface-v);color:var(--gold-deep);
+border:1px solid var(--gold-border);flex:0 0 auto}
+.daftar-isi .toc-bab>a.aktif .toc-num{background:var(--gold);color:#0B1120;border-color:transparent}
+.toc-label{line-height:1.3}
+.daftar-isi .toc-sub{list-style:none;margin:3px 0 6px 22px;padding:0 0 0 10px;
+border-left:1.5px dashed var(--gold-border)}
+.daftar-isi .toc-sub li{margin:3px 0}
+.daftar-isi .toc-sub a{display:flex;align-items:flex-start;gap:7px;padding:3px 6px;margin-left:0;
+border:0;border-radius:7px;font-size:12.5px;font-weight:400;color:var(--text2);line-height:1.35}
+.daftar-isi .toc-sub a::before{content:"•";color:var(--gold);font-size:14px;line-height:1.1;flex:0 0 auto}
+.daftar-isi .toc-sub a:hover{color:var(--text);background:var(--surface-v)}
+.daftar-isi .toc-sub a.aktif{color:var(--gold-deep);background:var(--gold-pill);font-weight:500}
+/* Buku Panduan — Jendela Paginasi ~70% Layar */
+.jendela-halaman{display:flex;flex-direction:column;gap:0}
+.buku-bar-atas{display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:10px 18px;background:var(--surface);border:1px solid var(--outline);border-bottom:0;
+border-radius:18px 18px 0 0;font-size:12px;color:var(--text2)}
+.buku-status{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-variant-numeric:tabular-nums;
+font-size:11.5px;color:var(--gold-deep);font-weight:500}
+.buku-status .ico{width:14px;height:14px;color:var(--gold)}
+.rel-kemajuan{height:4px;background:var(--surface-v);overflow:hidden;border-left:1px solid var(--outline);border-right:1px solid var(--outline)}
+.rel-isi{height:100%;width:0%;background:var(--gold-grad);background-size:200% 100%;
+animation:goldSweep 5s ease infinite;transition:width .28s ease}
+.jendela-halaman .panduan{border-radius:0;border-top:0;border-bottom:0;min-height:42vh}
+.halaman-blok.tersembunyi{display:none!important}
+.halaman-blok.muncul{animation:pageFade .24s ease}
+.buku-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+padding:14px 18px;background:var(--surface);border:1px solid var(--outline);border-top:1px solid var(--gold-border);
+border-radius:0 0 18px 18px;box-shadow:var(--shadow-sm)}
+.btn-page{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:11px;
+font-family:var(--sans);font-size:13.5px;font-weight:500;cursor:pointer;border:1px solid var(--outline);
+background:var(--bg);color:var(--text);transition:all .15s}
+.btn-page .ico{width:15px;height:15px}
+.btn-page:hover:not(:disabled){border-color:var(--gold);color:var(--gold-deep)}
+.btn-page:disabled{opacity:.4;cursor:not-allowed}
+.btn-next{background:linear-gradient(135deg,#064E3B 0%,#059669 45%,#C59B27 100%);
+color:#FFFFFF;border-color:transparent;box-shadow:0 6px 18px -6px rgba(197,155,39,.5)}
+.btn-next:hover:not(:disabled){filter:brightness(1.07);color:#FFFFFF;transform:translateY(-1px)}
+.indikator-hal{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;
+padding:5px 12px;border-radius:999px;background:var(--gold-pill);color:var(--gold-deep);
+border:1px solid var(--gold-border)}
+@media (prefers-reduced-motion:reduce){
+  .accent-bar,.merek-mark::after,.merek-mark .spark,.merek-nama,.hero h1 .grad,
+  .tombol::after,.btn-next::after,.rel-isi,.halaman-blok.muncul{animation:none!important}
+}
 /* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
 html:not([data-l="id"]) .l-id{display:none!important}
 html[data-l="id"] .l-en{display:none!important}
@@ -662,28 +822,194 @@ JS = """
   window.addEventListener('languagechange',terapkan);
   window.addEventListener('pageshow',terapkan);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)terapkan();});
-  function initUI(){
-    // Scroll spy Daftar isi.
-    var desktop=document.querySelector('.toc-desktop');
-    if(desktop){
-      function update(){
-        var b=root.getAttribute('data-l')||'en';
-        var panel=desktop.querySelector('.l-'+b);
-        if(!panel)return;
-        var items=[].slice.call(panel.querySelectorAll('a[href^="#"]'));
-        var y=window.scrollY+110;
-        var aktif=null;
-        for(var i=0;i<items.length;i++){
-          var el=document.getElementById(items[i].getAttribute('href').slice(1));
-          if(el&&el.getBoundingClientRect().top+window.scrollY<=y)aktif=items[i];
-        }
-        if(!aktif&&items.length)aktif=items[0];
-        items.forEach(function(a){a.classList.toggle('aktif',a===aktif);});
-      }
-      window.addEventListener('scroll',update,{passive:true});
-      window.addEventListener('languagechange',update);
-      update();
+
+  function initSparkles(){
+    var hero=document.querySelector('.hero');
+    if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var c=document.createElement('canvas');
+    c.className='hero-sparkles';
+    c.setAttribute('aria-hidden','true');
+    hero.insertBefore(c,hero.firstChild);
+    var ctx=c.getContext('2d');
+    if(!ctx)return;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=0,h=0;
+    function resize(){
+      w=hero.clientWidth;h=hero.clientHeight;
+      c.width=w*dpr;c.height=h*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
     }
+    resize();
+    window.addEventListener('resize',resize);
+    var pts=[];
+    for(var i=0;i<26;i++){
+      pts.push({
+        x:Math.random()*w,y:Math.random()*h,
+        r:1.2+Math.random()*2.4,
+        vy:0.18+Math.random()*0.42,
+        vx:(Math.random()-0.5)*0.22,
+        a:Math.random()*Math.PI*2,
+        da:0.015+Math.random()*0.03,
+        em:i%4===0
+      });
+    }
+    function tick(){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<pts.length;i++){
+        var p=pts[i];
+        p.y-=p.vy;p.x+=p.vx;p.a+=p.da;
+        if(p.y<-8){p.y=h+8;p.x=Math.random()*w;}
+        if(p.x<-8)p.x=w+8;
+        if(p.x>w+8)p.x=-8;
+        var op=0.22+0.55*(0.5+0.5*Math.sin(p.a));
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.a*0.5);
+        ctx.fillStyle=p.em?'rgba(16,185,129,'+(op*0.65)+')':'rgba(212,175,55,'+op+')';
+        ctx.beginPath();
+        ctx.moveTo(0,-p.r*1.6);ctx.lineTo(p.r*0.7,0);
+        ctx.lineTo(0,p.r*1.6);ctx.lineTo(-p.r*0.7,0);
+        ctx.closePath();ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function initBuku(){
+    var jendela=document.querySelector('.jendela-halaman');
+    if(!jendela)return;
+    var btnPrev=jendela.querySelector('.btn-prev');
+    var btnNext=jendela.querySelector('.btn-next');
+    var labelHal=jendela.querySelector('.indikator-hal');
+    var statusAtas=jendela.querySelector('.buku-status-txt');
+    var relIsi=jendela.querySelector('.rel-isi');
+    var panduan=jendela.querySelector('.panduan');
+    var pages=[], cur=0, anchorMap={}, activeLang='';
+
+    function isHeading(el){
+      return el && (el.tagName==='H2'||el.tagName==='H3');
+    }
+
+    function ukurDanBagi(targetId){
+      var b=root.getAttribute('data-l')||'en';
+      activeLang=b;
+      var container=panduan.querySelector('.l-'+b);
+      if(!container)return;
+      var children=[].slice.call(container.children);
+      if(!children.length)return;
+      children.forEach(function(el){
+        el.classList.add('halaman-blok');
+        el.classList.remove('tersembunyi','muncul');
+      });
+      var batas=Math.max(300,Math.round(window.innerHeight*0.70));
+      pages=[];anchorMap={};
+      var group=[], acc=0;
+      for(var i=0;i<children.length;i++){
+        var el=children[i];
+        var h=el.getBoundingClientRect().height+12;
+        var nextH=(i+1<children.length&&isHeading(el))?(children[i+1].getBoundingClientRect().height+12):0;
+        var mulaiBaru=false;
+        if(group.length>0){
+          if(acc+h>batas)mulaiBaru=true;
+          else if(isHeading(el)&&acc+h+Math.min(nextH,260)>batas)mulaiBaru=true;
+        }
+        if(mulaiBaru){
+          pages.push(group);group=[];acc=0;
+        }
+        group.push(el);acc+=h;
+      }
+      if(group.length)pages.push(group);
+      pages.forEach(function(pg,idx){
+        pg.forEach(function(el){
+          if(el.id)anchorMap[el.id]=idx;
+          var nested=el.querySelectorAll('[id]');
+          for(var j=0;j<nested.length;j++)anchorMap[nested[j].id]=idx;
+        });
+      });
+      if(targetId&&anchorMap[targetId]!==undefined)cur=anchorMap[targetId];
+      if(cur>=pages.length)cur=pages.length-1;
+      if(cur<0)cur=0;
+      tampil(cur,false);
+    }
+
+    function updateTocHighlight(pg){
+      var b=activeLang||root.getAttribute('data-l')||'en';
+      var ids={};
+      pg.forEach(function(el){
+        if(el.id)ids[el.id]=true;
+        var hs=el.querySelectorAll('[id]');
+        for(var j=0;j<hs.length;j++)ids[hs[j].id]=true;
+      });
+      var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+      var firstHit=null;
+      links.forEach(function(a){
+        var id=a.getAttribute('href').slice(1);
+        var hit=!!ids[id];
+        if(hit&&!firstHit)firstHit=id;
+        a.classList.toggle('aktif',hit);
+      });
+    }
+
+    function tampil(idx,scrollTop){
+      if(!pages.length)return;
+      cur=Math.max(0,Math.min(idx,pages.length-1));
+      pages.forEach(function(pg,p){
+        pg.forEach(function(el){
+          var show=(p===cur);
+          el.classList.toggle('tersembunyi',!show);
+          el.classList.toggle('muncul',show);
+        });
+      });
+      var total=pages.length;
+      var txt=(activeLang==='id')?('Halaman '+(cur+1)+' dari '+total):('Page '+(cur+1)+' of '+total);
+      if(labelHal)labelHal.textContent=txt;
+      if(statusAtas)statusAtas.textContent=txt;
+      if(relIsi)relIsi.style.width=((cur+1)/total*100).toFixed(1)+'%';
+      if(btnPrev)btnPrev.disabled=(cur===0);
+      if(btnNext)btnNext.disabled=(cur>=total-1);
+      updateTocHighlight(pages[cur]);
+      if(scrollTop){
+        var top=jendela.getBoundingClientRect().top+window.scrollY-78;
+        if(window.scrollY>top+20||window.scrollY<top-120)window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+      }
+    }
+
+    if(btnPrev)btnPrev.addEventListener('click',function(){tampil(cur-1,true);});
+    if(btnNext)btnNext.addEventListener('click',function(){tampil(cur+1,true);});
+    document.addEventListener('click',function(ev){
+      var a=ev.target.closest&&ev.target.closest('.toc a[href^="#"], .panduan a.anchor[href^="#"]');
+      if(!a)return;
+      var id=a.getAttribute('href').slice(1);
+      if(anchorMap[id]!==undefined){
+        ev.preventDefault();
+        tampil(anchorMap[id],true);
+        var det=a.closest('details.toc-mobile');
+        if(det)det.removeAttribute('open');
+        var target=document.getElementById(id);
+        if(target)setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'nearest'});},60);
+      }
+    });
+    document.addEventListener('keydown',function(ev){
+      var tag=(ev.target&&ev.target.tagName)||'';
+      if(tag==='INPUT'||tag==='TEXTAREA'||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+      if(ev.key==='ArrowRight'&&cur<pages.length-1)tampil(cur+1,true);
+      else if(ev.key==='ArrowLeft'&&cur>0)tampil(cur-1,true);
+    });
+    var rt=null;
+    window.addEventListener('resize',function(){
+      clearTimeout(rt);
+      rt=setTimeout(function(){ukurDanBagi(null);},180);
+    });
+    window.addEventListener('languagechange',function(){setTimeout(function(){ukurDanBagi(null);},20);});
+    var h0=(location.hash||'').replace(/^#/,'')||null;
+    ukurDanBagi(h0);
+  }
+
+  function initUI(){
+    initSparkles();
+    initBuku();
     // Filter cari aplikasi instan di beranda.
     var cari=document.getElementById('cari-app');
     if(cari){
@@ -712,11 +1038,40 @@ def dua_bahasa(id_html, en_html, tag="div"):
             f'<{tag} class="l-en" lang="en">{en_html}</{tag}>')
 
 
+def buku_panduan(panduan_id, panduan_en):
+    """Bungkus panduan dalam jendela paginasi ~70% tinggi layar + navigasi Sebelumnya/Berikutnya."""
+    atas = (
+        '<div class="buku-bar-atas">'
+        f'<span class="buku-status">{ico("book")}<span class="buku-status-txt">{dua_bahasa("Mode baca per halaman", "Paged reading mode", "span")}</span></span>'
+        f'<span>{dua_bahasa("Gunakan ← / → atau Daftar isi", "Use ← / → or Contents", "span")}</span>'
+        '</div>'
+        '<div class="rel-kemajuan" aria-hidden="true"><div class="rel-isi"></div></div>'
+    )
+    bawah = (
+        '<nav class="buku-nav" aria-label="Pagination">'
+        f'<button type="button" class="btn-page btn-prev">{ico("arrow_left")}{dua_bahasa("Sebelumnya", "Previous", "span")}</button>'
+        '<span class="indikator-hal">—</span>'
+        f'<button type="button" class="btn-page btn-next">{dua_bahasa("Berikutnya", "Next", "span")}{ico("arrow_right")}</button>'
+        '</nav>'
+    )
+    return (
+        f'<section class="jendela-halaman">{atas}'
+        f'<article class="panduan">{dua_bahasa(panduan_id, panduan_en)}</article>'
+        f'{bawah}</section>'
+    )
+
+
 MARK_SVG = (
     '<span class="merek-mark" aria-hidden="true">'
     '<svg viewBox="0 0 1024 1024">'
-    '<rect x="210" y="210" width="372" height="372" rx="66" fill="none" stroke="#FFFFFF" stroke-width="96"/>'
-    '<rect x="442" y="442" width="372" height="372" rx="66" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="96"/>'
+    '<defs><linearGradient id="gold-mk" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0%" stop-color="#FFF3B0"/>'
+    '<stop offset="50%" stop-color="#F5D061"/>'
+    '<stop offset="100%" stop-color="#D4AF37"/>'
+    '</linearGradient></defs>'
+    '<rect x="200" y="200" width="380" height="380" rx="74" fill="none" stroke="url(#gold-mk)" stroke-width="96"/>'
+    '<rect x="444" y="444" width="380" height="380" rx="74" fill="none" stroke="#34D399" stroke-width="92"/>'
+    '<path class="spark" d="M810 130l24 62 62 24-62 24-24 62-24-62-62-24 62-24z" fill="#FFF3B0"/>'
     '</svg></span>'
 )
 
@@ -881,18 +1236,16 @@ def bangun_halaman_app(app, out_dir, all_apps=None):
     toc_mobile = ""
     toc_desktop = ""
     if ada_toc:
-        toc_id_box = f'<div class="toc">{toc_id}</div>' if toc_id else ""
-        toc_en_box = f'<div class="toc">{toc_en}</div>' if toc_en else ""
         toc_mobile = (
             '<details class="toc-mobile">'
             f'<summary>{ico("list")}{dua_bahasa("Daftar isi", "Contents", "span")}</summary>'
-            f'{dua_bahasa(toc_id_box, toc_en_box)}'
+            f'{dua_bahasa(toc_id, toc_en)}'
             '</details>'
         )
         toc_desktop = (
             '<aside class="toc-desktop" aria-label="Table of contents">'
             f'<p class="side-judul">{ico("list")}{dua_bahasa("Daftar isi", "Contents", "span")}</p>'
-            f'{dua_bahasa(toc_id_box, toc_en_box)}'
+            f'{dua_bahasa(toc_id, toc_en)}'
             '</aside>'
         )
     else:
@@ -907,7 +1260,7 @@ def bangun_halaman_app(app, out_dir, all_apps=None):
     isi = (
         f'<div class="docs-shell">{sidebar}'
         f'<div class="docs-main">{chips_mobile}{breadcrumb}{hero}{toc_mobile}'
-        f'<article class="panduan">{dua_bahasa(app["panduan"]["id"], app["panduan"]["en"])}</article>'
+        f'{buku_panduan(app["panduan"]["id"], app["panduan"]["en"])}'
         f'{bawah}</div>{toc_desktop}</div>'
     )
     judul = f'{app["nama"]["en"]} — runee.fun'
@@ -1154,17 +1507,15 @@ def bangun_panduan_umum(apps, out_dir):
         f'<span class="badge b-sky">{ico("globe")}ID / EN</span>'
         '</div></div></div></div></section>'
     )
-    toc_id_box = f'<div class="toc">{toc_id}</div>' if toc_id else ""
-    toc_en_box = f'<div class="toc">{toc_en}</div>' if toc_en else ""
     toc_mobile = (
         '<details class="toc-mobile">'
         f'<summary>{ico("list")}{dua_bahasa("Daftar isi", "Contents", "span")}</summary>'
-        f'{dua_bahasa(toc_id_box, toc_en_box)}</details>'
+        f'{dua_bahasa(toc_id, toc_en)}</details>'
     )
     toc_desktop = (
         '<aside class="toc-desktop" aria-label="Table of contents">'
         f'<p class="side-judul">{ico("list")}{dua_bahasa("Daftar isi", "Contents", "span")}</p>'
-        f'{dua_bahasa(toc_id_box, toc_en_box)}</aside>'
+        f'{dua_bahasa(toc_id, toc_en)}</aside>'
     )
     bawah = (
         '<div class="doc-bawah">'
@@ -1175,7 +1526,7 @@ def bangun_panduan_umum(apps, out_dir):
     isi = (
         f'<div class="docs-shell">{sidebar}'
         f'<div class="docs-main">{breadcrumb}{hero}{toc_mobile}'
-        f'<article class="panduan">{dua_bahasa(panduan_id, panduan_en)}</article>'
+        f'{buku_panduan(panduan_id, panduan_en)}'
         f'{bawah}</div>{toc_desktop}</div>'
     )
     (out_dir / "panduan").mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uji regresi pemindai istilah, ikon APK, Panduan Umum, TOC, dan fitur Markdown situs."""
+"""Uji regresi pemindai istilah, ikon APK, Panduan Umum, paginasi ~70%, TOC bernomor, dan kilau emas."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -22,8 +22,8 @@ class TestPeriksaIstilah(unittest.TestCase):
 
     def test_panduan_panjang_ditolak(self):
         with self.assertRaises(bangun_situs.PanduanTerlarang):
-            bangun_situs.periksa_panjang("keyboard", "id", "\n".join(["x"] * 201))
-        bangun_situs.periksa_panjang("keyboard", "id", "\n".join(["x"] * 200))
+            bangun_situs.periksa_panjang("keyboard", "id", "\n".join(["x"] * 601))
+        bangun_situs.periksa_panjang("keyboard", "id", "\n".join(["x"] * 600))
 
     def test_teks_pengguna_lolos(self):
         bangun_situs.periksa_istilah(
@@ -39,15 +39,15 @@ class TestPeriksaIstilah(unittest.TestCase):
 
 
 class TestHalamanPanduanMarkdown(unittest.TestCase):
-    def test_halaman_app_ikon_apk_toc_admonition_dan_warna(self):
+    def test_halaman_app_paginasi_toc_bernomor_dan_kilau_emas(self):
         panduan_id, toc_id = bangun_situs.render_md_dan_toc(
-            '## Pasang\n\n!!! tip "Aman"\n    Unduh dari situs resmi.\n\n'
+            '## Pasang\n\n### Langkah\n\n!!! tip "Aman"\n    Unduh dari situs resmi.\n\n'
             '| Fitur | Status |\n| --- | --- |\n| Tema gelap | Ya |\n| Iklan | Tidak |\n\n'
             '## Pakai\n\nMulai cepat.',
             prefix="id-",
         )
         panduan_en, toc_en = bangun_situs.render_md_dan_toc(
-            '## Install\n\n!!! info "Info"\n    Download from the official site.\n\n## Use\n\nQuick start.',
+            '## Install\n\n### Steps\n\n!!! info "Info"\n    Download from the official site.\n\n## Use\n\nQuick start.',
             prefix="en-",
         )
         app = {
@@ -75,16 +75,28 @@ class TestHalamanPanduanMarkdown(unittest.TestCase):
             self.assertFalse((out / "inspect" / "katalog.json").exists())
             self.assertFalse((out / "inspect" / "screenshot.png").exists())
             self.assertFalse((out / "inspect" / "ikon.png").exists())
-        self.assertIn('class="panduan"', teks)
-        self.assertIn('id="id-pasang"', teks)
-        self.assertIn('id="en-install"', teks)
+        # Cek paginasi ~70% layar, progress rail, dan daftar isi bernomor + subbab berbutir
+        self.assertIn('class="jendela-halaman"', teks)
+        self.assertIn("btn-prev", teks)
+        self.assertIn("btn-next", teks)
+        self.assertIn("indikator-hal", teks)
+        self.assertIn("rel-kemajuan", teks)
+        self.assertIn("window.innerHeight*0.70", teks)
+        self.assertIn('class="toc daftar-isi"', teks)
+        self.assertIn('<span class="toc-num">01</span>', teks)
+        self.assertIn('<span class="toc-num">02</span>', teks)
+        self.assertIn('<ul class="toc-sub">', teks)
+        self.assertIn('<span class="h2-num">01</span>', teks)
+        # Cek animasi kilau emas & aksesibilitas
+        self.assertIn("goldSweep", teks)
+        self.assertIn("hero-sparkles", teks)
+        self.assertIn("prefers-reduced-motion", teks)
+        # Cek ikon APK, admonition, status pill, branding 2 baris
         self.assertIn("h2-ico hi-emerald", teks)
         self.assertIn("admonition tip", teks)
         self.assertIn("st-pill st-ok", teks)
         self.assertIn("st-pill st-no", teks)
         self.assertIn("sidebar-apps", teks)
-        self.assertIn("toc-desktop", teks)
-        self.assertIn("toc-mobile", teks)
         self.assertIn("../inspect/icon.png", teks)
         self.assertIn('class="merek-nama" href="../">runee.fun</a>', teks)
         self.assertIn('href="mailto:abdulkarim94786@gmail.com"', teks)
@@ -124,7 +136,8 @@ class TestHalamanPanduanMarkdown(unittest.TestCase):
         self.assertIn('overview-box', idx)
         self.assertIn('st-pill st-ok', idx)
         self.assertIn('admonition info', pnd)
-        self.assertIn('toc-desktop', pnd)
+        self.assertIn('jendela-halaman', pnd)
+        self.assertIn('toc-num', pnd)
         self.assertIn('Daftar Aplikasi Aktif', pnd)
 
 
