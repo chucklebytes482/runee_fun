@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uji regresi pemindai istilah, ikon APK, Panduan Umum, paginasi ~70%, TOC bernomor, dan kilau emas."""
+"""Uji regresi situs runee.fun: tema gelap saja, wallpaper, kartu lurus, anti-scroll-refresh, TOC bernomor."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -39,7 +39,7 @@ class TestPeriksaIstilah(unittest.TestCase):
 
 
 class TestHalamanPanduanMarkdown(unittest.TestCase):
-    def test_halaman_app_paginasi_toc_bernomor_dan_kilau_emas(self):
+    def test_halaman_app_paginasi_stabil_toc_bernomor_dan_tema_gelap(self):
         panduan_id, toc_id = bangun_situs.render_md_dan_toc(
             '## Pasang\n\n### Langkah\n\n!!! tip "Aman"\n    Unduh dari situs resmi.\n\n'
             '| Fitur | Status |\n| --- | --- |\n| Tema gelap | Ya |\n| Iklan | Tidak |\n\n'
@@ -75,23 +75,39 @@ class TestHalamanPanduanMarkdown(unittest.TestCase):
             self.assertFalse((out / "inspect" / "katalog.json").exists())
             self.assertFalse((out / "inspect" / "screenshot.png").exists())
             self.assertFalse((out / "inspect" / "ikon.png").exists())
-        # Cek paginasi ~70% layar, progress rail, dan daftar isi bernomor + subbab berbutir
+        # Paginasi stabil (tahan resize tinggi address bar HP saat scroll)
         self.assertIn('class="jendela-halaman"', teks)
         self.assertIn("btn-prev", teks)
         self.assertIn("btn-next", teks)
         self.assertIn("indikator-hal", teks)
         self.assertIn("rel-kemajuan", teks)
-        self.assertIn("window.innerHeight*0.70", teks)
+        self.assertIn("refHeight*0.70", teks)
+        self.assertIn("Math.abs(window.innerWidth-lastWidth)<=24", teks)
+        self.assertNotIn("ukurDanBagi", teks)
+        self.assertIn("function offsetHeader()", teks)
+        self.assertIn("function gulirKeEl(el)", teks)
+        self.assertNotIn("scrollIntoView", teks)
+        self.assertNotIn("-78;", teks)
+        self.assertLess(teks.index("det.removeAttribute('open')"), teks.index("tampil(anchorMap[id],false)"))
+        self.assertIn('grid-template-areas:"ind ind" "prev next"', teks)
+        # Daftar isi bernomor + subbab berbutir
         self.assertIn('class="toc daftar-isi"', teks)
         self.assertIn('<span class="toc-num">01</span>', teks)
         self.assertIn('<span class="toc-num">02</span>', teks)
         self.assertIn('<ul class="toc-sub">', teks)
         self.assertIn('<span class="h2-num">01</span>', teks)
-        # Cek animasi kilau emas & aksesibilitas
-        self.assertIn("goldSweep", teks)
-        self.assertIn("hero-sparkles", teks)
-        self.assertIn("prefers-reduced-motion", teks)
-        # Cek ikon APK, admonition, status pill, branding 2 baris
+        # Tema gelap saja + bebas tilt/selotip header
+        self.assertIn('<meta name="color-scheme" content="dark">', teks)
+        self.assertNotIn("prefers-color-scheme", teks)
+        self.assertNotIn("perspective(680px)", teks)
+        self.assertNotIn("rotateZ(", teks)
+        self.assertNotIn(".merek::before", teks)
+        # Wallpaper z-index aman
+        self.assertIn("body{background:transparent!important", teks)
+        self.assertIn(".bg-stage{position:fixed;inset:0;z-index:0", teks)
+        self.assertNotIn("z-index:-2", teks)
+        self.assertNotIn("z-index:-1", teks)
+        # Ikon APK, admonition, status pill, branding 2 baris
         self.assertIn("h2-ico hi-emerald", teks)
         self.assertIn("admonition tip", teks)
         self.assertIn("st-pill st-ok", teks)
@@ -100,10 +116,10 @@ class TestHalamanPanduanMarkdown(unittest.TestCase):
         self.assertIn("../inspect/icon.png", teks)
         self.assertIn('class="merek-nama" href="../">runee.fun</a>', teks)
         self.assertIn('href="mailto:abdulkarim94786@gmail.com"', teks)
+        self.assertIn("white-space:nowrap", teks)
         self.assertNotIn('class="katalog"', teks)
         self.assertNotIn("data-salin=", teks)
         self.assertNotIn("screenshot.png", teks)
-        self.assertNotIn("GithubBrowserScreen.kt", teks)
 
     def test_toc_kosong_bila_heading_kurang_dari_dua(self):
         _, toc_html = bangun_situs.render_md_dan_toc("## Tunggal\n\nHanya satu bagian.", prefix="id-")
@@ -131,21 +147,21 @@ class TestHalamanPanduanMarkdown(unittest.TestCase):
             pnd = (out / "panduan" / "index.html").read_text(encoding="utf-8")
         self.assertIn('class="merek-nama" href="./">runee.fun</a>', idx)
         self.assertIn('href="mailto:abdulkarim94786@gmail.com"', idx)
-        self.assertIn('inspect/icon.png', idx)
+        self.assertIn("inspect/icon.png", idx)
         self.assertIn('id="cari-app"', idx)
-        self.assertIn('overview-box', idx)
-        self.assertIn('st-pill st-ok', idx)
+        self.assertIn("overview-box", idx)
+        self.assertIn("st-pill st-ok", idx)
         self.assertIn('class="bg-stage"', idx)
-        self.assertIn('assets/bg/bg-1.jpg', idx)
-        self.assertIn('assets/bg/bg-2.jpg', idx)
-        self.assertIn('assets/bg/bg-3.jpg', idx)
+        self.assertIn("assets/bg/bg-1.jpg", idx)
+        self.assertIn("assets/bg/bg-2.jpg", idx)
+        self.assertIn("assets/bg/bg-3.jpg", idx)
         self.assertIn('class="bg-picker"', idx)
-        self.assertIn('perspective(680px)', idx)
-        self.assertIn('white-space:nowrap', idx)
-        self.assertIn('admonition info', pnd)
-        self.assertIn('jendela-halaman', pnd)
-        self.assertIn('toc-num', pnd)
-        self.assertIn('Daftar Aplikasi Aktif', pnd)
+        self.assertNotIn("prefers-color-scheme", idx)
+        self.assertIn("grid-template-columns:repeat(4,minmax(0,1fr))", idx)
+        self.assertIn("admonition info", pnd)
+        self.assertIn("jendela-halaman", pnd)
+        self.assertIn("toc-num", pnd)
+        self.assertIn("Daftar Aplikasi Aktif", pnd)
 
 
 if __name__ == "__main__":
