@@ -800,6 +800,107 @@ border:1px solid var(--gold-border)}
   .accent-bar,.merek-mark::after,.merek-mark .spark,.merek-nama,.hero h1 .grad,
   .tombol::after,.btn-next::after,.rel-isi,.halaman-blok.muncul{animation:none!important}
 }
+/* === Wallpaper Anime Berkualitas Tinggi + Kartu 2D/3D Header Menempel === */
+html,body{background:#0B1120}
+.bg-stage{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#0B1120}
+.bg-slide{position:absolute;inset:-2%;background-size:cover;background-position:center;
+opacity:0;transform:scale(1.04);transition:opacity 1.6s ease,transform 10s ease-out;will-change:opacity,transform}
+.bg-slide.aktif{opacity:1;transform:scale(1.0)}
+.bg-scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:linear-gradient(180deg,rgba(255,255,255,.46) 0%,rgba(248,250,252,.78) 52%,rgba(248,250,252,.90) 100%)}
+@media (prefers-color-scheme:dark){
+  .bg-scrim{background:linear-gradient(180deg,rgba(7,11,22,.42) 0%,rgba(9,13,24,.72) 55%,rgba(9,13,24,.88) 100%)}
+}
+/* Header glossy transparan + Kartu Brand 2D/3D Menempel (Stuck-On Card) */
+.topbar{background:rgba(255,255,255,.68);backdrop-filter:blur(16px) saturate(140%);
+-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.45);
+box-shadow:0 6px 24px -10px rgba(15,23,42,.22)}
+@media (prefers-color-scheme:dark){
+  .topbar{background:rgba(9,13,24,.64);border-bottom:1px solid rgba(255,255,255,.12);
+    box-shadow:0 6px 24px -10px rgba(0,0,0,.55)}
+}
+.topbar-inner{padding:12px 20px;gap:14px}
+.merek{position:relative;display:inline-flex;align-items:center;gap:11px;
+padding:8px 14px 8px 10px;border-radius:14px;flex:0 1 auto;min-width:0;
+background:linear-gradient(160deg,#FFFFFF 0%,#F8FAFC 100%);
+border:1.5px solid #CBD5E1;
+transform:perspective(680px) rotateX(4deg) rotateZ(-1deg);
+box-shadow:0 4px 0 #CBD5E1,0 10px 22px -6px rgba(15,23,42,.32),inset 0 1px 0 #FFFFFF;
+transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease}
+.merek::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-1.5deg);
+width:42px;height:11px;border-radius:2px;background:rgba(245,208,97,.78);
+border:1px solid rgba(180,134,11,.35);box-shadow:0 1px 3px rgba(0,0,0,.16);pointer-events:none}
+.merek:hover{transform:perspective(680px) rotateX(0deg) rotateZ(0deg) translateY(-2px);
+box-shadow:0 6px 0 #94A3B8,0 16px 28px -8px rgba(15,23,42,.40),inset 0 1px 0 #FFFFFF}
+@media (prefers-color-scheme:dark){
+  .merek{background:linear-gradient(160deg,#1E293B 0%,#0F172A 100%);
+    border:1.5px solid rgba(245,208,97,.45);
+    box-shadow:0 4px 0 #020617,0 10px 26px -6px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.18)}
+  .merek:hover{box-shadow:0 6px 0 #020617,0 16px 32px -8px rgba(0,0,0,.78),inset 0 1px 0 rgba(255,255,255,.24)}
+}
+.merek-mark{width:38px;height:38px;border-radius:10px;padding:5px}
+.merek-teks{display:flex;flex-direction:column;gap:2px;line-height:1.18}
+.merek-nama{background:none!important;-webkit-text-fill-color:initial!important;animation:none!important;
+color:#0F172A;font-size:18px;font-weight:600;letter-spacing:-.025em;text-decoration:none;white-space:nowrap}
+.merek-by{font-family:var(--mono);font-size:11px;color:#475569;white-space:nowrap;
+overflow-wrap:normal;display:inline-flex;align-items:center;gap:5px}
+.merek-by .ico{width:12px;height:12px;color:#EA4335;flex:0 0 auto}
+@media (prefers-color-scheme:dark){
+  .merek-nama{color:#FFFFFF}
+  .merek-by{color:#CBD5E1}
+}
+@media (max-width:560px){
+  .topbar-inner{flex-direction:column;align-items:stretch;padding:12px 14px 10px;gap:10px}
+  .merek{align-self:flex-start;max-width:100%;padding:7px 12px 7px 9px}
+  .merek-mark{width:34px;height:34px;padding:4px}
+  .merek-nama{font-size:16px}
+  .merek-by{font-size:10.5px}
+  .nav{justify-content:flex-start;gap:8px;background:rgba(255,255,255,.45);
+    border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:4px 6px;width:fit-content}
+  @media (prefers-color-scheme:dark){
+    .nav{background:rgba(15,23,42,.55);border-color:rgba(255,255,255,.12)}
+  }
+  .nav a span.nav-txt{display:inline!important;font-size:12px}
+  .nav a{padding:6px 9px}
+}
+/* Hero transparan di atas wallpaper anime agar gambarnya benar-benar terlihat! */
+.hero{background:rgba(9,13,24,.34)!important;background-image:none!important;
+border:1px solid rgba(255,255,255,.28)!important;
+backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+box-shadow:0 20px 50px -16px rgba(0,0,0,.48)!important;padding:38px 28px 30px}
+.hero-kicker{background:rgba(15,23,42,.62)!important;color:#FFF3B0!important;
+border:1px solid rgba(245,208,97,.5)!important;backdrop-filter:blur(8px)}
+.hero h1 .grad{background:none!important;-webkit-text-fill-color:#FFFFFF!important;
+color:#FFFFFF!important;animation:none!important;
+text-shadow:0 4px 20px rgba(0,0,0,.55),0 1px 0 rgba(0,0,0,.35)}
+.hero>p{color:#F1F5F9!important;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.hero .chip{background:rgba(15,23,42,.62)!important;color:#F8FAFC!important;
+border-color:rgba(255,255,255,.24)!important;backdrop-filter:blur(10px)}
+.hero .tombol-ghost{background:rgba(255,255,255,.92)!important;color:#0F172A!important;
+border-color:rgba(255,255,255,.9)!important;box-shadow:0 4px 0 rgba(15,23,42,.22),0 10px 20px -6px rgba(0,0,0,.35)}
+.hero .tombol-ghost:hover{transform:translateY(-1px);color:#4F46E5!important}
+.bg-picker{display:flex;align-items:center;gap:6px;margin-top:18px;flex-wrap:wrap}
+.bg-dot{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+font-family:var(--mono);font-size:11px;font-weight:500;cursor:pointer;
+border:1px solid rgba(255,255,255,.35);background:rgba(15,23,42,.52);color:#E2E8F0;
+backdrop-filter:blur(8px);transition:all .15s}
+.bg-dot:hover{background:rgba(15,23,42,.8);border-color:#F5D061;color:#FFFFFF}
+.bg-dot.aktif{background:#F5D061;color:#0F172A;border-color:#FFF3B0;box-shadow:0 2px 10px rgba(245,208,97,.45)}
+/* Frosted glass pada semua kartu agar wallpaper terlihat menembus halus */
+.kartu,.app-hero,.overview-box,.panduan,.buku-bar-atas,.buku-nav,.toc-mobile{
+background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(135%);
+-webkit-backdrop-filter:blur(18px) saturate(135%);border-color:rgba(255,255,255,.65)}
+.toc-desktop,.sidebar-apps{background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(130%);
+-webkit-backdrop-filter:blur(16px) saturate(130%);border:1px solid rgba(255,255,255,.55);
+border-radius:14px;padding:14px}
+@media (prefers-color-scheme:dark){
+  .kartu,.app-hero,.overview-box,.panduan,.buku-bar-atas,.buku-nav,.toc-mobile{
+    background:rgba(15,23,42,.78);border-color:rgba(255,255,255,.14)}
+  .toc-desktop,.sidebar-apps{background:rgba(15,23,42,.66);border-color:rgba(255,255,255,.12)}
+}
+footer{background:rgba(255,255,255,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+@media (prefers-color-scheme:dark){footer{background:rgba(9,13,24,.76)}}
+@media (prefers-reduced-motion:reduce){.bg-slide{transition:none!important;transform:none!important}}
 /* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
 html:not([data-l="id"]) .l-id{display:none!important}
 html[data-l="id"] .l-en{display:none!important}
@@ -1007,7 +1108,36 @@ JS = """
     ukurDanBagi(h0);
   }
 
+  function initWallpapers(){
+    var slides=[].slice.call(document.querySelectorAll('.bg-stage .bg-slide'));
+    if(!slides.length)return;
+    var dots=[].slice.call(document.querySelectorAll('.bg-picker .bg-dot'));
+    var idx=0;
+    try{
+      var sv=parseInt(localStorage.getItem('runee_bg')||'',10);
+      if(!isNaN(sv)&&sv>=0&&sv<slides.length)idx=sv;
+    }catch(e){}
+    function setSlide(n,save){
+      idx=((n%slides.length)+slides.length)%slides.length;
+      slides.forEach(function(s,i){s.classList.toggle('aktif',i===idx);});
+      dots.forEach(function(d,i){d.classList.toggle('aktif',i===idx);});
+      if(save){try{localStorage.setItem('runee_bg',String(idx));}catch(e){}}
+    }
+    setSlide(idx,false);
+    var timer=null;
+    function start(){
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||slides.length<2)return;
+      clearInterval(timer);
+      timer=setInterval(function(){setSlide(idx+1,false);},9500);
+    }
+    dots.forEach(function(d,i){
+      d.addEventListener('click',function(){setSlide(i,true);start();});
+    });
+    start();
+  }
+
   function initUI(){
+    initWallpapers();
     initSparkles();
     initBuku();
     // Filter cari aplikasi instan di beranda.
@@ -1123,6 +1253,13 @@ def halaman(judul, isi, akar="", head_extra=""):
         f'<a class="fl-mail" href="mailto:{EMAIL_KONTAK}">{ico("gmail")}Email</a>'
         '</div></div></footer>'
     )
+    bg_stage = (
+        '<div class="bg-stage" aria-hidden="true">'
+        f'<div class="bg-slide aktif" style="background-image:url({akar_url}assets/bg/bg-1.jpg)"></div>'
+        f'<div class="bg-slide" style="background-image:url({akar_url}assets/bg/bg-2.jpg)"></div>'
+        f'<div class="bg-slide" style="background-image:url({akar_url}assets/bg/bg-3.jpg)"></div>'
+        '</div><div class="bg-scrim" aria-hidden="true"></div>'
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1140,6 +1277,7 @@ def halaman(judul, isi, akar="", head_extra=""):
 {head_extra}
 </head>
 <body>
+{bg_stage}
 {header}
 <main id="atas">
 {isi}
@@ -1574,6 +1712,11 @@ def bangun_index(apps, out_dir):
         '<div class="hero-cta-row">'
         f'<a class="tombol-ghost" href="panduan/">{ico("book")}{dua_bahasa("Baca Panduan Umum", "Read General Guide", "span")}{ico("arrow_right")}</a>'
         f'<a class="tombol-ghost" href="privacy.html">{ico("shield")}{dua_bahasa("Kebijakan Privasi", "Privacy Policy", "span")}</a>'
+        '</div>'
+        '<div class="bg-picker" role="group" aria-label="Wallpaper">'
+        f'<button type="button" class="bg-dot aktif" data-bg="0">{ico("palette")}01</button>'
+        f'<button type="button" class="bg-dot" data-bg="1">{ico("palette")}02</button>'
+        f'<button type="button" class="bg-dot" data-bg="2">{ico("palette")}03</button>'
         '</div></section>'
     )
     toolbar = (
@@ -1685,6 +1828,11 @@ def bangun(out_dir: Path):
     (assets / "fonts").mkdir(parents=True, exist_ok=True)
     for f in ("geist_regular.ttf", "geist_medium.ttf", "geist_mono_regular.ttf"):
         salin(ROOT / "assets" / "fonts" / f, assets / "fonts" / f)
+    bg_src = ROOT / "assets" / "bg"
+    if bg_src.exists():
+        (assets / "bg").mkdir(parents=True, exist_ok=True)
+        for f in sorted(bg_src.glob("bg-*.jpg")):
+            salin(f, assets / "bg" / f.name)
     for berkas in ("privacy.html", "CNAME"):
         src = ROOT / berkas
         if src.exists():
@@ -1696,7 +1844,8 @@ def bangun(out_dir: Path):
 def cek(out_dir: Path, apps):
     galat = []
     wajib = ["index.html", "panduan/index.html", "privacy.html", "CNAME", ".nojekyll", "autosync.html",
-             "assets/fonts/geist_regular.ttf", "assets/fonts/geist_mono_regular.ttf"]
+             "assets/fonts/geist_regular.ttf", "assets/fonts/geist_mono_regular.ttf",
+             "assets/bg/bg-1.jpg", "assets/bg/bg-2.jpg", "assets/bg/bg-3.jpg"]
     for app in apps:
         wajib += [f"{app['slug']}/index.html"]
         if app.get("has_icon"):
