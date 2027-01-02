@@ -5,7 +5,6 @@
   "repos": [
     "AutoSync",
     "keyboard",
-    "inspect",
-    "coder"
+    "inspect"
   ]
 }
