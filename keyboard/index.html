@@ -319,6 +319,103 @@ font-family:var(--mono);text-decoration:none;transition:all .12s}
   .hero{padding:24px 18px}
   .panduan{padding:20px 16px}
 }
+/* === Kilau Emas Metalik, Daftar Isi Bernomor & Paginasi Buku (~70% Layar) === */
+:root{
+  --gold:#C59B27;--gold-hi:#F5D76E;--gold-deep:#8C640B;
+  --gold-grad:linear-gradient(110deg,#8C640B 0%,#D4AF37 28%,#FFF1A8 48%,#D4AF37 68%,#059669 100%);
+  --gold-pill:linear-gradient(135deg,#FBF3CF 0%,#F5E09B 100%);
+  --gold-border:rgba(212,175,55,.42);
+}
+@media (prefers-color-scheme:dark){:root{
+  --gold:#F5D061;--gold-hi:#FFF3B0;--gold-deep:#B8860B;
+  --gold-grad:linear-gradient(110deg,#F5D061 0%,#FFF6C2 32%,#D4AF37 56%,#34D399 100%);
+  --gold-pill:linear-gradient(135deg,rgba(245,208,97,.22) 0%,rgba(212,175,55,.12) 100%);
+  --gold-border:rgba(245,208,97,.40);
+}}
+@keyframes goldSweep{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes sheen{0%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(220%) skewX(-20deg)}}
+@keyframes pageFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.accent-bar{height:4px;background:var(--gold-grad);background-size:260% 100%;animation:goldSweep 7s ease infinite}
+.merek-mark{position:relative;overflow:hidden;width:40px;height:40px;border-radius:12px;
+background:linear-gradient(135deg,#0B1120 0%,#064E3B 55%,#78550A 100%);
+border:1.5px solid var(--gold-border);padding:6px;
+box-shadow:0 4px 14px -4px rgba(212,175,55,.45),inset 0 1px 0 rgba(255,243,176,.5)}
+.merek-mark::after{content:"";position:absolute;inset:0;width:45%;
+background:linear-gradient(90deg,transparent,rgba(255,243,176,.65),transparent);
+animation:sheen 4.2s ease-in-out infinite}
+.merek-mark .spark{animation:twinkle 2.4s ease-in-out infinite;transform-origin:center}
+.merek-nama{background:var(--gold-grad);background-size:240% 100%;animation:goldSweep 6s ease infinite;
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:500;font-size:19px}
+.hero{border-color:var(--gold-border)}
+.hero-sparkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero>*:not(.hero-sparkles){position:relative;z-index:1}
+.hero h1 .grad{background:var(--gold-grad);background-size:240% 100%;animation:goldSweep 6s ease infinite;
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.app-icon{border:1.5px solid var(--gold-border);box-shadow:0 6px 18px -6px rgba(212,175,55,.35),0 4px 10px -4px rgba(15,23,42,.18)}
+.tombol,.btn-next{position:relative;overflow:hidden}
+.tombol::after,.btn-next::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,248,209,.45),transparent);
+animation:sheen 3.6s ease-in-out infinite;pointer-events:none}
+/* Penomoran bab h2 + Daftar isi bernomor 01, 02... & subbab berbutir */
+.h2-num{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);
+font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.04em;
+min-width:28px;height:26px;padding:0 7px;border-radius:7px;
+background:var(--gold-pill);color:var(--gold-deep);border:1px solid var(--gold-border);flex:0 0 auto}
+.daftar-isi .toc-ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.daftar-isi .toc-bab>a{display:flex;align-items:center;gap:8px;padding:6px 8px;margin-left:0;
+border:1px solid transparent;border-radius:9px;font-size:13px;font-weight:500;color:var(--text);
+letter-spacing:-.01em;transition:all .14s}
+.daftar-isi .toc-bab>a:hover{background:var(--surface-v);border-color:var(--gold-border)}
+.daftar-isi .toc-bab>a.aktif{background:var(--gold-pill);color:var(--gold-deep);
+border-color:var(--gold-border);box-shadow:0 2px 10px -4px rgba(212,175,55,.4)}
+.toc-num{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);
+font-size:10.5px;font-weight:500;font-variant-numeric:tabular-nums;min-width:22px;height:20px;
+padding:0 5px;border-radius:6px;background:var(--surface-v);color:var(--gold-deep);
+border:1px solid var(--gold-border);flex:0 0 auto}
+.daftar-isi .toc-bab>a.aktif .toc-num{background:var(--gold);color:#0B1120;border-color:transparent}
+.toc-label{line-height:1.3}
+.daftar-isi .toc-sub{list-style:none;margin:3px 0 6px 22px;padding:0 0 0 10px;
+border-left:1.5px dashed var(--gold-border)}
+.daftar-isi .toc-sub li{margin:3px 0}
+.daftar-isi .toc-sub a{display:flex;align-items:flex-start;gap:7px;padding:3px 6px;margin-left:0;
+border:0;border-radius:7px;font-size:12.5px;font-weight:400;color:var(--text2);line-height:1.35}
+.daftar-isi .toc-sub a::before{content:"•";color:var(--gold);font-size:14px;line-height:1.1;flex:0 0 auto}
+.daftar-isi .toc-sub a:hover{color:var(--text);background:var(--surface-v)}
+.daftar-isi .toc-sub a.aktif{color:var(--gold-deep);background:var(--gold-pill);font-weight:500}
+/* Buku Panduan — Jendela Paginasi ~70% Layar */
+.jendela-halaman{display:flex;flex-direction:column;gap:0}
+.buku-bar-atas{display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:10px 18px;background:var(--surface);border:1px solid var(--outline);border-bottom:0;
+border-radius:18px 18px 0 0;font-size:12px;color:var(--text2)}
+.buku-status{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-variant-numeric:tabular-nums;
+font-size:11.5px;color:var(--gold-deep);font-weight:500}
+.buku-status .ico{width:14px;height:14px;color:var(--gold)}
+.rel-kemajuan{height:4px;background:var(--surface-v);overflow:hidden;border-left:1px solid var(--outline);border-right:1px solid var(--outline)}
+.rel-isi{height:100%;width:0%;background:var(--gold-grad);background-size:200% 100%;
+animation:goldSweep 5s ease infinite;transition:width .28s ease}
+.jendela-halaman .panduan{border-radius:0;border-top:0;border-bottom:0;min-height:42vh}
+.halaman-blok.tersembunyi{display:none!important}
+.halaman-blok.muncul{animation:pageFade .24s ease}
+.buku-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+padding:14px 18px;background:var(--surface);border:1px solid var(--outline);border-top:1px solid var(--gold-border);
+border-radius:0 0 18px 18px;box-shadow:var(--shadow-sm)}
+.btn-page{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:11px;
+font-family:var(--sans);font-size:13.5px;font-weight:500;cursor:pointer;border:1px solid var(--outline);
+background:var(--bg);color:var(--text);transition:all .15s}
+.btn-page .ico{width:15px;height:15px}
+.btn-page:hover:not(:disabled){border-color:var(--gold);color:var(--gold-deep)}
+.btn-page:disabled{opacity:.4;cursor:not-allowed}
+.btn-next{background:linear-gradient(135deg,#064E3B 0%,#059669 45%,#C59B27 100%);
+color:#FFFFFF;border-color:transparent;box-shadow:0 6px 18px -6px rgba(197,155,39,.5)}
+.btn-next:hover:not(:disabled){filter:brightness(1.07);color:#FFFFFF;transform:translateY(-1px)}
+.indikator-hal{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;
+padding:5px 12px;border-radius:999px;background:var(--gold-pill);color:var(--gold-deep);
+border:1px solid var(--gold-border)}
+@media (prefers-reduced-motion:reduce){
+  .accent-bar,.merek-mark::after,.merek-mark .spark,.merek-nama,.hero h1 .grad,
+  .tombol::after,.btn-next::after,.rel-isi,.halaman-blok.muncul{animation:none!important}
+}
 /* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
 html:not([data-l="id"]) .l-id{display:none!important}
 html[data-l="id"] .l-en{display:none!important}
@@ -340,28 +437,194 @@ html[data-l="id"] .l-en{display:none!important}
   window.addEventListener('languagechange',terapkan);
   window.addEventListener('pageshow',terapkan);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)terapkan();});
-  function initUI(){
-    // Scroll spy Daftar isi.
-    var desktop=document.querySelector('.toc-desktop');
-    if(desktop){
-      function update(){
-        var b=root.getAttribute('data-l')||'en';
-        var panel=desktop.querySelector('.l-'+b);
-        if(!panel)return;
-        var items=[].slice.call(panel.querySelectorAll('a[href^="#"]'));
-        var y=window.scrollY+110;
-        var aktif=null;
-        for(var i=0;i<items.length;i++){
-          var el=document.getElementById(items[i].getAttribute('href').slice(1));
-          if(el&&el.getBoundingClientRect().top+window.scrollY<=y)aktif=items[i];
-        }
-        if(!aktif&&items.length)aktif=items[0];
-        items.forEach(function(a){a.classList.toggle('aktif',a===aktif);});
-      }
-      window.addEventListener('scroll',update,{passive:true});
-      window.addEventListener('languagechange',update);
-      update();
+
+  function initSparkles(){
+    var hero=document.querySelector('.hero');
+    if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var c=document.createElement('canvas');
+    c.className='hero-sparkles';
+    c.setAttribute('aria-hidden','true');
+    hero.insertBefore(c,hero.firstChild);
+    var ctx=c.getContext('2d');
+    if(!ctx)return;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=0,h=0;
+    function resize(){
+      w=hero.clientWidth;h=hero.clientHeight;
+      c.width=w*dpr;c.height=h*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
     }
+    resize();
+    window.addEventListener('resize',resize);
+    var pts=[];
+    for(var i=0;i<26;i++){
+      pts.push({
+        x:Math.random()*w,y:Math.random()*h,
+        r:1.2+Math.random()*2.4,
+        vy:0.18+Math.random()*0.42,
+        vx:(Math.random()-0.5)*0.22,
+        a:Math.random()*Math.PI*2,
+        da:0.015+Math.random()*0.03,
+        em:i%4===0
+      });
+    }
+    function tick(){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<pts.length;i++){
+        var p=pts[i];
+        p.y-=p.vy;p.x+=p.vx;p.a+=p.da;
+        if(p.y<-8){p.y=h+8;p.x=Math.random()*w;}
+        if(p.x<-8)p.x=w+8;
+        if(p.x>w+8)p.x=-8;
+        var op=0.22+0.55*(0.5+0.5*Math.sin(p.a));
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.a*0.5);
+        ctx.fillStyle=p.em?'rgba(16,185,129,'+(op*0.65)+')':'rgba(212,175,55,'+op+')';
+        ctx.beginPath();
+        ctx.moveTo(0,-p.r*1.6);ctx.lineTo(p.r*0.7,0);
+        ctx.lineTo(0,p.r*1.6);ctx.lineTo(-p.r*0.7,0);
+        ctx.closePath();ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function initBuku(){
+    var jendela=document.querySelector('.jendela-halaman');
+    if(!jendela)return;
+    var btnPrev=jendela.querySelector('.btn-prev');
+    var btnNext=jendela.querySelector('.btn-next');
+    var labelHal=jendela.querySelector('.indikator-hal');
+    var statusAtas=jendela.querySelector('.buku-status-txt');
+    var relIsi=jendela.querySelector('.rel-isi');
+    var panduan=jendela.querySelector('.panduan');
+    var pages=[], cur=0, anchorMap={}, activeLang='';
+
+    function isHeading(el){
+      return el && (el.tagName==='H2'||el.tagName==='H3');
+    }
+
+    function ukurDanBagi(targetId){
+      var b=root.getAttribute('data-l')||'en';
+      activeLang=b;
+      var container=panduan.querySelector('.l-'+b);
+      if(!container)return;
+      var children=[].slice.call(container.children);
+      if(!children.length)return;
+      children.forEach(function(el){
+        el.classList.add('halaman-blok');
+        el.classList.remove('tersembunyi','muncul');
+      });
+      var batas=Math.max(300,Math.round(window.innerHeight*0.70));
+      pages=[];anchorMap={};
+      var group=[], acc=0;
+      for(var i=0;i<children.length;i++){
+        var el=children[i];
+        var h=el.getBoundingClientRect().height+12;
+        var nextH=(i+1<children.length&&isHeading(el))?(children[i+1].getBoundingClientRect().height+12):0;
+        var mulaiBaru=false;
+        if(group.length>0){
+          if(acc+h>batas)mulaiBaru=true;
+          else if(isHeading(el)&&acc+h+Math.min(nextH,260)>batas)mulaiBaru=true;
+        }
+        if(mulaiBaru){
+          pages.push(group);group=[];acc=0;
+        }
+        group.push(el);acc+=h;
+      }
+      if(group.length)pages.push(group);
+      pages.forEach(function(pg,idx){
+        pg.forEach(function(el){
+          if(el.id)anchorMap[el.id]=idx;
+          var nested=el.querySelectorAll('[id]');
+          for(var j=0;j<nested.length;j++)anchorMap[nested[j].id]=idx;
+        });
+      });
+      if(targetId&&anchorMap[targetId]!==undefined)cur=anchorMap[targetId];
+      if(cur>=pages.length)cur=pages.length-1;
+      if(cur<0)cur=0;
+      tampil(cur,false);
+    }
+
+    function updateTocHighlight(pg){
+      var b=activeLang||root.getAttribute('data-l')||'en';
+      var ids={};
+      pg.forEach(function(el){
+        if(el.id)ids[el.id]=true;
+        var hs=el.querySelectorAll('[id]');
+        for(var j=0;j<hs.length;j++)ids[hs[j].id]=true;
+      });
+      var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+      var firstHit=null;
+      links.forEach(function(a){
+        var id=a.getAttribute('href').slice(1);
+        var hit=!!ids[id];
+        if(hit&&!firstHit)firstHit=id;
+        a.classList.toggle('aktif',hit);
+      });
+    }
+
+    function tampil(idx,scrollTop){
+      if(!pages.length)return;
+      cur=Math.max(0,Math.min(idx,pages.length-1));
+      pages.forEach(function(pg,p){
+        pg.forEach(function(el){
+          var show=(p===cur);
+          el.classList.toggle('tersembunyi',!show);
+          el.classList.toggle('muncul',show);
+        });
+      });
+      var total=pages.length;
+      var txt=(activeLang==='id')?('Halaman '+(cur+1)+' dari '+total):('Page '+(cur+1)+' of '+total);
+      if(labelHal)labelHal.textContent=txt;
+      if(statusAtas)statusAtas.textContent=txt;
+      if(relIsi)relIsi.style.width=((cur+1)/total*100).toFixed(1)+'%';
+      if(btnPrev)btnPrev.disabled=(cur===0);
+      if(btnNext)btnNext.disabled=(cur>=total-1);
+      updateTocHighlight(pages[cur]);
+      if(scrollTop){
+        var top=jendela.getBoundingClientRect().top+window.scrollY-78;
+        if(window.scrollY>top+20||window.scrollY<top-120)window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+      }
+    }
+
+    if(btnPrev)btnPrev.addEventListener('click',function(){tampil(cur-1,true);});
+    if(btnNext)btnNext.addEventListener('click',function(){tampil(cur+1,true);});
+    document.addEventListener('click',function(ev){
+      var a=ev.target.closest&&ev.target.closest('.toc a[href^="#"], .panduan a.anchor[href^="#"]');
+      if(!a)return;
+      var id=a.getAttribute('href').slice(1);
+      if(anchorMap[id]!==undefined){
+        ev.preventDefault();
+        tampil(anchorMap[id],true);
+        var det=a.closest('details.toc-mobile');
+        if(det)det.removeAttribute('open');
+        var target=document.getElementById(id);
+        if(target)setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'nearest'});},60);
+      }
+    });
+    document.addEventListener('keydown',function(ev){
+      var tag=(ev.target&&ev.target.tagName)||'';
+      if(tag==='INPUT'||tag==='TEXTAREA'||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+      if(ev.key==='ArrowRight'&&cur<pages.length-1)tampil(cur+1,true);
+      else if(ev.key==='ArrowLeft'&&cur>0)tampil(cur-1,true);
+    });
+    var rt=null;
+    window.addEventListener('resize',function(){
+      clearTimeout(rt);
+      rt=setTimeout(function(){ukurDanBagi(null);},180);
+    });
+    window.addEventListener('languagechange',function(){setTimeout(function(){ukurDanBagi(null);},20);});
+    var h0=(location.hash||'').replace(/^#/,'')||null;
+    ukurDanBagi(h0);
+  }
+
+  function initUI(){
+    initSparkles();
+    initBuku();
     // Filter cari aplikasi instan di beranda.
     var cari=document.getElementById('cari-app');
     if(cari){
@@ -386,112 +649,1004 @@ html[data-l="id"] .l-en{display:none!important}
 <style>:root{--app-accent:#4F46E5;--app-soft:#EEF2FF;--app-grad:linear-gradient(135deg,#4F46E5,#7C3AED)}@media (prefers-color-scheme:dark){:root{--app-accent:#818CF8;--app-soft:rgba(129,140,248,.14)}}</style><link rel="icon" type="image/png" href="./icon.png"><meta property="og:image" content="./icon.png">
 </head>
 <body>
-<div class="accent-bar"></div><header class="topbar"><div class="topbar-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><rect x="210" y="210" width="372" height="372" rx="66" fill="none" stroke="#FFFFFF" stroke-width="96"/><rect x="442" y="442" width="372" height="372" rx="66" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="96"/></svg></span><div class="merek-teks"><a class="merek-nama" href="../">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><nav class="nav"><a class="nav-apps" href="../" title="Apps"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Aplikasi</span><span class="l-en" lang="en">Apps</span></span></a><a class="nav-guide" href="../panduan/" title="Guide"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></span></a><a class="nav-priv" href="../privacy.html" title="Privacy"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></span></a><a class="nav-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener" title="GitHub"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span><span class="nav-txt">GitHub</span></a></nav></div></header>
+<div class="accent-bar"></div><header class="topbar"><div class="topbar-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="gold-mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF3B0"/><stop offset="50%" stop-color="#F5D061"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient></defs><rect x="200" y="200" width="380" height="380" rx="74" fill="none" stroke="url(#gold-mk)" stroke-width="96"/><rect x="444" y="444" width="380" height="380" rx="74" fill="none" stroke="#34D399" stroke-width="92"/><path class="spark" d="M810 130l24 62 62 24-62 24-24 62-24-62-62-24 62-24z" fill="#FFF3B0"/></svg></span><div class="merek-teks"><a class="merek-nama" href="../">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><nav class="nav"><a class="nav-apps" href="../" title="Apps"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Aplikasi</span><span class="l-en" lang="en">Apps</span></span></a><a class="nav-guide" href="../panduan/" title="Guide"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></span></a><a class="nav-priv" href="../privacy.html" title="Privacy"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></span></a><a class="nav-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener" title="GitHub"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span><span class="nav-txt">GitHub</span></a></nav></div></header>
 <main id="atas">
-<div class="docs-shell"><aside class="sidebar-apps" aria-label="Apps"><p class="side-judul"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></p><div class="side-list"><a class="side-item" style="--app-accent:#0D9488;--app-soft:#F0FDFA;--app-grad:linear-gradient(135deg,#0D9488,#0284C7)" href="../autosync/"><img class="app-icon mini" src="../autosync/icon.png" alt="AutoSync icon" loading="lazy"><span>AutoSync<small>v1.0.18</small></span></a><a class="side-item aktif" style="--app-accent:#4F46E5;--app-soft:#EEF2FF;--app-grad:linear-gradient(135deg,#4F46E5,#7C3AED)" href="../keyboard/"><img class="app-icon mini" src="../keyboard/icon.png" alt="Keyboard icon" loading="lazy"><span>Keyboard<small>v1.0.92</small></span></a><a class="side-item" style="--app-accent:#D97706;--app-soft:#FFFBEB;--app-grad:linear-gradient(135deg,#D97706,#EA580C)" href="../inspect/"><img class="app-icon mini" src="../inspect/icon.png" alt="Inspect icon" loading="lazy"><span>Inspect<small>v1.0.47</small></span></a></div></aside><div class="docs-main"><div class="app-chips-mobile"><a class="app-chip" style="--app-accent:#0D9488;--app-soft:#F0FDFA;--app-grad:linear-gradient(135deg,#0D9488,#0284C7)" href="../autosync/"><img class="app-icon mini" src="../autosync/icon.png" alt="AutoSync icon" loading="lazy">AutoSync</a><a class="app-chip aktif" style="--app-accent:#4F46E5;--app-soft:#EEF2FF;--app-grad:linear-gradient(135deg,#4F46E5,#7C3AED)" href="../keyboard/"><img class="app-icon mini" src="../keyboard/icon.png" alt="Keyboard icon" loading="lazy">Keyboard</a><a class="app-chip" style="--app-accent:#D97706;--app-soft:#FFFBEB;--app-grad:linear-gradient(135deg,#D97706,#EA580C)" href="../inspect/"><img class="app-icon mini" src="../inspect/icon.png" alt="Inspect icon" loading="lazy">Inspect</a></div><a class="breadcrumb" href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a><section class="app-hero"><div class="app-hero-row"><div class="app-hero-id"><img class="app-icon lg" src="../keyboard/icon.png" alt="Keyboard icon" loading="lazy"><div><h1>Keyboard</h1><p class="ringkas"><span class="l-id" lang="id">Keyboard Android ringan dengan tombol Ctrl, papan klip, kamus pribadi, kode OTP, dan cadangan terenkripsi di perangkat.</span><span class="l-en" lang="en">A light Android keyboard with a Ctrl key, clipboard history, a personal dictionary, OTP codes, and encrypted local backup.</span></p><div class="badges"><span class="badge b-app"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>v1.0.92</span><span class="badge b-android"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android 8+</span><span class="badge b-sky"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="l-id" lang="id">Langsung</span><span class="l-en" lang="en">Direct</span></span></div></div></div><div class="app-aksi"><span class="l-id" lang="id"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/keyboard-v1.0.92/keyboard-v1.0.92-arm64-v8a.apk"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Unduh APK</a></span><span class="l-en" lang="en"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/keyboard-v1.0.92/keyboard-v1.0.92-arm64-v8a.apk"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Download APK</a></span><p class="versi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span class="l-id" lang="id">Versi v1.0.92 · 31 Desember 2026, 15.22 WIB</span><span class="l-en" lang="en">Version v1.0.92 · 31 December 2026, 15:22 UTC+7</span></p></div></div></section><details class="toc-mobile"><summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span class="l-id" lang="id">Daftar isi</span><span class="l-en" lang="en">Contents</span></summary><div class="l-id" lang="id"><div class="toc"><div class="toc">
-<ul>
-<li><a href="#id-mengaktifkan">Mengaktifkan</a></li>
-<li><a href="#id-kamus-pribadi">Kamus pribadi</a></li>
-<li><a href="#id-tombol-cepat">Tombol cepat</a></li>
-<li><a href="#id-cadangan-perangkat">Cadangan perangkat</a></li>
-<li><a href="#id-jika-ada-masalah">Jika ada masalah</a></li>
+<div class="docs-shell"><aside class="sidebar-apps" aria-label="Apps"><p class="side-judul"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></p><div class="side-list"><a class="side-item" style="--app-accent:#0D9488;--app-soft:#F0FDFA;--app-grad:linear-gradient(135deg,#0D9488,#0284C7)" href="../autosync/"><img class="app-icon mini" src="../autosync/icon.png" alt="AutoSync icon" loading="lazy"><span>AutoSync<small>v1.0.18</small></span></a><a class="side-item aktif" style="--app-accent:#4F46E5;--app-soft:#EEF2FF;--app-grad:linear-gradient(135deg,#4F46E5,#7C3AED)" href="../keyboard/"><img class="app-icon mini" src="../keyboard/icon.png" alt="Keyboard icon" loading="lazy"><span>Keyboard<small>v1.0.92</small></span></a><a class="side-item" style="--app-accent:#D97706;--app-soft:#FFFBEB;--app-grad:linear-gradient(135deg,#D97706,#EA580C)" href="../inspect/"><img class="app-icon mini" src="../inspect/icon.png" alt="Inspect icon" loading="lazy"><span>Inspect<small>v1.0.47</small></span></a></div></aside><div class="docs-main"><div class="app-chips-mobile"><a class="app-chip" style="--app-accent:#0D9488;--app-soft:#F0FDFA;--app-grad:linear-gradient(135deg,#0D9488,#0284C7)" href="../autosync/"><img class="app-icon mini" src="../autosync/icon.png" alt="AutoSync icon" loading="lazy">AutoSync</a><a class="app-chip aktif" style="--app-accent:#4F46E5;--app-soft:#EEF2FF;--app-grad:linear-gradient(135deg,#4F46E5,#7C3AED)" href="../keyboard/"><img class="app-icon mini" src="../keyboard/icon.png" alt="Keyboard icon" loading="lazy">Keyboard</a><a class="app-chip" style="--app-accent:#D97706;--app-soft:#FFFBEB;--app-grad:linear-gradient(135deg,#D97706,#EA580C)" href="../inspect/"><img class="app-icon mini" src="../inspect/icon.png" alt="Inspect icon" loading="lazy">Inspect</a></div><a class="breadcrumb" href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a><section class="app-hero"><div class="app-hero-row"><div class="app-hero-id"><img class="app-icon lg" src="../keyboard/icon.png" alt="Keyboard icon" loading="lazy"><div><h1>Keyboard</h1><p class="ringkas"><span class="l-id" lang="id">Keyboard Android ringan dengan tombol Ctrl, papan klip, kamus pribadi, kode OTP, passkey, AI teks, dan cadangan terenkripsi di perangkat.</span><span class="l-en" lang="en">A light Android keyboard with a Ctrl key, clipboard history, a personal dictionary, OTP codes, passkeys, text AI, and encrypted local backup.</span></p><div class="badges"><span class="badge b-app"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>v1.0.92</span><span class="badge b-android"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android 8+</span><span class="badge b-sky"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="l-id" lang="id">Langsung</span><span class="l-en" lang="en">Direct</span></span></div></div></div><div class="app-aksi"><span class="l-id" lang="id"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/keyboard-v1.0.92/keyboard-v1.0.92-arm64-v8a.apk"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Unduh APK</a></span><span class="l-en" lang="en"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/keyboard-v1.0.92/keyboard-v1.0.92-arm64-v8a.apk"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Download APK</a></span><p class="versi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span class="l-id" lang="id">Versi v1.0.92 · 31 Desember 2026, 15.22 WIB</span><span class="l-en" lang="en">Version v1.0.92 · 31 December 2026, 15:22 UTC+7</span></p></div></div></section><details class="toc-mobile"><summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span class="l-id" lang="id">Daftar isi</span><span class="l-en" lang="en">Contents</span></summary><div class="l-id" lang="id"><div class="toc daftar-isi"><ol class="toc-ol"><li class="toc-bab"><a href="#id-pasang-dan-aktifkan"><span class="toc-num">01</span><span class="toc-label">Pasang dan Aktifkan</span></a></li><li class="toc-bab"><a href="#id-tata-letak-dan-gestur"><span class="toc-num">02</span><span class="toc-label">Tata Letak dan Gestur</span></a><ul class="toc-sub">
+<li><a href="#id-baris-atas-dan-mode-mengambang">Baris Atas dan Mode Mengambang</a></li>
+<li><a href="#id-tombol-utama-dan-gestur">Tombol Utama dan Gestur</a></li>
 </ul>
-</div>
-</div></div><div class="l-en" lang="en"><div class="toc"><div class="toc">
-<ul>
-<li><a href="#en-turn-it-on">Turn it on</a></li>
-<li><a href="#en-personal-dictionary">Personal dictionary</a></li>
-<li><a href="#en-quick-keys">Quick keys</a></li>
-<li><a href="#en-device-backup">Device backup</a></li>
-<li><a href="#en-troubleshooting">Troubleshooting</a></li>
+</li><li class="toc-bab"><a href="#id-tombol-ctrl-5-pintasan"><span class="toc-num">03</span><span class="toc-label">Tombol Ctrl (5 Pintasan)</span></a></li><li class="toc-bab"><a href="#id-panel-simbol-3-halaman"><span class="toc-num">04</span><span class="toc-label">Panel Simbol (3 Halaman)</span></a><ul class="toc-sub">
+<li><a href="#id-halaman-1-angka-dan-tanda-baca-harian">Halaman 1 — Angka dan Tanda Baca Harian</a></li>
+<li><a href="#id-halaman-2-navigasi-dan-operator">Halaman 2 — Navigasi dan Operator</a></li>
+<li><a href="#id-halaman-3-mata-uang-matematika-dan-simbol">Halaman 3 — Mata Uang, Matematika, dan Simbol</a></li>
+<li><a href="#id-tahan-tombol-di-panel-simbol">Tahan Tombol di Panel Simbol</a></li>
 </ul>
-</div>
-</div></div></details><article class="panduan"><div class="l-id" lang="id"><h1 id="id-panduan-keyboard">Panduan Keyboard<a class="anchor" href="#id-panduan-keyboard">#</a></h1>
-<p>Pintasan teks pribadi, kata sandi, dan kode dua langkah langsung dari bilah saran, plus cadangan offline terenkripsi.</p>
-<h2 id="id-mengaktifkan"><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Mengaktifkan</span><a class="anchor" href="#id-mengaktifkan">#</a></h2>
+</li><li class="toc-bab"><a href="#id-saran-dan-aturan-pintasan"><span class="toc-num">05</span><span class="toc-label">Saran dan Aturan Pintasan</span></a></li><li class="toc-bab"><a href="#id-kamus-pribadi-6-folder"><span class="toc-num">06</span><span class="toc-label">Kamus Pribadi (6 Folder)</span></a><ul class="toc-sub">
+<li><a href="#id-pencarian-di-kamus-pribadi">Pencarian di Kamus Pribadi</a></li>
+</ul>
+</li><li class="toc-bab"><a href="#id-papan-klip"><span class="toc-num">07</span><span class="toc-label">Papan Klip</span></a></li><li class="toc-bab"><a href="#id-ai-teks-opsional"><span class="toc-num">08</span><span class="toc-label">AI Teks (Opsional)</span></a></li><li class="toc-bab"><a href="#id-cadangan-dan-sinkron-terenkripsi"><span class="toc-num">09</span><span class="toc-label">Cadangan dan Sinkron Terenkripsi</span></a></li><li class="toc-bab"><a href="#id-passkey-dan-daftar-browser"><span class="toc-num">10</span><span class="toc-label">Passkey dan Daftar Browser</span></a></li><li class="toc-bab"><a href="#id-izin-tema-dan-bahasa"><span class="toc-num">11</span><span class="toc-label">Izin, Tema, dan Bahasa</span></a></li><li class="toc-bab"><a href="#id-masalah-umum"><span class="toc-num">12</span><span class="toc-label">Masalah Umum</span></a></li></ol></div></div><div class="l-en" lang="en"><div class="toc daftar-isi"><ol class="toc-ol"><li class="toc-bab"><a href="#en-install-and-enable"><span class="toc-num">01</span><span class="toc-label">Install and Enable</span></a></li><li class="toc-bab"><a href="#en-layout-and-gestures"><span class="toc-num">02</span><span class="toc-label">Layout and Gestures</span></a><ul class="toc-sub">
+<li><a href="#en-top-bar-and-floating-mode">Top Bar and Floating Mode</a></li>
+<li><a href="#en-keys-and-gestures">Keys and Gestures</a></li>
+</ul>
+</li><li class="toc-bab"><a href="#en-ctrl-key-5-shortcuts"><span class="toc-num">03</span><span class="toc-label">Ctrl Key (5 Shortcuts)</span></a></li><li class="toc-bab"><a href="#en-symbol-panels-3-pages"><span class="toc-num">04</span><span class="toc-label">Symbol Panels (3 Pages)</span></a><ul class="toc-sub">
+<li><a href="#en-page-1-numbers-and-daily-punctuation">Page 1 — Numbers and Daily Punctuation</a></li>
+<li><a href="#en-page-2-navigation-and-operators">Page 2 — Navigation and Operators</a></li>
+<li><a href="#en-page-3-currency-math-and-symbols">Page 3 — Currency, Math, and Symbols</a></li>
+<li><a href="#en-long-press-actions-on-symbol-keys">Long-Press Actions on Symbol Keys</a></li>
+</ul>
+</li><li class="toc-bab"><a href="#en-suggestions-and-shortcut-rules"><span class="toc-num">05</span><span class="toc-label">Suggestions and Shortcut Rules</span></a></li><li class="toc-bab"><a href="#en-personal-dictionary-6-folders"><span class="toc-num">06</span><span class="toc-label">Personal Dictionary (6 Folders)</span></a><ul class="toc-sub">
+<li><a href="#en-dictionary-search-filters">Dictionary Search Filters</a></li>
+</ul>
+</li><li class="toc-bab"><a href="#en-clipboard-history"><span class="toc-num">07</span><span class="toc-label">Clipboard History</span></a></li><li class="toc-bab"><a href="#en-text-ai-optional"><span class="toc-num">08</span><span class="toc-label">Text AI (Optional)</span></a></li><li class="toc-bab"><a href="#en-encrypted-backup-and-sync"><span class="toc-num">09</span><span class="toc-label">Encrypted Backup and Sync</span></a></li><li class="toc-bab"><a href="#en-passkeys-and-allowed-browsers"><span class="toc-num">10</span><span class="toc-label">Passkeys and Allowed Browsers</span></a></li><li class="toc-bab"><a href="#en-permissions-theme-and-language"><span class="toc-num">11</span><span class="toc-label">Permissions, Theme, and Language</span></a></li><li class="toc-bab"><a href="#en-troubleshooting"><span class="toc-num">12</span><span class="toc-label">Troubleshooting</span></a></li></ol></div></div></details><section class="jendela-halaman"><div class="buku-bar-atas"><span class="buku-status"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="buku-status-txt"><span class="l-id" lang="id">Mode baca per halaman</span><span class="l-en" lang="en">Paged reading mode</span></span></span><span><span class="l-id" lang="id">Gunakan ← / → atau Daftar isi</span><span class="l-en" lang="en">Use ← / → or Contents</span></span></div><div class="rel-kemajuan" aria-hidden="true"><div class="rel-isi"></div></div><article class="panduan"><div class="l-id" lang="id"><h2 id="id-pasang-dan-aktifkan"><span class="h2-num">01</span><span class="h2-ico hi-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span class="h2-txt">Pasang dan Aktifkan</span><a class="anchor" href="#id-pasang-dan-aktifkan">#</a></h2>
 <ol>
-<li>Buka aplikasi <strong>Keyboard</strong>, masuk ke <strong>Setelan</strong>.</li>
-<li>Aktifkan <strong>Keyboard</strong> di <em>Bahasa dan masukan</em> Android, lalu pilih sebagai keyboard utama.</li>
-<li>Uji di kolom uji pada halaman Setelan.</li>
+<li>Unduh berkas pemasangan dari halaman ini lalu buka untuk memasang.</li>
+<li>Buka aplikasi <strong>Keyboard</strong>, lalu ketuk tombol buka pengaturan <strong>Bahasa &amp; masukan</strong>.</li>
+<li>Aktifkan <strong>Keyboard</strong> pada daftar keyboard yang terpasang.</li>
+<li>Kembali ke aplikasi, lalu pilih <strong>Keyboard</strong> sebagai keyboard bawaan perangkat.</li>
+<li>Periksa titik status berubah aktif dan coba mengetik di kotak uji coba di layar pengaturan.</li>
 </ol>
-<h2 id="id-kamus-pribadi"><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Kamus pribadi</span><a class="anchor" href="#id-kamus-pribadi">#</a></h2>
-<ul>
-<li>Enam folder utama: <code>snip</code> (teks pintasan), <code>pwd</code> (kata sandi), <code>mfa</code> (kode dua langkah), <code>env</code> (nilai rahasia), <code>phrs</code> (frasa), <code>tmp</code> (sampah, terhapus otomatis setelah 3 hari).</li>
-<li>Saran muncul setelah mengetik 3 karakter; ketuk saran untuk menyisipkan isi utuh. <code>env</code> hanya tampil lewat pintasan manual.</li>
-<li>Cari entri dengan teks bebas atau pintasan seperti <code>folder:mfa domain:google</code>.</li>
-<li>Di folder <code>pwd</code>, ikon acak membuat kata sandi siap pakai di subfolder <code>12</code> dan <code>24</code>.</li>
-<li>Teks yang disalin tersimpan di papan klip selama 1 jam; ketuk kartu untuk menempel, ikon petir untuk menyimpannya ke <code>snip</code>.</li>
-</ul>
-<h2 id="id-tombol-cepat"><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Tombol cepat</span><a class="anchor" href="#id-tombol-cepat">#</a></h2>
-<ul>
-<li><strong>Ctrl</strong> sekali ketuk: A pilih semua, C salin, X potong, V tempel, S simpan.</li>
-<li><code>?123</code> membuka panel simbol; geser <strong>Spasi</strong> untuk menggeser kursor; tahan <strong>Hapus</strong> untuk menghapus berulang.</li>
-<li>Teks tersorot dapat diperbaiki/diterjemahkan lewat <strong>Fix</strong>, <strong>ID↔EN</strong>, <strong>Formal</strong> bila kunci Gemini diisi di Pengaturan.</li>
-</ul>
-<h2 id="id-cadangan-perangkat"><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Cadangan perangkat</span><a class="anchor" href="#id-cadangan-perangkat">#</a></h2>
-<ol>
-<li><strong>Setelan → Cadangan Perangkat</strong>, pilih folder, masukkan kata sandi cadangan, ketuk <strong>Buka &amp; sinkronkan</strong>.</li>
-<li>Empat berkas cadangan (<code>keyboard.pgp</code>, <code>env.pgp</code>, <code>passkey.pgp</code>, <code>snip.json</code>) tersinkron otomatis tiap aplikasi dibuka.</li>
-<li>Pulihkan di perangkat lain: salin keempat berkas ke folder pilihan, masukkan kata sandi yang sama.</li>
-</ol>
-<h2 id="id-jika-ada-masalah"><span class="h2-ico hi-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="h2-txt">Jika ada masalah</span><a class="anchor" href="#id-jika-ada-masalah">#</a></h2>
-<ul>
-<li>Kata sandi salah: periksa huruf besar/kecil; data lokal tetap dipertahankan.</li>
-<li>Folder tidak terbaca: pilih ulang folder cadangan di Setelan.</li>
-<li>Keyboard tidak muncul: pastikan sudah diaktifkan dan dipilih sebagai keyboard utama.</li>
-</ul></div><div class="l-en" lang="en"><h1 id="en-keyboard-guide">Keyboard Guide<a class="anchor" href="#en-keyboard-guide">#</a></h1>
-<p>Personal text shortcuts, passwords, and two-factor codes straight from the suggestion bar, plus offline encrypted backup.</p>
-<h2 id="en-turn-it-on"><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Turn it on</span><a class="anchor" href="#en-turn-it-on">#</a></h2>
-<ol>
-<li>Open the <strong>Keyboard</strong> app and go to <strong>Settings</strong>.</li>
-<li>Enable <strong>Keyboard</strong> in Android <em>Language &amp; input</em>, then select it as the default keyboard.</li>
-<li>Test it in the test box on the Settings screen.</li>
-</ol>
-<h2 id="en-personal-dictionary"><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Personal dictionary</span><a class="anchor" href="#en-personal-dictionary">#</a></h2>
-<ul>
-<li>Six main folders: <code>snip</code> (text shortcuts), <code>pwd</code> (passwords), <code>mfa</code> (two-factor codes), <code>env</code> (secret values), <code>phrs</code> (phrases), <code>tmp</code> (trash, auto-deleted after 3 days).</li>
-<li>Suggestions appear after typing 3 characters; tap one to insert the full text. <code>env</code> only shows via its manual shortcut.</li>
-<li>Search entries with free text or shortcuts such as <code>folder:mfa domain:google</code>.</li>
-<li>In <code>pwd</code>, the shuffle icon generates ready-made passwords in the <code>12</code> and <code>24</code> subfolders.</li>
-<li>Copied text stays in the clipboard for 1 hour; tap a card to paste, the bolt icon to save it to <code>snip</code>.</li>
-</ul>
-<h2 id="en-quick-keys"><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Quick keys</span><a class="anchor" href="#en-quick-keys">#</a></h2>
-<ul>
-<li>Tap <strong>Ctrl</strong> once: A select all, C copy, X cut, V paste, S save.</li>
-<li><code>?123</code> opens the symbol panel; slide <strong>Space</strong> to move the cursor; hold <strong>Delete</strong> to delete repeatedly.</li>
-<li>Selected text can be fixed/translated via <strong>Fix</strong>, <strong>ID↔EN</strong>, <strong>Formal</strong> once a Gemini key is set in Settings.</li>
-</ul>
-<h2 id="en-device-backup"><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Device backup</span><a class="anchor" href="#en-device-backup">#</a></h2>
-<ol>
-<li><strong>Settings → Device Backup</strong>, pick a folder, enter the backup password, tap <strong>Open &amp; sync</strong>.</li>
-<li>The four backup files (<code>keyboard.pgp</code>, <code>env.pgp</code>, <code>passkey.pgp</code>, <code>snip.json</code>) sync automatically whenever the app opens.</li>
-<li>Restore elsewhere: copy the four files into the chosen folder and enter the same password.</li>
-</ol>
-<h2 id="en-troubleshooting"><span class="h2-ico hi-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="h2-txt">Troubleshooting</span><a class="anchor" href="#en-troubleshooting">#</a></h2>
-<ul>
-<li>Wrong password: check letter case; local data is kept.</li>
-<li>Folder unreadable: pick the backup folder again in Settings.</li>
-<li>Keyboard missing: make sure it is enabled and selected as the default keyboard.</li>
-</ul></div></article><div class="doc-bawah"><a href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a><a href="#atas"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></span><span class="l-id" lang="id">Kembali ke atas</span><span class="l-en" lang="en">Back to top</span></a></div></div><aside class="toc-desktop" aria-label="Table of contents"><p class="side-judul"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span class="l-id" lang="id">Daftar isi</span><span class="l-en" lang="en">Contents</span></p><div class="l-id" lang="id"><div class="toc"><div class="toc">
-<ul>
-<li><a href="#id-mengaktifkan">Mengaktifkan</a></li>
-<li><a href="#id-kamus-pribadi">Kamus pribadi</a></li>
-<li><a href="#id-tombol-cepat">Tombol cepat</a></li>
-<li><a href="#id-cadangan-perangkat">Cadangan perangkat</a></li>
-<li><a href="#id-jika-ada-masalah">Jika ada masalah</a></li>
-</ul>
+<div class="admonition tip">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Pindah Keyboard Cepat</p>
+<p>Tekan dan tahan <strong>bilah spasi</strong> di aplikasi mana pun untuk memunculkan pemilih keyboard sistem tanpa membuka pengaturan.</p>
 </div>
-</div></div><div class="l-en" lang="en"><div class="toc"><div class="toc">
+<h2 id="id-tata-letak-dan-gestur"><span class="h2-num">02</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Tata Letak dan Gestur</span><a class="anchor" href="#id-tata-letak-dan-gestur">#</a></h2>
+<p>Keyboard memakai tata letak <strong>4 baris tetap</strong> tanpa baris angka terpisah agar area mengetik tetap lega dan nyaman di layar ponsel.</p>
+<h3 id="id-baris-atas-dan-mode-mengambang">Baris Atas dan Mode Mengambang<a class="anchor" href="#id-baris-atas-dan-mode-mengambang">#</a></h3>
 <ul>
-<li><a href="#en-turn-it-on">Turn it on</a></li>
-<li><a href="#en-personal-dictionary">Personal dictionary</a></li>
-<li><a href="#en-quick-keys">Quick keys</a></li>
-<li><a href="#en-device-backup">Device backup</a></li>
-<li><a href="#en-troubleshooting">Troubleshooting</a></li>
+<li><strong>Sisi kiri baris atas:</strong> menampilkan saran kata, pintasan, kode A2F/OTP, tombol AI teks (bila teks dipilih dan kunci AI aktif), serta pesan status. Geser mendatar bila saran lebih dari 3 pilihan.</li>
+<li><strong>Sisi kanan baris atas:</strong> 3 tombol tetap yaitu <strong>Papan klip</strong>, <strong>Pengaturan</strong>, dan <strong>Mode mengambang</strong>.</li>
+<li><strong>Mode mengambang:</strong> lebar tetap 70% dari lebar layar potret. Tarik <strong>pegangan bawah</strong> untuk memindahkan posisi ke mana saja; posisi terakhir diingat otomatis.</li>
 </ul>
+<h3 id="id-tombol-utama-dan-gestur">Tombol Utama dan Gestur<a class="anchor" href="#id-tombol-utama-dan-gestur">#</a></h3>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Tombol / Gestur</th>
+<th>Aksi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ketuk <strong>Shift</strong> sekali</td>
+<td>Huruf besar untuk 1 huruf berikutnya</td>
+</tr>
+<tr>
+<td>Ketuk ganda <strong>Shift</strong> cepat</td>
+<td>Aktifkan atau matikan <strong>Caps Lock</strong></td>
+</tr>
+<tr>
+<td>Geser <strong>bilah spasi</strong> kiri/kanan</td>
+<td>Pindahkan kursor dengan presisi per karakter</td>
+</tr>
+<tr>
+<td>Tahan <strong>bilah spasi</strong></td>
+<td>Buka pemilih keyboard Android</td>
+</tr>
+<tr>
+<td>Tahan <strong>Backspace</strong></td>
+<td>Hapus berulang terus-menerus</td>
+</tr>
+<tr>
+<td>Tahan tombol titik <strong><code>.</code></strong></td>
+<td>Buka menu cepat 2×6: emoji (<code>😀 😂 😊 😭 👍 👎</code>) dan tanda (<code>()</code>, <code>""</code>, <code>&lt;&gt;</code>, <code>!</code>, <code>,</code>, <code>?</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition info">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></span>Mengetik Langsung</p>
+<p>Pengetikan tidak memakai koreksi otomatis maupun kapitalisasi otomatis agar input kode, kata sandi, dan istilah teknis selalu tepat sesuai yang kamu ketik.</p>
 </div>
-</div></div></aside></div>
+<h2 id="id-tombol-ctrl-5-pintasan"><span class="h2-num">03</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Tombol Ctrl (5 Pintasan)</span><a class="anchor" href="#id-tombol-ctrl-5-pintasan">#</a></h2>
+<p>Ketuk <strong>Ctrl</strong> sekali untuk menyalakan mode perintah bagi <strong>1 tombol huruf</strong> berikutnya. Ketuk lagi <strong>Ctrl</strong> untuk membatalkan.</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Kombinasi</th>
+<th>Fungsi</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + A</strong></td>
+<td>Pilih semua teks</td>
+<td>Memilih seluruh isi kolom aktif</td>
+</tr>
+<tr>
+<td><strong>Ctrl + C</strong></td>
+<td>Salin</td>
+<td>Menyalin teks terpilih ke sistem dan riwayat papan klip</td>
+</tr>
+<tr>
+<td><strong>Ctrl + X</strong></td>
+<td>Potong</td>
+<td>Memotong teks terpilih dan menyimpannya ke riwayat papan klip</td>
+</tr>
+<tr>
+<td><strong>Ctrl + V</strong></td>
+<td>Tempel</td>
+<td>Menempel isi papan klip sistem atau item terbaru riwayat</td>
+</tr>
+<tr>
+<td><strong>Ctrl + S</strong></td>
+<td>Simpan</td>
+<td>Mengirim perintah simpan ke aplikasi tujuan yang mendukungnya</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>Catatan Batas Ctrl</p>
+<p>Kombinasi lain (seperti <strong>Ctrl + Z</strong>) tidak tersedia; huruf di luar daftar di atas membatalkan mode Ctrl dan mengetik huruf biasa.</p>
+</div>
+<h2 id="id-panel-simbol-3-halaman"><span class="h2-num">04</span><span class="h2-ico hi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="h2-txt">Panel Simbol (3 Halaman)</span><a class="anchor" href="#id-panel-simbol-3-halaman">#</a></h2>
+<p>Ketuk <strong><code>?123</code></strong> untuk membuka panel simbol dan <strong><code>ABC</code></strong> untuk kembali ke huruf. Ketuk tombol <strong><code>=\&lt;</code></strong> (menunjukkan nomor halaman <code>1/3</code>, <code>2/3</code>, <code>3/3</code>) untuk berpindah halaman.</p>
+<h3 id="id-halaman-1-angka-dan-tanda-baca-harian">Halaman 1 — Angka dan Tanda Baca Harian<a class="anchor" href="#id-halaman-1-angka-dan-tanda-baca-harian">#</a></h3>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Baris</th>
+<th>Tombol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baris 1</td>
+<td><code>1 2 3 4 5 6 7 8 9 0</code></td>
+</tr>
+<tr>
+<td>Baris 2</td>
+<td><code>@ # $ _ &amp; - + ( ) /</code></td>
+</tr>
+<tr>
+<td>Baris 3</td>
+<td><code>* " ' : ; ! ?</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="id-halaman-2-navigasi-dan-operator">Halaman 2 — Navigasi dan Operator<a class="anchor" href="#id-halaman-2-navigasi-dan-operator">#</a></h3>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Baris</th>
+<th>Tombol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baris 1</td>
+<td><code>Esc</code>, <code>Tab</code>, <code>↓</code>, <code>↑</code>, <code>Home</code>, <code>End</code>, <code>Del</code>, <code>~</code>, <code>`</code>, <code>^</code></td>
+</tr>
+<tr>
+<td>Baris 2</td>
+<td><code>% = \| \ [ ] { } &lt; &gt;</code></td>
+</tr>
+<tr>
+<td>Baris 3</td>
+<td><code>&amp;&amp;</code>, <code>\|\|</code>, <code>==</code>, <code>!=</code>, <code>=&gt;</code>, <code>-&gt;</code>, <code>//</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="id-halaman-3-mata-uang-matematika-dan-simbol">Halaman 3 — Mata Uang, Matematika, dan Simbol<a class="anchor" href="#id-halaman-3-mata-uang-matematika-dan-simbol">#</a></h3>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Baris</th>
+<th>Tombol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baris 1</td>
+<td><code>Rp € £ ¥ ° • … — – →</code></td>
+</tr>
+<tr>
+<td>Baris 2</td>
+<td><code>× ÷ √ π ± ≠ ≤ ≥ ∞ ✓</code></td>
+</tr>
+<tr>
+<td>Baris 3</td>
+<td><code>✕ ½ ¼ ¾ ¹ ² ³</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="id-tahan-tombol-di-panel-simbol">Tahan Tombol di Panel Simbol<a class="anchor" href="#id-tahan-tombol-di-panel-simbol">#</a></h3>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Tahan Tombol</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>1</code></strong> sampai <strong><code>9</code></strong>, <strong><code>0</code></strong></td>
+<td>Mengetik daftar bernomor: <code>1.</code>, <code>2.</code>, …, <code>0.</code></td>
+</tr>
+<tr>
+<td><strong><code>(</code></strong>, <strong><code>[</code></strong>, <strong><code>{</code></strong>, <strong><code>&lt;</code></strong></td>
+<td>Pasangan kurung lengkap dengan kursor di tengah</td>
+</tr>
+<tr>
+<td><strong><code>"</code></strong>, <strong><code>'</code></strong>, <code>`</code></td>
+<td>Pasangan tanda kutip lengkap dengan kursor di tengah</td>
+</tr>
+<tr>
+<td><strong><code>$</code></strong></td>
+<td>Memasukkan <code>${}</code> dengan kursor di dalam</td>
+</tr>
+<tr>
+<td><strong><code>/</code></strong></td>
+<td>Memasukkan <code>/**/</code> dengan kursor di tengah</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="id-saran-dan-aturan-pintasan"><span class="h2-num">05</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Saran dan Aturan Pintasan</span><a class="anchor" href="#id-saran-dan-aturan-pintasan">#</a></h2>
+<p>Saran hanya masuk bila <strong>diketuk</strong> (spasi tidak pernah menukar teks secara otomatis). Saran dimatikan pada kolom kata sandi kosong agar tetap aman.</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Pemicu</th>
+<th>Minimal Karakter</th>
+<th>Yang Muncul di Baris Atas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pintasan manual persis</td>
+<td>1 huruf</td>
+<td>Entri cocok persis (tidak peka huruf besar/kecil, boleh spasi &amp; simbol)</td>
+</tr>
+<tr>
+<td>Awalan umum (<code>snip</code>, kontak <code>mfa</code>, pintasan manual)</td>
+<td>3 huruf</td>
+<td>Daftar saran terurut dari kecocokan persis lalu pemakaian terbaru</td>
+</tr>
+<tr>
+<td><code>em</code> + huruf (mis. <code>ema</code>)</td>
+<td>3 huruf</td>
+<td>Daftar alamat email unik dari folder <code>mfa</code> secara abjad</td>
+</tr>
+<tr>
+<td><code>pwd</code> + karakter awal (mis. <code>pwdg</code>)</td>
+<td>4 huruf</td>
+<td>Sandi tersamarkan (3 karakter terakhir terlihat), ketuk untuk isi penuh</td>
+</tr>
+<tr>
+<td><code>phrs</code> + huruf awal (mis. <code>phrsa</code>)</td>
+<td>5 huruf</td>
+<td>Judul frasa pemulihan, ketuk untuk menyisipkan frasa penuh</td>
+</tr>
+<tr>
+<td><code>mfa</code> + nama situs (mis. <code>mfanorth</code>)</td>
+<td>3 huruf</td>
+<td>Kode 6 digit yang otomatis diperbarui tiap 30 detik (opsional tambah huruf awal email)</td>
+</tr>
+<tr>
+<td>Folder <code>env</code></td>
+<td>Pintasan manual</td>
+<td>Label 5 karakter pertama, ketuk untuk menyisipkan nilai rahasia penuh</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>Pintasan <code>env</code></p>
+<p>Mengetik <code>env</code> saja tidak menampilkan daftar rahasia otomatis. Gunakan pintasan manual yang kamu atur sendiri agar nilai rahasia tetap terjaga.</p>
+</div>
+<h2 id="id-kamus-pribadi-6-folder"><span class="h2-num">06</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Kamus Pribadi (6 Folder)</span><a class="anchor" href="#id-kamus-pribadi-6-folder">#</a></h2>
+<p>Semua catatan tersimpan lokal di dalam aplikasi dan terbagi ke <strong>6 folder utama</strong>:</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Fungsi</th>
+<th>Aturan Minimum &amp; Penyimpanan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>snip</code></td>
+<td>Balasan cepat &amp; teks berulang</td>
+<td>Min. <strong>7 karakter</strong>, teks biasa, mendukung subfolder buatan sendiri</td>
+</tr>
+<tr>
+<td><code>mfa</code></td>
+<td>Akun 2FA/OTP &amp; Passkey</td>
+<td>Seed minimal <strong>16 karakter</strong>, maks. <strong>3 passkey aktif</strong>, maks. 3 riwayat</td>
+</tr>
+<tr>
+<td><code>pwd</code></td>
+<td>Kata sandi</td>
+<td>Min. <strong>7 karakter</strong>, terenkripsi, terkunci setelah simpan; ada generator bawaan <code>pwd/12</code> dan <code>pwd/24</code></td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>Kunci / variabel rahasia</td>
+<td>Min. <strong>7 karakter</strong>, terenkripsi, pintasan manual, maks. 3 riwayat</td>
+</tr>
+<tr>
+<td><code>phrs</code></td>
+<td>Frasa pemulihan 12+ kata</td>
+<td>Min. <strong>12 kata</strong> daftar standar bahasa Inggris, terenkripsi, tampilan kisi 2 kolom</td>
+</tr>
+<tr>
+<td><code>tmp</code></td>
+<td>Tempat sampah sementara</td>
+<td>Tidak muncul di saran; terhapus otomatis setelah <strong>3 hari</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="id-pencarian-di-kamus-pribadi">Pencarian di Kamus Pribadi<a class="anchor" href="#id-pencarian-di-kamus-pribadi">#</a></h3>
+<p>Ketik kata biasa atau gabungkan penyaring berikut:</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Penyaring</th>
+<th>Contoh</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folder:</code></td>
+<td><code>folder:snip</code></td>
+<td>Tampilkan isi folder tertentu</td>
+</tr>
+<tr>
+<td><code>email:</code> / <code>surel:</code></td>
+<td><code>email:maya@northwind.test</code></td>
+<td>Cari berdasarkan email</td>
+</tr>
+<tr>
+<td><code>domain:</code> / <code>situs:</code></td>
+<td><code>domain:northwind.test</code></td>
+<td>Cari berdasarkan situs</td>
+</tr>
+<tr>
+<td><code>user:</code> / <code>akun:</code></td>
+<td><code>user:maya</code></td>
+<td>Cari berdasarkan nama pengguna</td>
+</tr>
+<tr>
+<td><code>has:</code> / <code>punya:</code></td>
+<td><code>has:totp</code> atau <code>has:passkey</code></td>
+<td>Saring akun yang punya kode 2FA, passkey, sandi, atau catatan</td>
+</tr>
+<tr>
+<td><code>shortcut:</code> / <code>pintasan:</code></td>
+<td><code>pintasan:halo</code></td>
+<td>Cari berdasarkan pintasan</td>
+</tr>
+<tr>
+<td><code>note:</code> / <code>catatan:</code></td>
+<td><code>catatan:kerja</code></td>
+<td>Cari di isi catatan</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="id-papan-klip"><span class="h2-num">07</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Papan Klip</span><a class="anchor" href="#id-papan-klip">#</a></h2>
+<ul>
+<li>Menyimpan hingga <strong>25 item terbaru</strong> hanya di <strong>memori sementara</strong> selama <strong>1 jam</strong> (tidak pernah ditulis ke penyimpanan permanen).</li>
+<li>Tampil dalam <strong>kisi 2 kolom</strong> dengan pratinjau ringkas hingga 200 karakter.</li>
+<li><strong>Ketuk kartu</strong> untuk menempel teks penuh ke kolom aktif.</li>
+<li><strong>Ketuk ikon petir</strong> pada kartu untuk memindahkannya langsung ke folder <code>snip</code> (wajib memenuhi minimal 7 karakter dan bukan duplikat).</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></span>Privasi Papan Klip</p>
+<p>Karena hanya berada di memori sementara, seluruh riwayat otomatis hilang saat proses aplikasi dihentikan atau setelah melewati 1 jam.</p>
+</div>
+<h2 id="id-ai-teks-opsional"><span class="h2-num">08</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">AI Teks (Opsional)</span><a class="anchor" href="#id-ai-teks-opsional">#</a></h2>
+<ol>
+<li>Buka <strong>Pengaturan</strong> → masukkan kunci API <strong>Gemini</strong> milikmu sendiri lalu ketuk <strong>Simpan kunci</strong>.</li>
+<li>Gunakan tombol <strong>Tes koneksi</strong> untuk memastikan kunci aktif.</li>
+<li>Blok teks di aplikasi mana pun (maksimal <strong>1.500 karakter</strong>). Tiga tombol AI muncul di baris atas keyboard:</li>
+</ol>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Tombol</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fix / Perbaiki</strong></td>
+<td>Merapikan ejaan, tata bahasa, dan tanda baca</td>
+</tr>
+<tr>
+<td><strong>ID↔EN</strong></td>
+<td>Menerjemahkan otomatis Indonesia ↔ Inggris</td>
+</tr>
+<tr>
+<td><strong>Formal</strong></td>
+<td>Menulis ulang dengan gaya sopan dan profesional</td>
+</tr>
+</tbody>
+</table></div>
+<p>Setelah teks diganti, tombol <strong>Urungkan</strong> tersedia sekali ketuk bila kamu ingin kembali ke teks awal.</p>
+<h2 id="id-cadangan-dan-sinkron-terenkripsi"><span class="h2-num">09</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Cadangan dan Sinkron Terenkripsi</span><a class="anchor" href="#id-cadangan-dan-sinkron-terenkripsi">#</a></h2>
+<p>Pilih folder induk di perangkat (disarankan di dalam <code>Documents</code>). Aplikasi membuat subfolder <strong><code>keyboard_backup_pgp/</code></strong> berisi <strong>4 berkas</strong>:</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Berkas</th>
+<th>Isi</th>
+<th>Terenkripsi?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keyboard.pgp</code></td>
+<td>Kamus pribadi (<code>mfa</code>, <code>pwd</code>, <code>phrs</code>, <code>tmp</code>) dan daftar folder</td>
+<td><span class="st-pill st-ok">Ya</span></td>
+</tr>
+<tr>
+<td><code>env.pgp</code></td>
+<td>Folder dan entri rahasia <code>env</code></td>
+<td><span class="st-pill st-ok">Ya</span></td>
+</tr>
+<tr>
+<td><code>passkey.pgp</code></td>
+<td>Kunci passkey dan daftar browser tepercaya tambahan</td>
+<td><span class="st-pill st-ok">Ya</span></td>
+</tr>
+<tr>
+<td><code>snip.json</code></td>
+<td>Balasan cepat aktif pada folder <code>snip</code></td>
+<td><span class="st-pill st-no">Tidak</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Aturan sandi cadangan:</strong> 1–128 byte tanpa spasi tepi. Sandi bisa diingat lokal secara terenkripsi untuk membuka cadangan otomatis saat aplikasi dibuka.</li>
+<li><strong>Jika sandi salah:</strong> sinkronisasi langsung berhenti tanpa mengubah data lokal maupun berkas cadangan, dan sandi tersimpan otomatis dihapus.</li>
+<li><strong>Jika berkas rusak / tidak sesuai:</strong> berkas rusak diabaikan saat penggabungan dan ditulis ulang dari data lokal yang aman. Data lokal kosong tidak akan menimpa cadangan yang sudah berisi data.</li>
+<li><strong>Penggabungan:</strong> berkas <code>.pgp</code> digabung dua arah berdasarkan waktu ubah terbaru. Untuk <code>snip.json</code>, perubahan luar menimpa cakupan folder <code>snip</code> yang ditunjuk tanpa menyentuh folder lain.</li>
+</ul>
+<h2 id="id-passkey-dan-daftar-browser"><span class="h2-num">10</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Passkey dan Daftar Browser</span><a class="anchor" href="#id-passkey-dan-daftar-browser">#</a></h2>
+<p>Tersedia pada <strong>Android 14 atau lebih baru</strong> dengan verifikasi biometrik atau kunci layar perangkat.</p>
+<ul>
+<li><strong>Migrasi passkey:</strong> di menu <strong>Cadangan Perangkat</strong>, pilih <strong>Migrasi passkey</strong> untuk memindahkan passkey dari penyedia lain dan menautkannya otomatis ke folder <code>mfa</code>.</li>
+<li><strong>4 browser bawaan yang diizinkan:</strong> <strong>Chrome</strong>, <strong>Chrome Dev</strong>, <strong>Firefox</strong>, dan <strong>Firefox Nightly</strong>.</li>
+<li><strong>Browser lain:</strong> tambahkan manual di <strong>Pengaturan → Daftar Browser Passkey</strong> (tersimpan di <code>passkey.pgp</code>). Browser bawaan tidak bisa dihapus.</li>
+</ul>
+<h2 id="id-izin-tema-dan-bahasa"><span class="h2-num">11</span><span class="h2-ico hi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="h2-txt">Izin, Tema, dan Bahasa</span><a class="anchor" href="#id-izin-tema-dan-bahasa">#</a></h2>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Izin / Setelan</th>
+<th>Kegunaan</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet &amp; Status jaringan</td>
+<td>Fitur AI teks opsional dan validasi aplikasi pendukung passkey</td>
+<td><span class="st-pill st-opt">Opsional</span></td>
+</tr>
+<tr>
+<td>Biometrik</td>
+<td>Mengamankan pembuatan dan pemakaian passkey</td>
+<td><span class="st-pill st-ok">Otomatis</span></td>
+</tr>
+<tr>
+<td>Tema terang / gelap</td>
+<td>Mengikuti pengaturan sistem perangkat</td>
+<td><span class="st-pill st-ok">Otomatis</span></td>
+</tr>
+<tr>
+<td>Bahasa</td>
+<td>Otomatis <strong>Indonesia</strong> atau <strong>English</strong> (tersedia tata letak <code>id-ID</code> dan <code>en-US</code>)</td>
+<td><span class="st-pill st-ok">Otomatis</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="id-masalah-umum"><span class="h2-num">12</span><span class="h2-ico hi-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="h2-txt">Masalah Umum</span><a class="anchor" href="#id-masalah-umum">#</a></h2>
+<ul>
+<li><strong>Keyboard tidak muncul saat mengetik:</strong> pastikan <strong>Keyboard</strong> sudah diaktifkan di pengaturan sistem dan dipilih sebagai keyboard bawaan.</li>
+<li><strong>Sandi cadangan ditolak:</strong> periksa huruf besar/kecil dan pastikan panjang 1–128 byte; data lokalmu tidak akan hilang.</li>
+<li><strong>Folder cadangan tidak bisa dibaca:</strong> pilih ulang folder cadangan di menu <strong>Cadangan Perangkat</strong>.</li>
+<li><strong>Tombol AI tidak muncul:</strong> pastikan kunci API sudah disimpan, kolom bukan kolom kata sandi, dan ada teks yang diblok (maks. 1.500 karakter).</li>
+<li><strong>Passkey ditolak di browser tertentu:</strong> tambahkan browser tersebut pada menu <strong>Daftar Browser Passkey</strong>.</li>
+</ul></div><div class="l-en" lang="en"><h2 id="en-install-and-enable"><span class="h2-num">01</span><span class="h2-ico hi-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span class="h2-txt">Install and Enable</span><a class="anchor" href="#en-install-and-enable">#</a></h2>
+<ol>
+<li>Download the installer from this page and open it to install.</li>
+<li>Open the <strong>Keyboard</strong> app and tap to open <strong>Language &amp; input</strong> settings.</li>
+<li>Enable <strong>Keyboard</strong> in the list of installed keyboards.</li>
+<li>Return to the app and select <strong>Keyboard</strong> as your default keyboard.</li>
+<li>Confirm the status indicator turns active and try typing in the test box inside settings.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Quick Keyboard Switch</p>
+<p>Press and hold the <strong>spacebar</strong> in any app to open Android's input method picker without leaving your screen.</p>
+</div>
+<h2 id="en-layout-and-gestures"><span class="h2-num">02</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Layout and Gestures</span><a class="anchor" href="#en-layout-and-gestures">#</a></h2>
+<p>The keyboard uses a fixed <strong>4-row layout</strong> without a dedicated number row so typing keys stay roomy on phone screens.</p>
+<h3 id="en-top-bar-and-floating-mode">Top Bar and Floating Mode<a class="anchor" href="#en-top-bar-and-floating-mode">#</a></h3>
+<ul>
+<li><strong>Left side of top bar:</strong> shows suggestions, shortcuts, 2FA/OTP codes, AI text buttons (when text is selected and an AI key is saved), and status messages. Swipe horizontally when more than 3 items appear.</li>
+<li><strong>Right side of top bar:</strong> 3 fixed buttons — <strong>Clipboard</strong>, <strong>Settings</strong>, and <strong>Floating mode</strong>.</li>
+<li><strong>Floating mode:</strong> fixed width at 70% of portrait screen width. Drag the <strong>bottom handle</strong> to move it anywhere; the last position is remembered automatically.</li>
+</ul>
+<h3 id="en-keys-and-gestures">Keys and Gestures<a class="anchor" href="#en-keys-and-gestures">#</a></h3>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Key / Gesture</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tap <strong>Shift</strong> once</td>
+<td>Capitalizes the next single letter</td>
+</tr>
+<tr>
+<td>Double-tap <strong>Shift</strong> quickly</td>
+<td>Toggles <strong>Caps Lock</strong> on or off</td>
+</tr>
+<tr>
+<td>Slide <strong>spacebar</strong> left/right</td>
+<td>Moves the cursor smoothly character by character</td>
+</tr>
+<tr>
+<td>Hold <strong>spacebar</strong></td>
+<td>Opens Android's keyboard picker</td>
+</tr>
+<tr>
+<td>Hold <strong>Backspace</strong></td>
+<td>Repeats deletion continuously</td>
+</tr>
+<tr>
+<td>Hold period <strong><code>.</code></strong></td>
+<td>Opens a 2×6 quick popup: emoji (<code>😀 😂 😊 😭 👍 👎</code>) and marks (<code>()</code>, <code>""</code>, <code>&lt;&gt;</code>, <code>!</code>, <code>,</code>, <code>?</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition info">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></span>Direct Typing</p>
+<p>Typing uses no auto-correct and no auto-capitalization so codes, passwords, and technical terms always match exactly what you enter.</p>
+</div>
+<h2 id="en-ctrl-key-5-shortcuts"><span class="h2-num">03</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Ctrl Key (5 Shortcuts)</span><a class="anchor" href="#en-ctrl-key-5-shortcuts">#</a></h2>
+<p>Tap <strong>Ctrl</strong> once to arm modifier mode for the <strong>next single letter</strong>. Tap <strong>Ctrl</strong> again to cancel.</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Combo</th>
+<th>Function</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + A</strong></td>
+<td>Select all</td>
+<td>Selects everything inside the active field</td>
+</tr>
+<tr>
+<td><strong>Ctrl + C</strong></td>
+<td>Copy</td>
+<td>Copies selection to the system clipboard and clipboard history</td>
+</tr>
+<tr>
+<td><strong>Ctrl + X</strong></td>
+<td>Cut</td>
+<td>Cuts selection and saves it to clipboard history</td>
+</tr>
+<tr>
+<td><strong>Ctrl + V</strong></td>
+<td>Paste</td>
+<td>Pastes from system clipboard or latest history entry</td>
+</tr>
+<tr>
+<td><strong>Ctrl + S</strong></td>
+<td>Save</td>
+<td>Sends a save shortcut to apps that support it</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>Ctrl Scope</p>
+<p>Other combinations (such as <strong>Ctrl + Z</strong>) are not supported; pressing any unsupported letter cancels Ctrl mode and types the letter normally.</p>
+</div>
+<h2 id="en-symbol-panels-3-pages"><span class="h2-num">04</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Symbol Panels (3 Pages)</span><a class="anchor" href="#en-symbol-panels-3-pages">#</a></h2>
+<p>Tap <strong><code>?123</code></strong> to open symbols and <strong><code>ABC</code></strong> to return to letters. Tap the <strong><code>=\&lt;</code></strong> key (showing page <code>1/3</code>, <code>2/3</code>, <code>3/3</code>) to switch pages.</p>
+<h3 id="en-page-1-numbers-and-daily-punctuation">Page 1 — Numbers and Daily Punctuation<a class="anchor" href="#en-page-1-numbers-and-daily-punctuation">#</a></h3>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row 1</td>
+<td><code>1 2 3 4 5 6 7 8 9 0</code></td>
+</tr>
+<tr>
+<td>Row 2</td>
+<td><code>@ # $ _ &amp; - + ( ) /</code></td>
+</tr>
+<tr>
+<td>Row 3</td>
+<td><code>* " ' : ; ! ?</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="en-page-2-navigation-and-operators">Page 2 — Navigation and Operators<a class="anchor" href="#en-page-2-navigation-and-operators">#</a></h3>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row 1</td>
+<td><code>Esc</code>, <code>Tab</code>, <code>↓</code>, <code>↑</code>, <code>Home</code>, <code>End</code>, <code>Del</code>, <code>~</code>, <code>`</code>, <code>^</code></td>
+</tr>
+<tr>
+<td>Row 2</td>
+<td><code>% = \| \ [ ] { } &lt; &gt;</code></td>
+</tr>
+<tr>
+<td>Row 3</td>
+<td><code>&amp;&amp;</code>, <code>\|\|</code>, <code>==</code>, <code>!=</code>, <code>=&gt;</code>, <code>-&gt;</code>, <code>//</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="en-page-3-currency-math-and-symbols">Page 3 — Currency, Math, and Symbols<a class="anchor" href="#en-page-3-currency-math-and-symbols">#</a></h3>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row 1</td>
+<td><code>Rp € £ ¥ ° • … — – →</code></td>
+</tr>
+<tr>
+<td>Row 2</td>
+<td><code>× ÷ √ π ± ≠ ≤ ≥ ∞ ✓</code></td>
+</tr>
+<tr>
+<td>Row 3</td>
+<td><code>✕ ½ ¼ ¾ ¹ ² ³</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="en-long-press-actions-on-symbol-keys">Long-Press Actions on Symbol Keys<a class="anchor" href="#en-long-press-actions-on-symbol-keys">#</a></h3>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Hold Key</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>1</code></strong> through <strong><code>9</code></strong>, <strong><code>0</code></strong></td>
+<td>Inserts numbered prefix: <code>1.</code>, <code>2.</code>, …, <code>0.</code></td>
+</tr>
+<tr>
+<td><strong><code>(</code></strong>, <strong><code>[</code></strong>, <strong><code>{</code></strong>, <strong><code>&lt;</code></strong></td>
+<td>Inserts matching pair with cursor placed inside</td>
+</tr>
+<tr>
+<td><strong><code>"</code></strong>, <strong><code>'</code></strong>, <code>`</code></td>
+<td>Inserts matching quotes with cursor placed inside</td>
+</tr>
+<tr>
+<td><strong><code>$</code></strong></td>
+<td>Inserts <code>${}</code> with cursor placed inside</td>
+</tr>
+<tr>
+<td><strong><code>/</code></strong></td>
+<td>Inserts <code>/**/</code> with cursor placed inside</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="en-suggestions-and-shortcut-rules"><span class="h2-num">05</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Suggestions and Shortcut Rules</span><a class="anchor" href="#en-suggestions-and-shortcut-rules">#</a></h2>
+<p>Suggestions are <strong>tap-to-insert only</strong> (Space never expands text automatically). Suggestions stay hidden in empty password fields for privacy.</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Min. Length</th>
+<th>What Appears on Top Bar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact manual shortcut</td>
+<td>1 char</td>
+<td>Exact match (case-insensitive, supports spaces &amp; symbols)</td>
+</tr>
+<tr>
+<td>General prefix (<code>snip</code>, <code>mfa</code> contacts, manual shortcuts)</td>
+<td>3 chars</td>
+<td>Exact matches first, then most recently used</td>
+</tr>
+<tr>
+<td><code>em</code> + letters (e.g. <code>ema</code>)</td>
+<td>3 chars</td>
+<td>Unique email addresses from <code>mfa</code>, sorted A–Z</td>
+</tr>
+<tr>
+<td><code>pwd</code> + first character (e.g. <code>pwdg</code>)</td>
+<td>4 chars</td>
+<td>Masked password (last 3 chars visible); tap to insert full value</td>
+</tr>
+<tr>
+<td><code>phrs</code> + first letter (e.g. <code>phrsa</code>)</td>
+<td>5 chars</td>
+<td>Phrase title; tap to insert full recovery phrase</td>
+</tr>
+<tr>
+<td><code>mfa</code> + site name (e.g. <code>mfanorth</code>)</td>
+<td>3 chars</td>
+<td>6-digit code refreshing every 30s (add first email letter to narrow)</td>
+</tr>
+<tr>
+<td><code>env</code> folder</td>
+<td>Manual shortcut</td>
+<td>First 5 chars as label; tap to insert full secret value</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>Keeping <code>env</code> Private</p>
+<p>Typing <code>env</code> alone does not auto-list secret values. Assign your own manual shortcut to keep entries private.</p>
+</div>
+<h2 id="en-personal-dictionary-6-folders"><span class="h2-num">06</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Personal Dictionary (6 Folders)</span><a class="anchor" href="#en-personal-dictionary-6-folders">#</a></h2>
+<p>All entries stay stored locally inside the app, organized into <strong>6 primary folders</strong>:</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Purpose</th>
+<th>Minimum Rules &amp; Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>snip</code></td>
+<td>Quick replies &amp; reusable text</td>
+<td>Min. <strong>7 chars</strong>, plaintext, supports custom subfolders</td>
+</tr>
+<tr>
+<td><code>mfa</code></td>
+<td>2FA/OTP &amp; Passkey accounts</td>
+<td>Seed min. <strong>16 chars</strong>, max. <strong>3 active passkeys</strong>, max. 3 history items</td>
+</tr>
+<tr>
+<td><code>pwd</code></td>
+<td>Passwords</td>
+<td>Min. <strong>7 chars</strong>, encrypted, locked after save; includes built-in <code>pwd/12</code> &amp; <code>pwd/24</code> generators</td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>Secret values &amp; keys</td>
+<td>Min. <strong>7 chars</strong>, encrypted, manual shortcut, max. 3 history items</td>
+</tr>
+<tr>
+<td><code>phrs</code></td>
+<td>12+ word recovery phrases</td>
+<td>Min. <strong>12 standard English words</strong>, encrypted, 2-column grid view</td>
+</tr>
+<tr>
+<td><code>tmp</code></td>
+<td>Trash</td>
+<td>Excluded from suggestions; auto-deleted after <strong>3 days</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="en-dictionary-search-filters">Dictionary Search Filters<a class="anchor" href="#en-dictionary-search-filters">#</a></h3>
+<p>Search with plain text or combine any of these filters:</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folder:</code></td>
+<td><code>folder:snip</code></td>
+<td>Show entries inside a folder</td>
+</tr>
+<tr>
+<td><code>email:</code></td>
+<td><code>email:maya@northwind.test</code></td>
+<td>Match email address</td>
+</tr>
+<tr>
+<td><code>domain:</code> / <code>site:</code></td>
+<td><code>domain:northwind.test</code></td>
+<td>Match website domain</td>
+</tr>
+<tr>
+<td><code>user:</code> / <code>username:</code></td>
+<td><code>user:maya</code></td>
+<td>Match username</td>
+</tr>
+<tr>
+<td><code>has:</code></td>
+<td><code>has:totp</code> or <code>has:passkey</code></td>
+<td>Filter accounts with OTP, passkey, password, or note</td>
+</tr>
+<tr>
+<td><code>shortcut:</code></td>
+<td><code>shortcut:hello</code></td>
+<td>Match shortcut name</td>
+</tr>
+<tr>
+<td><code>note:</code></td>
+<td><code>note:work</code></td>
+<td>Search inside note text</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="en-clipboard-history"><span class="h2-num">07</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Clipboard History</span><a class="anchor" href="#en-clipboard-history">#</a></h2>
+<ul>
+<li>Stores up to <strong>25 recent items</strong> in <strong>temporary memory only</strong> for <strong>1 hour</strong> (never written to disk).</li>
+<li>Displayed in a <strong>2-column grid</strong> with up to 200 characters of preview.</li>
+<li><strong>Tap a card</strong> to paste the full text into the active field.</li>
+<li><strong>Tap the lightning icon</strong> on a card to move it straight to <code>snip</code> (must be at least 7 characters and non-duplicate).</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></span>Clipboard Privacy</p>
+<p>Because history lives strictly in memory, all items vanish when the app process stops or after 1 hour passes.</p>
+</div>
+<h2 id="en-text-ai-optional"><span class="h2-num">08</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Text AI (Optional)</span><a class="anchor" href="#en-text-ai-optional">#</a></h2>
+<ol>
+<li>Open <strong>Settings</strong> → enter your own <strong>Gemini</strong> API key and tap <strong>Save key</strong>.</li>
+<li>Tap <strong>Test connection</strong> to confirm the key responds.</li>
+<li>Select text in any app (up to <strong>1,500 characters</strong>). Three AI buttons appear on the keyboard top bar:</li>
+</ol>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fix</strong></td>
+<td>Corrects spelling, grammar, and punctuation</td>
+</tr>
+<tr>
+<td><strong>ID↔EN</strong></td>
+<td>Auto-detects and translates Indonesian ↔ English</td>
+</tr>
+<tr>
+<td><strong>Formal</strong></td>
+<td>Rewrites text in a polite, professional tone</td>
+</tr>
+</tbody>
+</table></div>
+<p>After replacing text, a one-tap <strong>Undo</strong> button appears if you want to restore the original wording.</p>
+<h2 id="en-encrypted-backup-and-sync"><span class="h2-num">09</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Encrypted Backup and Sync</span><a class="anchor" href="#en-encrypted-backup-and-sync">#</a></h2>
+<p>Pick a parent folder on your device (recommended inside <code>Documents</code>). The app creates <strong><code>keyboard_backup_pgp/</code></strong> holding <strong>4 files</strong>:</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+<th>Encrypted?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keyboard.pgp</code></td>
+<td>Personal dictionary (<code>mfa</code>, <code>pwd</code>, <code>phrs</code>, <code>tmp</code>) and folder list</td>
+<td><span class="st-pill st-ok">Yes</span></td>
+</tr>
+<tr>
+<td><code>env.pgp</code></td>
+<td>The <code>env</code> folder and its secret entries</td>
+<td><span class="st-pill st-ok">Yes</span></td>
+</tr>
+<tr>
+<td><code>passkey.pgp</code></td>
+<td>Passkey credentials and custom browser allowlist</td>
+<td><span class="st-pill st-ok">Yes</span></td>
+</tr>
+<tr>
+<td><code>snip.json</code></td>
+<td>Active quick replies inside <code>snip</code></td>
+<td><span class="st-pill st-no">No</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Backup password rules:</strong> 1–128 bytes with edge spaces trimmed. It can be remembered locally encrypted for auto-unlock when opening the app.</li>
+<li><strong>If the password is wrong:</strong> sync stops immediately without altering local data or files, and the remembered password is cleared.</li>
+<li><strong>If a file is corrupt or invalid:</strong> the bad file is ignored during merge and rewritten from safe local data. An empty local dictionary never overwrites non-empty backups.</li>
+<li><strong>Merge behavior:</strong> <code>.pgp</code> files merge two-way by newest edit time. External <code>snip.json</code> updates overwrite only the targeted <code>snip</code> scope without touching other folders.</li>
+</ul>
+<h2 id="en-passkeys-and-allowed-browsers"><span class="h2-num">10</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Passkeys and Allowed Browsers</span><a class="anchor" href="#en-passkeys-and-allowed-browsers">#</a></h2>
+<p>Available on <strong>Android 14 or newer</strong> protected by biometrics or your device screen lock.</p>
+<ul>
+<li><strong>Migrate passkeys:</strong> inside <strong>Device Backup</strong>, choose <strong>Migrate passkeys</strong> to import passkeys from another provider and auto-link them to <code>mfa</code> entries.</li>
+<li><strong>4 built-in allowed browsers:</strong> <strong>Chrome</strong>, <strong>Chrome Dev</strong>, <strong>Firefox</strong>, and <strong>Firefox Nightly</strong>.</li>
+<li><strong>Other browsers:</strong> add them manually in <strong>Settings → Passkey Browser List</strong> (backed up in <code>passkey.pgp</code>). Built-in browsers cannot be removed.</li>
+</ul>
+<h2 id="en-permissions-theme-and-language"><span class="h2-num">11</span><span class="h2-ico hi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="h2-txt">Permissions, Theme, and Language</span><a class="anchor" href="#en-permissions-theme-and-language">#</a></h2>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Permission / Setting</th>
+<th>Purpose</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet &amp; Network state</td>
+<td>Optional AI text actions and passkey app verification</td>
+<td><span class="st-pill st-opt">Optional</span></td>
+</tr>
+<tr>
+<td>Biometrics</td>
+<td>Secures passkey creation and sign-in</td>
+<td><span class="st-pill st-ok">Automatic</span></td>
+</tr>
+<tr>
+<td>Light / dark theme</td>
+<td>Follows your system theme</td>
+<td><span class="st-pill st-ok">Automatic</span></td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Follows <strong>Indonesian</strong> or <strong>English</strong> automatically (<code>id-ID</code> &amp; <code>en-US</code> layouts included)</td>
+<td><span class="st-pill st-ok">Automatic</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="en-troubleshooting"><span class="h2-num">12</span><span class="h2-ico hi-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="h2-txt">Troubleshooting</span><a class="anchor" href="#en-troubleshooting">#</a></h2>
+<ul>
+<li><strong>Keyboard does not appear:</strong> enable <strong>Keyboard</strong> in system input settings and select it as your default keyboard.</li>
+<li><strong>Backup password rejected:</strong> check letter case and keep length within 1–128 bytes; local data remains untouched.</li>
+<li><strong>Backup folder unreadable:</strong> re-select the backup folder in <strong>Device Backup</strong>.</li>
+<li><strong>AI buttons missing:</strong> confirm an API key is saved, the field is not a password box, and text is selected (max 1,500 chars).</li>
+<li><strong>Passkey blocked in a browser:</strong> add that browser in <strong>Passkey Browser List</strong>.</li>
+</ul></div></article><nav class="buku-nav" aria-label="Pagination"><button type="button" class="btn-page btn-prev"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span><span class="l-id" lang="id">Sebelumnya</span><span class="l-en" lang="en">Previous</span></button><span class="indikator-hal">—</span><button type="button" class="btn-page btn-next"><span class="l-id" lang="id">Berikutnya</span><span class="l-en" lang="en">Next</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></button></nav></section><div class="doc-bawah"><a href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a><a href="#atas"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></span><span class="l-id" lang="id">Kembali ke atas</span><span class="l-en" lang="en">Back to top</span></a></div></div><aside class="toc-desktop" aria-label="Table of contents"><p class="side-judul"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span class="l-id" lang="id">Daftar isi</span><span class="l-en" lang="en">Contents</span></p><div class="l-id" lang="id"><div class="toc daftar-isi"><ol class="toc-ol"><li class="toc-bab"><a href="#id-pasang-dan-aktifkan"><span class="toc-num">01</span><span class="toc-label">Pasang dan Aktifkan</span></a></li><li class="toc-bab"><a href="#id-tata-letak-dan-gestur"><span class="toc-num">02</span><span class="toc-label">Tata Letak dan Gestur</span></a><ul class="toc-sub">
+<li><a href="#id-baris-atas-dan-mode-mengambang">Baris Atas dan Mode Mengambang</a></li>
+<li><a href="#id-tombol-utama-dan-gestur">Tombol Utama dan Gestur</a></li>
+</ul>
+</li><li class="toc-bab"><a href="#id-tombol-ctrl-5-pintasan"><span class="toc-num">03</span><span class="toc-label">Tombol Ctrl (5 Pintasan)</span></a></li><li class="toc-bab"><a href="#id-panel-simbol-3-halaman"><span class="toc-num">04</span><span class="toc-label">Panel Simbol (3 Halaman)</span></a><ul class="toc-sub">
+<li><a href="#id-halaman-1-angka-dan-tanda-baca-harian">Halaman 1 — Angka dan Tanda Baca Harian</a></li>
+<li><a href="#id-halaman-2-navigasi-dan-operator">Halaman 2 — Navigasi dan Operator</a></li>
+<li><a href="#id-halaman-3-mata-uang-matematika-dan-simbol">Halaman 3 — Mata Uang, Matematika, dan Simbol</a></li>
+<li><a href="#id-tahan-tombol-di-panel-simbol">Tahan Tombol di Panel Simbol</a></li>
+</ul>
+</li><li class="toc-bab"><a href="#id-saran-dan-aturan-pintasan"><span class="toc-num">05</span><span class="toc-label">Saran dan Aturan Pintasan</span></a></li><li class="toc-bab"><a href="#id-kamus-pribadi-6-folder"><span class="toc-num">06</span><span class="toc-label">Kamus Pribadi (6 Folder)</span></a><ul class="toc-sub">
+<li><a href="#id-pencarian-di-kamus-pribadi">Pencarian di Kamus Pribadi</a></li>
+</ul>
+</li><li class="toc-bab"><a href="#id-papan-klip"><span class="toc-num">07</span><span class="toc-label">Papan Klip</span></a></li><li class="toc-bab"><a href="#id-ai-teks-opsional"><span class="toc-num">08</span><span class="toc-label">AI Teks (Opsional)</span></a></li><li class="toc-bab"><a href="#id-cadangan-dan-sinkron-terenkripsi"><span class="toc-num">09</span><span class="toc-label">Cadangan dan Sinkron Terenkripsi</span></a></li><li class="toc-bab"><a href="#id-passkey-dan-daftar-browser"><span class="toc-num">10</span><span class="toc-label">Passkey dan Daftar Browser</span></a></li><li class="toc-bab"><a href="#id-izin-tema-dan-bahasa"><span class="toc-num">11</span><span class="toc-label">Izin, Tema, dan Bahasa</span></a></li><li class="toc-bab"><a href="#id-masalah-umum"><span class="toc-num">12</span><span class="toc-label">Masalah Umum</span></a></li></ol></div></div><div class="l-en" lang="en"><div class="toc daftar-isi"><ol class="toc-ol"><li class="toc-bab"><a href="#en-install-and-enable"><span class="toc-num">01</span><span class="toc-label">Install and Enable</span></a></li><li class="toc-bab"><a href="#en-layout-and-gestures"><span class="toc-num">02</span><span class="toc-label">Layout and Gestures</span></a><ul class="toc-sub">
+<li><a href="#en-top-bar-and-floating-mode">Top Bar and Floating Mode</a></li>
+<li><a href="#en-keys-and-gestures">Keys and Gestures</a></li>
+</ul>
+</li><li class="toc-bab"><a href="#en-ctrl-key-5-shortcuts"><span class="toc-num">03</span><span class="toc-label">Ctrl Key (5 Shortcuts)</span></a></li><li class="toc-bab"><a href="#en-symbol-panels-3-pages"><span class="toc-num">04</span><span class="toc-label">Symbol Panels (3 Pages)</span></a><ul class="toc-sub">
+<li><a href="#en-page-1-numbers-and-daily-punctuation">Page 1 — Numbers and Daily Punctuation</a></li>
+<li><a href="#en-page-2-navigation-and-operators">Page 2 — Navigation and Operators</a></li>
+<li><a href="#en-page-3-currency-math-and-symbols">Page 3 — Currency, Math, and Symbols</a></li>
+<li><a href="#en-long-press-actions-on-symbol-keys">Long-Press Actions on Symbol Keys</a></li>
+</ul>
+</li><li class="toc-bab"><a href="#en-suggestions-and-shortcut-rules"><span class="toc-num">05</span><span class="toc-label">Suggestions and Shortcut Rules</span></a></li><li class="toc-bab"><a href="#en-personal-dictionary-6-folders"><span class="toc-num">06</span><span class="toc-label">Personal Dictionary (6 Folders)</span></a><ul class="toc-sub">
+<li><a href="#en-dictionary-search-filters">Dictionary Search Filters</a></li>
+</ul>
+</li><li class="toc-bab"><a href="#en-clipboard-history"><span class="toc-num">07</span><span class="toc-label">Clipboard History</span></a></li><li class="toc-bab"><a href="#en-text-ai-optional"><span class="toc-num">08</span><span class="toc-label">Text AI (Optional)</span></a></li><li class="toc-bab"><a href="#en-encrypted-backup-and-sync"><span class="toc-num">09</span><span class="toc-label">Encrypted Backup and Sync</span></a></li><li class="toc-bab"><a href="#en-passkeys-and-allowed-browsers"><span class="toc-num">10</span><span class="toc-label">Passkeys and Allowed Browsers</span></a></li><li class="toc-bab"><a href="#en-permissions-theme-and-language"><span class="toc-num">11</span><span class="toc-label">Permissions, Theme, and Language</span></a></li><li class="toc-bab"><a href="#en-troubleshooting"><span class="toc-num">12</span><span class="toc-label">Troubleshooting</span></a></li></ol></div></div></aside></div>
 </main>
-<footer><div class="footer-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><rect x="210" y="210" width="372" height="372" rx="66" fill="none" stroke="#FFFFFF" stroke-width="96"/><rect x="442" y="442" width="372" height="372" rx="66" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="96"/></svg></span><div class="merek-teks"><a class="merek-nama" href="../">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><div class="footer-links"><a class="fl-home" href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="l-id" lang="id">Beranda</span><span class="l-en" lang="en">Home</span></a><a class="fl-home" href="../panduan/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></a><a class="fl-priv" href="../privacy.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></a><a class="fl-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>GitHub</a><a class="fl-mail" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>Email</a></div></div></footer>
+<footer><div class="footer-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="gold-mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF3B0"/><stop offset="50%" stop-color="#F5D061"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient></defs><rect x="200" y="200" width="380" height="380" rx="74" fill="none" stroke="url(#gold-mk)" stroke-width="96"/><rect x="444" y="444" width="380" height="380" rx="74" fill="none" stroke="#34D399" stroke-width="92"/><path class="spark" d="M810 130l24 62 62 24-62 24-24 62-24-62-62-24 62-24z" fill="#FFF3B0"/></svg></span><div class="merek-teks"><a class="merek-nama" href="../">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><div class="footer-links"><a class="fl-home" href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="l-id" lang="id">Beranda</span><span class="l-en" lang="en">Home</span></a><a class="fl-home" href="../panduan/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></a><a class="fl-priv" href="../privacy.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></a><a class="fl-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>GitHub</a><a class="fl-mail" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>Email</a></div></div></footer>
 </body>
 </html>

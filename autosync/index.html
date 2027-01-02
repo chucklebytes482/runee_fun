@@ -319,6 +319,103 @@ font-family:var(--mono);text-decoration:none;transition:all .12s}
   .hero{padding:24px 18px}
   .panduan{padding:20px 16px}
 }
+/* === Kilau Emas Metalik, Daftar Isi Bernomor & Paginasi Buku (~70% Layar) === */
+:root{
+  --gold:#C59B27;--gold-hi:#F5D76E;--gold-deep:#8C640B;
+  --gold-grad:linear-gradient(110deg,#8C640B 0%,#D4AF37 28%,#FFF1A8 48%,#D4AF37 68%,#059669 100%);
+  --gold-pill:linear-gradient(135deg,#FBF3CF 0%,#F5E09B 100%);
+  --gold-border:rgba(212,175,55,.42);
+}
+@media (prefers-color-scheme:dark){:root{
+  --gold:#F5D061;--gold-hi:#FFF3B0;--gold-deep:#B8860B;
+  --gold-grad:linear-gradient(110deg,#F5D061 0%,#FFF6C2 32%,#D4AF37 56%,#34D399 100%);
+  --gold-pill:linear-gradient(135deg,rgba(245,208,97,.22) 0%,rgba(212,175,55,.12) 100%);
+  --gold-border:rgba(245,208,97,.40);
+}}
+@keyframes goldSweep{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes sheen{0%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(220%) skewX(-20deg)}}
+@keyframes pageFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.accent-bar{height:4px;background:var(--gold-grad);background-size:260% 100%;animation:goldSweep 7s ease infinite}
+.merek-mark{position:relative;overflow:hidden;width:40px;height:40px;border-radius:12px;
+background:linear-gradient(135deg,#0B1120 0%,#064E3B 55%,#78550A 100%);
+border:1.5px solid var(--gold-border);padding:6px;
+box-shadow:0 4px 14px -4px rgba(212,175,55,.45),inset 0 1px 0 rgba(255,243,176,.5)}
+.merek-mark::after{content:"";position:absolute;inset:0;width:45%;
+background:linear-gradient(90deg,transparent,rgba(255,243,176,.65),transparent);
+animation:sheen 4.2s ease-in-out infinite}
+.merek-mark .spark{animation:twinkle 2.4s ease-in-out infinite;transform-origin:center}
+.merek-nama{background:var(--gold-grad);background-size:240% 100%;animation:goldSweep 6s ease infinite;
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:500;font-size:19px}
+.hero{border-color:var(--gold-border)}
+.hero-sparkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero>*:not(.hero-sparkles){position:relative;z-index:1}
+.hero h1 .grad{background:var(--gold-grad);background-size:240% 100%;animation:goldSweep 6s ease infinite;
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.app-icon{border:1.5px solid var(--gold-border);box-shadow:0 6px 18px -6px rgba(212,175,55,.35),0 4px 10px -4px rgba(15,23,42,.18)}
+.tombol,.btn-next{position:relative;overflow:hidden}
+.tombol::after,.btn-next::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,248,209,.45),transparent);
+animation:sheen 3.6s ease-in-out infinite;pointer-events:none}
+/* Penomoran bab h2 + Daftar isi bernomor 01, 02... & subbab berbutir */
+.h2-num{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);
+font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.04em;
+min-width:28px;height:26px;padding:0 7px;border-radius:7px;
+background:var(--gold-pill);color:var(--gold-deep);border:1px solid var(--gold-border);flex:0 0 auto}
+.daftar-isi .toc-ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.daftar-isi .toc-bab>a{display:flex;align-items:center;gap:8px;padding:6px 8px;margin-left:0;
+border:1px solid transparent;border-radius:9px;font-size:13px;font-weight:500;color:var(--text);
+letter-spacing:-.01em;transition:all .14s}
+.daftar-isi .toc-bab>a:hover{background:var(--surface-v);border-color:var(--gold-border)}
+.daftar-isi .toc-bab>a.aktif{background:var(--gold-pill);color:var(--gold-deep);
+border-color:var(--gold-border);box-shadow:0 2px 10px -4px rgba(212,175,55,.4)}
+.toc-num{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);
+font-size:10.5px;font-weight:500;font-variant-numeric:tabular-nums;min-width:22px;height:20px;
+padding:0 5px;border-radius:6px;background:var(--surface-v);color:var(--gold-deep);
+border:1px solid var(--gold-border);flex:0 0 auto}
+.daftar-isi .toc-bab>a.aktif .toc-num{background:var(--gold);color:#0B1120;border-color:transparent}
+.toc-label{line-height:1.3}
+.daftar-isi .toc-sub{list-style:none;margin:3px 0 6px 22px;padding:0 0 0 10px;
+border-left:1.5px dashed var(--gold-border)}
+.daftar-isi .toc-sub li{margin:3px 0}
+.daftar-isi .toc-sub a{display:flex;align-items:flex-start;gap:7px;padding:3px 6px;margin-left:0;
+border:0;border-radius:7px;font-size:12.5px;font-weight:400;color:var(--text2);line-height:1.35}
+.daftar-isi .toc-sub a::before{content:"•";color:var(--gold);font-size:14px;line-height:1.1;flex:0 0 auto}
+.daftar-isi .toc-sub a:hover{color:var(--text);background:var(--surface-v)}
+.daftar-isi .toc-sub a.aktif{color:var(--gold-deep);background:var(--gold-pill);font-weight:500}
+/* Buku Panduan — Jendela Paginasi ~70% Layar */
+.jendela-halaman{display:flex;flex-direction:column;gap:0}
+.buku-bar-atas{display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:10px 18px;background:var(--surface);border:1px solid var(--outline);border-bottom:0;
+border-radius:18px 18px 0 0;font-size:12px;color:var(--text2)}
+.buku-status{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-variant-numeric:tabular-nums;
+font-size:11.5px;color:var(--gold-deep);font-weight:500}
+.buku-status .ico{width:14px;height:14px;color:var(--gold)}
+.rel-kemajuan{height:4px;background:var(--surface-v);overflow:hidden;border-left:1px solid var(--outline);border-right:1px solid var(--outline)}
+.rel-isi{height:100%;width:0%;background:var(--gold-grad);background-size:200% 100%;
+animation:goldSweep 5s ease infinite;transition:width .28s ease}
+.jendela-halaman .panduan{border-radius:0;border-top:0;border-bottom:0;min-height:42vh}
+.halaman-blok.tersembunyi{display:none!important}
+.halaman-blok.muncul{animation:pageFade .24s ease}
+.buku-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+padding:14px 18px;background:var(--surface);border:1px solid var(--outline);border-top:1px solid var(--gold-border);
+border-radius:0 0 18px 18px;box-shadow:var(--shadow-sm)}
+.btn-page{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:11px;
+font-family:var(--sans);font-size:13.5px;font-weight:500;cursor:pointer;border:1px solid var(--outline);
+background:var(--bg);color:var(--text);transition:all .15s}
+.btn-page .ico{width:15px;height:15px}
+.btn-page:hover:not(:disabled){border-color:var(--gold);color:var(--gold-deep)}
+.btn-page:disabled{opacity:.4;cursor:not-allowed}
+.btn-next{background:linear-gradient(135deg,#064E3B 0%,#059669 45%,#C59B27 100%);
+color:#FFFFFF;border-color:transparent;box-shadow:0 6px 18px -6px rgba(197,155,39,.5)}
+.btn-next:hover:not(:disabled){filter:brightness(1.07);color:#FFFFFF;transform:translateY(-1px)}
+.indikator-hal{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;
+padding:5px 12px;border-radius:999px;background:var(--gold-pill);color:var(--gold-deep);
+border:1px solid var(--gold-border)}
+@media (prefers-reduced-motion:reduce){
+  .accent-bar,.merek-mark::after,.merek-mark .spark,.merek-nama,.hero h1 .grad,
+  .tombol::after,.btn-next::after,.rel-isi,.halaman-blok.muncul{animation:none!important}
+}
 /* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
 html:not([data-l="id"]) .l-id{display:none!important}
 html[data-l="id"] .l-en{display:none!important}
@@ -340,28 +437,194 @@ html[data-l="id"] .l-en{display:none!important}
   window.addEventListener('languagechange',terapkan);
   window.addEventListener('pageshow',terapkan);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)terapkan();});
-  function initUI(){
-    // Scroll spy Daftar isi.
-    var desktop=document.querySelector('.toc-desktop');
-    if(desktop){
-      function update(){
-        var b=root.getAttribute('data-l')||'en';
-        var panel=desktop.querySelector('.l-'+b);
-        if(!panel)return;
-        var items=[].slice.call(panel.querySelectorAll('a[href^="#"]'));
-        var y=window.scrollY+110;
-        var aktif=null;
-        for(var i=0;i<items.length;i++){
-          var el=document.getElementById(items[i].getAttribute('href').slice(1));
-          if(el&&el.getBoundingClientRect().top+window.scrollY<=y)aktif=items[i];
-        }
-        if(!aktif&&items.length)aktif=items[0];
-        items.forEach(function(a){a.classList.toggle('aktif',a===aktif);});
-      }
-      window.addEventListener('scroll',update,{passive:true});
-      window.addEventListener('languagechange',update);
-      update();
+
+  function initSparkles(){
+    var hero=document.querySelector('.hero');
+    if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var c=document.createElement('canvas');
+    c.className='hero-sparkles';
+    c.setAttribute('aria-hidden','true');
+    hero.insertBefore(c,hero.firstChild);
+    var ctx=c.getContext('2d');
+    if(!ctx)return;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=0,h=0;
+    function resize(){
+      w=hero.clientWidth;h=hero.clientHeight;
+      c.width=w*dpr;c.height=h*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
     }
+    resize();
+    window.addEventListener('resize',resize);
+    var pts=[];
+    for(var i=0;i<26;i++){
+      pts.push({
+        x:Math.random()*w,y:Math.random()*h,
+        r:1.2+Math.random()*2.4,
+        vy:0.18+Math.random()*0.42,
+        vx:(Math.random()-0.5)*0.22,
+        a:Math.random()*Math.PI*2,
+        da:0.015+Math.random()*0.03,
+        em:i%4===0
+      });
+    }
+    function tick(){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<pts.length;i++){
+        var p=pts[i];
+        p.y-=p.vy;p.x+=p.vx;p.a+=p.da;
+        if(p.y<-8){p.y=h+8;p.x=Math.random()*w;}
+        if(p.x<-8)p.x=w+8;
+        if(p.x>w+8)p.x=-8;
+        var op=0.22+0.55*(0.5+0.5*Math.sin(p.a));
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.a*0.5);
+        ctx.fillStyle=p.em?'rgba(16,185,129,'+(op*0.65)+')':'rgba(212,175,55,'+op+')';
+        ctx.beginPath();
+        ctx.moveTo(0,-p.r*1.6);ctx.lineTo(p.r*0.7,0);
+        ctx.lineTo(0,p.r*1.6);ctx.lineTo(-p.r*0.7,0);
+        ctx.closePath();ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function initBuku(){
+    var jendela=document.querySelector('.jendela-halaman');
+    if(!jendela)return;
+    var btnPrev=jendela.querySelector('.btn-prev');
+    var btnNext=jendela.querySelector('.btn-next');
+    var labelHal=jendela.querySelector('.indikator-hal');
+    var statusAtas=jendela.querySelector('.buku-status-txt');
+    var relIsi=jendela.querySelector('.rel-isi');
+    var panduan=jendela.querySelector('.panduan');
+    var pages=[], cur=0, anchorMap={}, activeLang='';
+
+    function isHeading(el){
+      return el && (el.tagName==='H2'||el.tagName==='H3');
+    }
+
+    function ukurDanBagi(targetId){
+      var b=root.getAttribute('data-l')||'en';
+      activeLang=b;
+      var container=panduan.querySelector('.l-'+b);
+      if(!container)return;
+      var children=[].slice.call(container.children);
+      if(!children.length)return;
+      children.forEach(function(el){
+        el.classList.add('halaman-blok');
+        el.classList.remove('tersembunyi','muncul');
+      });
+      var batas=Math.max(300,Math.round(window.innerHeight*0.70));
+      pages=[];anchorMap={};
+      var group=[], acc=0;
+      for(var i=0;i<children.length;i++){
+        var el=children[i];
+        var h=el.getBoundingClientRect().height+12;
+        var nextH=(i+1<children.length&&isHeading(el))?(children[i+1].getBoundingClientRect().height+12):0;
+        var mulaiBaru=false;
+        if(group.length>0){
+          if(acc+h>batas)mulaiBaru=true;
+          else if(isHeading(el)&&acc+h+Math.min(nextH,260)>batas)mulaiBaru=true;
+        }
+        if(mulaiBaru){
+          pages.push(group);group=[];acc=0;
+        }
+        group.push(el);acc+=h;
+      }
+      if(group.length)pages.push(group);
+      pages.forEach(function(pg,idx){
+        pg.forEach(function(el){
+          if(el.id)anchorMap[el.id]=idx;
+          var nested=el.querySelectorAll('[id]');
+          for(var j=0;j<nested.length;j++)anchorMap[nested[j].id]=idx;
+        });
+      });
+      if(targetId&&anchorMap[targetId]!==undefined)cur=anchorMap[targetId];
+      if(cur>=pages.length)cur=pages.length-1;
+      if(cur<0)cur=0;
+      tampil(cur,false);
+    }
+
+    function updateTocHighlight(pg){
+      var b=activeLang||root.getAttribute('data-l')||'en';
+      var ids={};
+      pg.forEach(function(el){
+        if(el.id)ids[el.id]=true;
+        var hs=el.querySelectorAll('[id]');
+        for(var j=0;j<hs.length;j++)ids[hs[j].id]=true;
+      });
+      var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+      var firstHit=null;
+      links.forEach(function(a){
+        var id=a.getAttribute('href').slice(1);
+        var hit=!!ids[id];
+        if(hit&&!firstHit)firstHit=id;
+        a.classList.toggle('aktif',hit);
+      });
+    }
+
+    function tampil(idx,scrollTop){
+      if(!pages.length)return;
+      cur=Math.max(0,Math.min(idx,pages.length-1));
+      pages.forEach(function(pg,p){
+        pg.forEach(function(el){
+          var show=(p===cur);
+          el.classList.toggle('tersembunyi',!show);
+          el.classList.toggle('muncul',show);
+        });
+      });
+      var total=pages.length;
+      var txt=(activeLang==='id')?('Halaman '+(cur+1)+' dari '+total):('Page '+(cur+1)+' of '+total);
+      if(labelHal)labelHal.textContent=txt;
+      if(statusAtas)statusAtas.textContent=txt;
+      if(relIsi)relIsi.style.width=((cur+1)/total*100).toFixed(1)+'%';
+      if(btnPrev)btnPrev.disabled=(cur===0);
+      if(btnNext)btnNext.disabled=(cur>=total-1);
+      updateTocHighlight(pages[cur]);
+      if(scrollTop){
+        var top=jendela.getBoundingClientRect().top+window.scrollY-78;
+        if(window.scrollY>top+20||window.scrollY<top-120)window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+      }
+    }
+
+    if(btnPrev)btnPrev.addEventListener('click',function(){tampil(cur-1,true);});
+    if(btnNext)btnNext.addEventListener('click',function(){tampil(cur+1,true);});
+    document.addEventListener('click',function(ev){
+      var a=ev.target.closest&&ev.target.closest('.toc a[href^="#"], .panduan a.anchor[href^="#"]');
+      if(!a)return;
+      var id=a.getAttribute('href').slice(1);
+      if(anchorMap[id]!==undefined){
+        ev.preventDefault();
+        tampil(anchorMap[id],true);
+        var det=a.closest('details.toc-mobile');
+        if(det)det.removeAttribute('open');
+        var target=document.getElementById(id);
+        if(target)setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'nearest'});},60);
+      }
+    });
+    document.addEventListener('keydown',function(ev){
+      var tag=(ev.target&&ev.target.tagName)||'';
+      if(tag==='INPUT'||tag==='TEXTAREA'||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+      if(ev.key==='ArrowRight'&&cur<pages.length-1)tampil(cur+1,true);
+      else if(ev.key==='ArrowLeft'&&cur>0)tampil(cur-1,true);
+    });
+    var rt=null;
+    window.addEventListener('resize',function(){
+      clearTimeout(rt);
+      rt=setTimeout(function(){ukurDanBagi(null);},180);
+    });
+    window.addEventListener('languagechange',function(){setTimeout(function(){ukurDanBagi(null);},20);});
+    var h0=(location.hash||'').replace(/^#/,'')||null;
+    ukurDanBagi(h0);
+  }
+
+  function initUI(){
+    initSparkles();
+    initBuku();
     // Filter cari aplikasi instan di beranda.
     var cari=document.getElementById('cari-app');
     if(cari){
@@ -386,92 +649,340 @@ html[data-l="id"] .l-en{display:none!important}
 <style>:root{--app-accent:#0D9488;--app-soft:#F0FDFA;--app-grad:linear-gradient(135deg,#0D9488,#0284C7)}@media (prefers-color-scheme:dark){:root{--app-accent:#2DD4BF;--app-soft:rgba(45,212,191,.14)}}</style><link rel="icon" type="image/png" href="./icon.png"><meta property="og:image" content="./icon.png">
 </head>
 <body>
-<div class="accent-bar"></div><header class="topbar"><div class="topbar-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><rect x="210" y="210" width="372" height="372" rx="66" fill="none" stroke="#FFFFFF" stroke-width="96"/><rect x="442" y="442" width="372" height="372" rx="66" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="96"/></svg></span><div class="merek-teks"><a class="merek-nama" href="../">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><nav class="nav"><a class="nav-apps" href="../" title="Apps"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Aplikasi</span><span class="l-en" lang="en">Apps</span></span></a><a class="nav-guide" href="../panduan/" title="Guide"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></span></a><a class="nav-priv" href="../privacy.html" title="Privacy"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></span></a><a class="nav-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener" title="GitHub"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span><span class="nav-txt">GitHub</span></a></nav></div></header>
+<div class="accent-bar"></div><header class="topbar"><div class="topbar-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="gold-mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF3B0"/><stop offset="50%" stop-color="#F5D061"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient></defs><rect x="200" y="200" width="380" height="380" rx="74" fill="none" stroke="url(#gold-mk)" stroke-width="96"/><rect x="444" y="444" width="380" height="380" rx="74" fill="none" stroke="#34D399" stroke-width="92"/><path class="spark" d="M810 130l24 62 62 24-62 24-24 62-24-62-62-24 62-24z" fill="#FFF3B0"/></svg></span><div class="merek-teks"><a class="merek-nama" href="../">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><nav class="nav"><a class="nav-apps" href="../" title="Apps"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Aplikasi</span><span class="l-en" lang="en">Apps</span></span></a><a class="nav-guide" href="../panduan/" title="Guide"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></span></a><a class="nav-priv" href="../privacy.html" title="Privacy"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></span></a><a class="nav-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener" title="GitHub"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span><span class="nav-txt">GitHub</span></a></nav></div></header>
 <main id="atas">
-<div class="docs-shell"><aside class="sidebar-apps" aria-label="Apps"><p class="side-judul"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></p><div class="side-list"><a class="side-item aktif" style="--app-accent:#0D9488;--app-soft:#F0FDFA;--app-grad:linear-gradient(135deg,#0D9488,#0284C7)" href="../autosync/"><img class="app-icon mini" src="../autosync/icon.png" alt="AutoSync icon" loading="lazy"><span>AutoSync<small>v1.0.18</small></span></a><a class="side-item" style="--app-accent:#4F46E5;--app-soft:#EEF2FF;--app-grad:linear-gradient(135deg,#4F46E5,#7C3AED)" href="../keyboard/"><img class="app-icon mini" src="../keyboard/icon.png" alt="Keyboard icon" loading="lazy"><span>Keyboard<small>v1.0.92</small></span></a><a class="side-item" style="--app-accent:#D97706;--app-soft:#FFFBEB;--app-grad:linear-gradient(135deg,#D97706,#EA580C)" href="../inspect/"><img class="app-icon mini" src="../inspect/icon.png" alt="Inspect icon" loading="lazy"><span>Inspect<small>v1.0.47</small></span></a></div></aside><div class="docs-main"><div class="app-chips-mobile"><a class="app-chip aktif" style="--app-accent:#0D9488;--app-soft:#F0FDFA;--app-grad:linear-gradient(135deg,#0D9488,#0284C7)" href="../autosync/"><img class="app-icon mini" src="../autosync/icon.png" alt="AutoSync icon" loading="lazy">AutoSync</a><a class="app-chip" style="--app-accent:#4F46E5;--app-soft:#EEF2FF;--app-grad:linear-gradient(135deg,#4F46E5,#7C3AED)" href="../keyboard/"><img class="app-icon mini" src="../keyboard/icon.png" alt="Keyboard icon" loading="lazy">Keyboard</a><a class="app-chip" style="--app-accent:#D97706;--app-soft:#FFFBEB;--app-grad:linear-gradient(135deg,#D97706,#EA580C)" href="../inspect/"><img class="app-icon mini" src="../inspect/icon.png" alt="Inspect icon" loading="lazy">Inspect</a></div><a class="breadcrumb" href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a><section class="app-hero"><div class="app-hero-row"><div class="app-hero-id"><img class="app-icon lg" src="../autosync/icon.png" alt="AutoSync icon" loading="lazy"><div><h1>AutoSync</h1><p class="ringkas"><span class="l-id" lang="id">Sinkron dan mirror otomatis folder perangkat ke Google Drive.</span><span class="l-en" lang="en">Automatically sync and mirror device folders to Google Drive.</span></p><div class="badges"><span class="badge b-app"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>v1.0.18</span><span class="badge b-android"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android 8+</span><span class="badge b-sky"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="l-id" lang="id">Langsung</span><span class="l-en" lang="en">Direct</span></span></div></div></div><div class="app-aksi"><span class="l-id" lang="id"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/autosync-v1.0.18/autosync-v1.0.18-arm64-v8a.apk"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Unduh APK</a></span><span class="l-en" lang="en"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/autosync-v1.0.18/autosync-v1.0.18-arm64-v8a.apk"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Download APK</a></span><p class="versi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span class="l-id" lang="id">Versi v1.0.18 · 1 Januari 2027, 22.22 WIB</span><span class="l-en" lang="en">Version v1.0.18 · 1 January 2027, 22:22 UTC+7</span></p></div></div></section><details class="toc-mobile"><summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span class="l-id" lang="id">Daftar isi</span><span class="l-en" lang="en">Contents</span></summary><div class="l-id" lang="id"><div class="toc"><div class="toc">
-<ul>
-<li><a href="#id-pasang">Pasang</a></li>
-<li><a href="#id-pakai">Pakai</a></li>
-<li><a href="#id-izin">Izin</a></li>
-<li><a href="#id-masalah-umum">Masalah umum</a></li>
-<li><a href="#id-tampilan">Tampilan</a></li>
-</ul>
-</div>
-</div></div><div class="l-en" lang="en"><div class="toc"><div class="toc">
-<ul>
-<li><a href="#en-install">Install</a></li>
-<li><a href="#en-use">Use</a></li>
-<li><a href="#en-permissions">Permissions</a></li>
-<li><a href="#en-common-problems">Common problems</a></li>
-<li><a href="#en-appearance">Appearance</a></li>
-</ul>
-</div>
-</div></div></details><article class="panduan"><div class="l-id" lang="id"><h2 id="id-pasang"><span class="h2-ico hi-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span class="h2-txt">Pasang</span><a class="anchor" href="#id-pasang">#</a></h2>
+<div class="docs-shell"><aside class="sidebar-apps" aria-label="Apps"><p class="side-judul"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></p><div class="side-list"><a class="side-item aktif" style="--app-accent:#0D9488;--app-soft:#F0FDFA;--app-grad:linear-gradient(135deg,#0D9488,#0284C7)" href="../autosync/"><img class="app-icon mini" src="../autosync/icon.png" alt="AutoSync icon" loading="lazy"><span>AutoSync<small>v1.0.18</small></span></a><a class="side-item" style="--app-accent:#4F46E5;--app-soft:#EEF2FF;--app-grad:linear-gradient(135deg,#4F46E5,#7C3AED)" href="../keyboard/"><img class="app-icon mini" src="../keyboard/icon.png" alt="Keyboard icon" loading="lazy"><span>Keyboard<small>v1.0.92</small></span></a><a class="side-item" style="--app-accent:#D97706;--app-soft:#FFFBEB;--app-grad:linear-gradient(135deg,#D97706,#EA580C)" href="../inspect/"><img class="app-icon mini" src="../inspect/icon.png" alt="Inspect icon" loading="lazy"><span>Inspect<small>v1.0.47</small></span></a></div></aside><div class="docs-main"><div class="app-chips-mobile"><a class="app-chip aktif" style="--app-accent:#0D9488;--app-soft:#F0FDFA;--app-grad:linear-gradient(135deg,#0D9488,#0284C7)" href="../autosync/"><img class="app-icon mini" src="../autosync/icon.png" alt="AutoSync icon" loading="lazy">AutoSync</a><a class="app-chip" style="--app-accent:#4F46E5;--app-soft:#EEF2FF;--app-grad:linear-gradient(135deg,#4F46E5,#7C3AED)" href="../keyboard/"><img class="app-icon mini" src="../keyboard/icon.png" alt="Keyboard icon" loading="lazy">Keyboard</a><a class="app-chip" style="--app-accent:#D97706;--app-soft:#FFFBEB;--app-grad:linear-gradient(135deg,#D97706,#EA580C)" href="../inspect/"><img class="app-icon mini" src="../inspect/icon.png" alt="Inspect icon" loading="lazy">Inspect</a></div><a class="breadcrumb" href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a><section class="app-hero"><div class="app-hero-row"><div class="app-hero-id"><img class="app-icon lg" src="../autosync/icon.png" alt="AutoSync icon" loading="lazy"><div><h1>AutoSync</h1><p class="ringkas"><span class="l-id" lang="id">Sinkron dan mirror otomatis satu arah folder perangkat ke Google Drive.</span><span class="l-en" lang="en">Automatically sync and mirror device folders one-way to Google Drive.</span></p><div class="badges"><span class="badge b-app"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>v1.0.18</span><span class="badge b-android"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android 8+</span><span class="badge b-sky"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="l-id" lang="id">Langsung</span><span class="l-en" lang="en">Direct</span></span></div></div></div><div class="app-aksi"><span class="l-id" lang="id"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/autosync-v1.0.18/autosync-v1.0.18-arm64-v8a.apk"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Unduh APK</a></span><span class="l-en" lang="en"><a class="tombol" href="https://github.com/chucklebytes482/runee_fun/releases/download/autosync-v1.0.18/autosync-v1.0.18-arm64-v8a.apk"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Download APK</a></span><p class="versi"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span class="l-id" lang="id">Versi v1.0.18 · 1 Januari 2027, 22.22 WIB</span><span class="l-en" lang="en">Version v1.0.18 · 1 January 2027, 22:22 UTC+7</span></p></div></div></section><details class="toc-mobile"><summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span class="l-id" lang="id">Daftar isi</span><span class="l-en" lang="en">Contents</span></summary><div class="l-id" lang="id"><div class="toc daftar-isi"><ol class="toc-ol"><li class="toc-bab"><a href="#id-pasang-dan-hubungkan-google-drive"><span class="toc-num">01</span><span class="toc-label">Pasang dan Hubungkan Google Drive</span></a></li><li class="toc-bab"><a href="#id-izin-akses-semua-file"><span class="toc-num">02</span><span class="toc-label">Izin Akses Semua File</span></a></li><li class="toc-bab"><a href="#id-cara-kerja-sinkron-satu-arah"><span class="toc-num">03</span><span class="toc-label">Cara Kerja Sinkron Satu Arah</span></a></li><li class="toc-bab"><a href="#id-sinkron-manual-dan-jadwal-mingguan"><span class="toc-num">04</span><span class="toc-label">Sinkron Manual dan Jadwal Mingguan</span></a></li><li class="toc-bab"><a href="#id-aturan-perubahan-konflik-dan-sampah"><span class="toc-num">05</span><span class="toc-label">Aturan Perubahan, Konflik, dan Sampah</span></a></li><li class="toc-bab"><a href="#id-putuskan-akun-dan-keamanan"><span class="toc-num">06</span><span class="toc-label">Putuskan Akun dan Keamanan</span></a></li><li class="toc-bab"><a href="#id-izin-tema-dan-bahasa"><span class="toc-num">07</span><span class="toc-label">Izin, Tema, dan Bahasa</span></a></li><li class="toc-bab"><a href="#id-masalah-umum"><span class="toc-num">08</span><span class="toc-label">Masalah Umum</span></a></li></ol></div></div><div class="l-en" lang="en"><div class="toc daftar-isi"><ol class="toc-ol"><li class="toc-bab"><a href="#en-install-and-connect-google-drive"><span class="toc-num">01</span><span class="toc-label">Install and Connect Google Drive</span></a></li><li class="toc-bab"><a href="#en-all-files-access-permission"><span class="toc-num">02</span><span class="toc-label">All Files Access Permission</span></a></li><li class="toc-bab"><a href="#en-how-one-way-mirroring-works"><span class="toc-num">03</span><span class="toc-label">How One-Way Mirroring Works</span></a></li><li class="toc-bab"><a href="#en-manual-sync-and-weekly-schedule"><span class="toc-num">04</span><span class="toc-label">Manual Sync and Weekly Schedule</span></a></li><li class="toc-bab"><a href="#en-changes-conflicts-and-trash-rules"><span class="toc-num">05</span><span class="toc-label">Changes, Conflicts, and Trash Rules</span></a></li><li class="toc-bab"><a href="#en-disconnect-account-and-privacy"><span class="toc-num">06</span><span class="toc-label">Disconnect Account and Privacy</span></a></li><li class="toc-bab"><a href="#en-permissions-theme-and-language"><span class="toc-num">07</span><span class="toc-label">Permissions, Theme, and Language</span></a></li><li class="toc-bab"><a href="#en-troubleshooting"><span class="toc-num">08</span><span class="toc-label">Troubleshooting</span></a></li></ol></div></div></details><section class="jendela-halaman"><div class="buku-bar-atas"><span class="buku-status"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="buku-status-txt"><span class="l-id" lang="id">Mode baca per halaman</span><span class="l-en" lang="en">Paged reading mode</span></span></span><span><span class="l-id" lang="id">Gunakan ← / → atau Daftar isi</span><span class="l-en" lang="en">Use ← / → or Contents</span></span></div><div class="rel-kemajuan" aria-hidden="true"><div class="rel-isi"></div></div><article class="panduan"><div class="l-id" lang="id"><h2 id="id-pasang-dan-hubungkan-google-drive"><span class="h2-num">01</span><span class="h2-ico hi-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span class="h2-txt">Pasang dan Hubungkan Google Drive</span><a class="anchor" href="#id-pasang-dan-hubungkan-google-drive">#</a></h2>
 <ol>
-<li>Unduh dengan tombol unduh di halaman ini.</li>
-<li>Buka berkas yang sudah diunduh. Aplikasi butuh Android 8 atau lebih baru. Izinkan pemasangan dari sumber ini bila diminta.</li>
+<li>Unduh berkas pemasangan dari halaman ini lalu buka untuk memasang.</li>
+<li>Buka <strong>AutoSync</strong> dan ketuk <strong>Hubungkan Google Drive</strong>.</li>
+<li>Pilih akun Google yang ingin digunakan melalui jendela sistem Android.</li>
+<li>Setujui izin akses berkas yang dibuat atau dikelola aplikasi saja.</li>
+<li>Setelah terhubung, email akun aktif akan tampil di bagian atas layar utama.</li>
 </ol>
-<h2 id="id-pakai"><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></span><span class="h2-txt">Pakai</span><a class="anchor" href="#id-pakai">#</a></h2>
-<ol>
-<li>Hubungkan akun Google Drive dari layar utama.</li>
-<li>Berikan izin akses semua berkas bila diminta agar daftar folder perangkat terbaca.</li>
-<li>Ketuk ikon sinkron pada folder untuk mirror sekarang (kemajuan tampil sebagai persentase), ikon kalender untuk jadwal mingguan. Isi Drive disamakan 100% dengan perangkat; item Drive yang hilang di perangkat dipindah ke Sampah.</li>
-</ol>
-<h2 id="id-izin"><span class="h2-ico hi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="h2-txt">Izin</span><a class="anchor" href="#id-izin">#</a></h2>
-<ul>
-<li>Internet: untuk menghubungi Google Drive.</li>
-<li>Akses semua berkas: untuk membaca folder yang kamu pilih di perangkat. Aplikasi hanya memakai folder yang kamu aktifkan atau pilih.</li>
-</ul>
-<h2 id="id-masalah-umum"><span class="h2-ico hi-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="h2-txt">Masalah umum</span><a class="anchor" href="#id-masalah-umum">#</a></h2>
-<ul>
-<li>Tidak ada koneksi: periksa internet, lalu ketuk <strong>Sinkron sekarang</strong> lagi.</li>
-<li>Folder tidak bisa dibaca: berikan akses semua berkas di Pengaturan Android, lalu kembali ke aplikasi.</li>
-<li>Akses Google Drive perlu diperbarui: putuskan akun dari layar utama lalu hubungkan kembali.</li>
-</ul>
-<h2 id="id-tampilan"><span class="h2-ico hi-violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg></span><span class="h2-txt">Tampilan</span><a class="anchor" href="#id-tampilan">#</a></h2>
-<p>Tema terang/gelap mengikuti sistem. Atribusi: Geist (OFL-1.1), Phosphor Icons (MIT).</p></div><div class="l-en" lang="en"><h2 id="en-install"><span class="h2-ico hi-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span class="h2-txt">Install</span><a class="anchor" href="#en-install">#</a></h2>
-<ol>
-<li>Download with the download button on this page.</li>
-<li>Open the downloaded file. The app needs Android 8 or newer. Allow installs from this source if asked.</li>
-</ol>
-<h2 id="en-use"><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></span><span class="h2-txt">Use</span><a class="anchor" href="#en-use">#</a></h2>
-<ol>
-<li>Connect your Google Drive account from the main screen.</li>
-<li>Grant All files access when prompted so your device folders can be listed.</li>
-<li>Tap a folder's sync icon to mirror it now (progress shows as a percentage), the calendar icon for the weekly schedule. Drive is made 100% identical to the device; Drive items gone from the device move to Trash.</li>
-</ol>
-<h2 id="en-permissions"><span class="h2-ico hi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="h2-txt">Permissions</span><a class="anchor" href="#en-permissions">#</a></h2>
-<ul>
-<li>Internet: to reach Google Drive.</li>
-<li>All files access: to read the device folders you choose. The app only uses folders you enable or pick.</li>
-</ul>
-<h2 id="en-common-problems"><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Common problems</span><a class="anchor" href="#en-common-problems">#</a></h2>
-<ul>
-<li>No connection: check your internet, then tap <strong>Sync now</strong> again.</li>
-<li>Folder can't be read: grant All files access in Android Settings, then return to the app.</li>
-<li>Google Drive access expired: disconnect the account from the main screen and connect again.</li>
-</ul>
-<h2 id="en-appearance"><span class="h2-ico hi-violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></svg></span><span class="h2-txt">Appearance</span><a class="anchor" href="#en-appearance">#</a></h2>
-<p>Light/dark theme follows the system. Attribution: Geist (OFL-1.1), Phosphor Icons (MIT).</p></div></article><div class="doc-bawah"><a href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a><a href="#atas"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></span><span class="l-id" lang="id">Kembali ke atas</span><span class="l-en" lang="en">Back to top</span></a></div></div><aside class="toc-desktop" aria-label="Table of contents"><p class="side-judul"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span class="l-id" lang="id">Daftar isi</span><span class="l-en" lang="en">Contents</span></p><div class="l-id" lang="id"><div class="toc"><div class="toc">
-<ul>
-<li><a href="#id-pasang">Pasang</a></li>
-<li><a href="#id-pakai">Pakai</a></li>
-<li><a href="#id-izin">Izin</a></li>
-<li><a href="#id-masalah-umum">Masalah umum</a></li>
-<li><a href="#id-tampilan">Tampilan</a></li>
-</ul>
+<div class="admonition info">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></span>Satu Akun Aktif</p>
+<p>AutoSync menampilkan satu akun Google aktif pada satu waktu. Token akses disimpan terenkripsi secara lokal di perangkat.</p>
 </div>
-</div></div><div class="l-en" lang="en"><div class="toc"><div class="toc">
-<ul>
-<li><a href="#en-install">Install</a></li>
-<li><a href="#en-use">Use</a></li>
-<li><a href="#en-permissions">Permissions</a></li>
-<li><a href="#en-common-problems">Common problems</a></li>
-<li><a href="#en-appearance">Appearance</a></li>
-</ul>
+<h2 id="id-izin-akses-semua-file"><span class="h2-num">02</span><span class="h2-ico hi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="h2-txt">Izin Akses Semua File</span><a class="anchor" href="#id-izin-akses-semua-file">#</a></h2>
+<p>Pada <strong>Android 11 atau lebih baru</strong>, AutoSync memerlukan izin <strong>Akses semua file</strong> agar dapat membaca isi folder <code>/storage/emulated/0/documents</code> secara menyeluruh.</p>
+<ol>
+<li>Bila pemberitahuan izin muncul di layar utama, ketuk tombol <strong>Buka Akses semua file</strong>.</li>
+<li>Aktifkan sakelar untuk <strong>AutoSync</strong>, lalu kembali ke aplikasi.</li>
+<li>Daftar subfolder di dalam folder <code>documents</code> akan dimuat otomatis.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>Jika Izin Dicabut</p>
+<p>Bila izin ini dimatikan saat jadwal otomatis berjalan, AutoSync akan berhenti aman tanpa mengubah atau menghapus berkas di Google Drive.</p>
 </div>
-</div></div></aside></div>
+<h2 id="id-cara-kerja-sinkron-satu-arah"><span class="h2-num">03</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Cara Kerja Sinkron Satu Arah</span><a class="anchor" href="#id-cara-kerja-sinkron-satu-arah">#</a></h2>
+<p>AutoSync bekerja sebagai <strong>cermin satu arah</strong> dari <strong>perangkat ke Google Drive</strong> (bukan dua arah).</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Lokasi</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sumber lokal</td>
+<td><code>/storage/emulated/0/documents/&lt;folder&gt;</code></td>
+<td>Hanya subfolder yang ditampilkan</td>
+</tr>
+<tr>
+<td>Tujuan Drive</td>
+<td>Google Drive → <code>documents/&lt;folder&gt;</code></td>
+<td>Dibuat otomatis saat sinkron pertama</td>
+</tr>
+<tr>
+<td>Arah sinkron</td>
+<td>Perangkat → Google Drive</td>
+<td>Tidak mengunduh balik dari Drive</td>
+</tr>
+<tr>
+<td>Berkas tersembunyi</td>
+<td>Awalan titik (<code>.</code>)</td>
+<td>Dilewati otomatis dan dihitung di ringkasan</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>Tanpa Berkas Lepas</p>
+<p>Berkas yang diletakkan langsung di luar subfolder dalam <code>documents/</code> tidak ditampilkan di daftar sinkron. Kelompokkan berkas ke dalam subfolder.</p>
+</div>
+<h2 id="id-sinkron-manual-dan-jadwal-mingguan"><span class="h2-num">04</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Sinkron Manual dan Jadwal Mingguan</span><a class="anchor" href="#id-sinkron-manual-dan-jadwal-mingguan">#</a></h2>
+<p>Setiap baris subfolder di layar utama memiliki dua tombol kontrol:</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Kontrol</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sinkron sekarang</strong></td>
+<td>Menjalankan pencerminan langsung disertai indikator persen (<code>%</code>) dan ringkasan hasil</td>
+</tr>
+<tr>
+<td><strong>Jadwal mingguan (ikon kalender)</strong></td>
+<td>Mengaktifkan pencerminan otomatis setiap <strong>7 hari sekali</strong> di latar belakang</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Saat <strong>jadwal mingguan</strong> diaktifkan, satu sinkron awal langsung dijalankan sekali bila perangkat terhubung ke internet.</li>
+<li>Bila koneksi terputus sementara, proses latar mencoba ulang otomatis secara bertahap hingga 3 kali.</li>
+<li>Menjalankan sinkron manual tidak mematikan jadwal mingguan yang sedang aktif.</li>
+</ul>
+<h2 id="id-aturan-perubahan-konflik-dan-sampah"><span class="h2-num">05</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Aturan Perubahan, Konflik, dan Sampah</span><a class="anchor" href="#id-aturan-perubahan-konflik-dan-sampah">#</a></h2>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Kondisi</th>
+<th>Tindakan AutoSync</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Berkas lokal dan Drive identik</td>
+<td>Dilewati otomatis agar hemat kuota</td>
+</tr>
+<tr>
+<td>Berkas lokal baru atau isinya berubah</td>
+<td>Berkas lama di Drive (bila ada) dipindah ke <strong>Sampah</strong>, lalu versi lokal diunggah</td>
+</tr>
+<tr>
+<td>Berkas dihapus di dalam folder lokal</td>
+<td>Berkas pasangan di Drive dipindah ke <strong>Sampah Google Drive</strong></td>
+</tr>
+<tr>
+<td>Subfolder lokal dihapus seluruhnya</td>
+<td>Folder pasangan di Drive dipindah ke <strong>Sampah</strong>, namun jadwal tetap siap bila folder dibuat lagi</td>
+</tr>
+<tr>
+<td>Folder induk <code>documents/</code> hilang atau izin dicabut</td>
+<td>Sinkron berhenti dan jadwal dinonaktifkan tanpa menyentuh isi Drive</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Aman dari Salah Hapus</p>
+<p>AutoSync memindahkan berkas yang dihapus ke <strong>Sampah Google Drive</strong>, bukan menghapusnya secara permanen, sehingga masih bisa dipulihkan dari Drive.</p>
+</div>
+<h2 id="id-putuskan-akun-dan-keamanan"><span class="h2-num">06</span><span class="h2-ico hi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="h2-txt">Putuskan Akun dan Keamanan</span><a class="anchor" href="#id-putuskan-akun-dan-keamanan">#</a></h2>
+<ul>
+<li>Ketuk tombol <strong>Putuskan akun</strong> di samping email lalu konfirmasi pada kotak dialog.</li>
+<li>Memutuskan akun hanya menghapus data akun dan token terenkripsi di perangkat; seluruh folder lokal dan berkas di Google Drive <strong>tetap utuh</strong>.</li>
+<li>AutoSync tidak menampilkan notifikasi latar yang mengganggu; hasil aksi ditampilkan lewat bilah pesan singkat di dalam aplikasi.</li>
+</ul>
+<h2 id="id-izin-tema-dan-bahasa"><span class="h2-num">07</span><span class="h2-ico hi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="h2-txt">Izin, Tema, dan Bahasa</span><a class="anchor" href="#id-izin-tema-dan-bahasa">#</a></h2>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Izin / Setelan</th>
+<th>Kegunaan</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet &amp; Status jaringan</td>
+<td>Mengakses layanan Google Drive dan memeriksa koneksi</td>
+<td><span class="st-pill st-ok">Otomatis</span></td>
+</tr>
+<tr>
+<td>Akses semua file</td>
+<td>Membaca subfolder <code>/storage/emulated/0/documents</code></td>
+<td><span class="st-pill st-ok">Otomatis</span></td>
+</tr>
+<tr>
+<td>Tema terang / gelap</td>
+<td>Mengikuti pengaturan sistem perangkat</td>
+<td><span class="st-pill st-ok">Otomatis</span></td>
+</tr>
+<tr>
+<td>Bahasa</td>
+<td>Otomatis <strong>Indonesia</strong> atau <strong>English</strong></td>
+<td><span class="st-pill st-ok">Otomatis</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="id-masalah-umum"><span class="h2-num">08</span><span class="h2-ico hi-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="h2-txt">Masalah Umum</span><a class="anchor" href="#id-masalah-umum">#</a></h2>
+<ul>
+<li><strong>Pesan tidak ada koneksi internet:</strong> pastikan Wi-Fi atau data seluler aktif lalu ulangi sinkron.</li>
+<li><strong>Daftar folder kosong:</strong> pastikan sudah membuat minimal satu subfolder (tanpa awalan titik) di dalam <code>/storage/emulated/0/documents</code>.</li>
+<li><strong>Otorisasi Google gagal atau dibatalkan:</strong> ketuk ulang <strong>Hubungkan Google Drive</strong> dan selesaikan pilihan akun.</li>
+<li><strong>Sesi akun kedaluwarsa:</strong> putuskan akun lalu hubungkan kembali agar token akses diperbarui.</li>
+<li><strong>Nama berkas tidak valid / ganda:</strong> pastikan tidak ada nama berkas ganda di folder yang sama atau karakter kontrol yang tidak didukung.</li>
+</ul></div><div class="l-en" lang="en"><h2 id="en-install-and-connect-google-drive"><span class="h2-num">01</span><span class="h2-ico hi-emerald" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span class="h2-txt">Install and Connect Google Drive</span><a class="anchor" href="#en-install-and-connect-google-drive">#</a></h2>
+<ol>
+<li>Download the installer from this page and open it to install.</li>
+<li>Open <strong>AutoSync</strong> and tap <strong>Connect Google Drive</strong>.</li>
+<li>Pick your Google account from the Android system dialog.</li>
+<li>Approve access limited to files created or managed by the app.</li>
+<li>Once connected, your active account email appears at the top of the home screen.</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></span>Single Active Account</p>
+<p>AutoSync displays one active Google account at a time. Access tokens are stored encrypted locally on your device.</p>
+</div>
+<h2 id="en-all-files-access-permission"><span class="h2-num">02</span><span class="h2-ico hi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="h2-txt">All Files Access Permission</span><a class="anchor" href="#en-all-files-access-permission">#</a></h2>
+<p>On <strong>Android 11 or newer</strong>, AutoSync needs <strong>All files access</strong> to read subfolders inside <code>/storage/emulated/0/documents</code>.</p>
+<ol>
+<li>When the permission banner appears, tap <strong>Open All files access</strong>.</li>
+<li>Toggle access on for <strong>AutoSync</strong>, then return to the app.</li>
+<li>Subfolders inside <code>documents</code> load automatically.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>If Permission Is Revoked</p>
+<p>If this permission is turned off while a schedule is active, AutoSync stops safely without changing or removing anything on Google Drive.</p>
+</div>
+<h2 id="en-how-one-way-mirroring-works"><span class="h2-num">03</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">How One-Way Mirroring Works</span><a class="anchor" href="#en-how-one-way-mirroring-works">#</a></h2>
+<p>AutoSync runs as a <strong>one-way mirror</strong> from your <strong>device to Google Drive</strong> (not two-way).</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Location</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local source</td>
+<td><code>/storage/emulated/0/documents/&lt;folder&gt;</code></td>
+<td>Subfolders only are listed</td>
+</tr>
+<tr>
+<td>Drive target</td>
+<td>Google Drive → <code>documents/&lt;folder&gt;</code></td>
+<td>Created automatically on first sync</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>Device → Google Drive</td>
+<td>Does not pull files back from Drive</td>
+</tr>
+<tr>
+<td>Hidden entries</td>
+<td>Leading dot (<code>.</code>)</td>
+<td>Skipped automatically and counted in summary</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>No Loose Root Files</p>
+<p>Files placed directly inside <code>documents/</code> outside a subfolder are not shown. Group files into subfolders to mirror them.</p>
+</div>
+<h2 id="en-manual-sync-and-weekly-schedule"><span class="h2-num">04</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Manual Sync and Weekly Schedule</span><a class="anchor" href="#en-manual-sync-and-weekly-schedule">#</a></h2>
+<p>Each subfolder row on the home screen provides two controls:</p>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sync now</strong></td>
+<td>Starts immediate mirroring with live percentage (<code>%</code>) progress and summary counts</td>
+</tr>
+<tr>
+<td><strong>Weekly schedule (calendar icon)</strong></td>
+<td>Enables automatic background mirroring every <strong>7 days</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Turning on the <strong>weekly schedule</strong> immediately queues one initial run when internet is available.</li>
+<li>If connectivity drops temporarily, background work retries automatically up to 3 times.</li>
+<li>Running a manual sync never disables an active weekly schedule.</li>
+</ul>
+<h2 id="en-changes-conflicts-and-trash-rules"><span class="h2-num">05</span><span class="h2-ico hi-indigo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span class="h2-txt">Changes, Conflicts, and Trash Rules</span><a class="anchor" href="#en-changes-conflicts-and-trash-rules">#</a></h2>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>AutoSync Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local and Drive files are identical</td>
+<td>Skipped automatically to save data</td>
+</tr>
+<tr>
+<td>New or modified local file</td>
+<td>Previous Drive copy (if any) moves to <strong>Trash</strong>, then the local file uploads</td>
+</tr>
+<tr>
+<td>File deleted inside a local folder</td>
+<td>Matching Drive file moves to <strong>Google Drive Trash</strong></td>
+</tr>
+<tr>
+<td>Entire local subfolder deleted</td>
+<td>Matching Drive folder moves to <strong>Trash</strong>; schedule stays ready if recreated</td>
+</tr>
+<tr>
+<td>Parent <code>documents/</code> missing or access revoked</td>
+<td>Sync stops and schedule disables without touching Google Drive</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title"><span class="adm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Safe From Accidental Deletion</p>
+<p>AutoSync sends removed items to <strong>Google Drive Trash</strong> instead of deleting permanently, so you can still restore them from Drive.</p>
+</div>
+<h2 id="en-disconnect-account-and-privacy"><span class="h2-num">06</span><span class="h2-ico hi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="h2-txt">Disconnect Account and Privacy</span><a class="anchor" href="#en-disconnect-account-and-privacy">#</a></h2>
+<ul>
+<li>Tap <strong>Disconnect</strong> beside your email and confirm in the dialog.</li>
+<li>Disconnecting only removes the local account entry and encrypted token; local folders and Google Drive files <strong>remain intact</strong>.</li>
+<li>AutoSync does not post background notifications; feedback appears inside the app via brief snackbar messages.</li>
+</ul>
+<h2 id="en-permissions-theme-and-language"><span class="h2-num">07</span><span class="h2-ico hi-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="h2-txt">Permissions, Theme, and Language</span><a class="anchor" href="#en-permissions-theme-and-language">#</a></h2>
+<div class="tabel-wrap"><table>
+<thead>
+<tr>
+<th>Permission / Setting</th>
+<th>Purpose</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet &amp; Network state</td>
+<td>Connects to Google Drive and checks availability</td>
+<td><span class="st-pill st-ok">Automatic</span></td>
+</tr>
+<tr>
+<td>All files access</td>
+<td>Reads subfolders inside <code>/storage/emulated/0/documents</code></td>
+<td><span class="st-pill st-ok">Automatic</span></td>
+</tr>
+<tr>
+<td>Light / dark theme</td>
+<td>Follows your system theme</td>
+<td><span class="st-pill st-ok">Automatic</span></td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Follows <strong>Indonesian</strong> or <strong>English</strong> automatically</td>
+<td><span class="st-pill st-ok">Automatic</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="en-troubleshooting"><span class="h2-num">08</span><span class="h2-ico hi-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="h2-txt">Troubleshooting</span><a class="anchor" href="#en-troubleshooting">#</a></h2>
+<ul>
+<li><strong>No internet connection message:</strong> turn on Wi-Fi or mobile data and retry.</li>
+<li><strong>Empty folder list:</strong> create at least one subfolder (without a leading dot) inside <code>/storage/emulated/0/documents</code>.</li>
+<li><strong>Google authorization failed or cancelled:</strong> tap <strong>Connect Google Drive</strong> again and finish selecting your account.</li>
+<li><strong>Expired session:</strong> disconnect and reconnect your account to refresh access.</li>
+<li><strong>Duplicate or invalid filenames:</strong> check for duplicate names in the same folder or unsupported control characters.</li>
+</ul></div></article><nav class="buku-nav" aria-label="Pagination"><button type="button" class="btn-page btn-prev"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span><span class="l-id" lang="id">Sebelumnya</span><span class="l-en" lang="en">Previous</span></button><span class="indikator-hal">—</span><button type="button" class="btn-page btn-next"><span class="l-id" lang="id">Berikutnya</span><span class="l-en" lang="en">Next</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></button></nav></section><div class="doc-bawah"><a href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span><span class="l-id" lang="id">Semua aplikasi</span><span class="l-en" lang="en">All apps</span></a><a href="#atas"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></span><span class="l-id" lang="id">Kembali ke atas</span><span class="l-en" lang="en">Back to top</span></a></div></div><aside class="toc-desktop" aria-label="Table of contents"><p class="side-judul"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span class="l-id" lang="id">Daftar isi</span><span class="l-en" lang="en">Contents</span></p><div class="l-id" lang="id"><div class="toc daftar-isi"><ol class="toc-ol"><li class="toc-bab"><a href="#id-pasang-dan-hubungkan-google-drive"><span class="toc-num">01</span><span class="toc-label">Pasang dan Hubungkan Google Drive</span></a></li><li class="toc-bab"><a href="#id-izin-akses-semua-file"><span class="toc-num">02</span><span class="toc-label">Izin Akses Semua File</span></a></li><li class="toc-bab"><a href="#id-cara-kerja-sinkron-satu-arah"><span class="toc-num">03</span><span class="toc-label">Cara Kerja Sinkron Satu Arah</span></a></li><li class="toc-bab"><a href="#id-sinkron-manual-dan-jadwal-mingguan"><span class="toc-num">04</span><span class="toc-label">Sinkron Manual dan Jadwal Mingguan</span></a></li><li class="toc-bab"><a href="#id-aturan-perubahan-konflik-dan-sampah"><span class="toc-num">05</span><span class="toc-label">Aturan Perubahan, Konflik, dan Sampah</span></a></li><li class="toc-bab"><a href="#id-putuskan-akun-dan-keamanan"><span class="toc-num">06</span><span class="toc-label">Putuskan Akun dan Keamanan</span></a></li><li class="toc-bab"><a href="#id-izin-tema-dan-bahasa"><span class="toc-num">07</span><span class="toc-label">Izin, Tema, dan Bahasa</span></a></li><li class="toc-bab"><a href="#id-masalah-umum"><span class="toc-num">08</span><span class="toc-label">Masalah Umum</span></a></li></ol></div></div><div class="l-en" lang="en"><div class="toc daftar-isi"><ol class="toc-ol"><li class="toc-bab"><a href="#en-install-and-connect-google-drive"><span class="toc-num">01</span><span class="toc-label">Install and Connect Google Drive</span></a></li><li class="toc-bab"><a href="#en-all-files-access-permission"><span class="toc-num">02</span><span class="toc-label">All Files Access Permission</span></a></li><li class="toc-bab"><a href="#en-how-one-way-mirroring-works"><span class="toc-num">03</span><span class="toc-label">How One-Way Mirroring Works</span></a></li><li class="toc-bab"><a href="#en-manual-sync-and-weekly-schedule"><span class="toc-num">04</span><span class="toc-label">Manual Sync and Weekly Schedule</span></a></li><li class="toc-bab"><a href="#en-changes-conflicts-and-trash-rules"><span class="toc-num">05</span><span class="toc-label">Changes, Conflicts, and Trash Rules</span></a></li><li class="toc-bab"><a href="#en-disconnect-account-and-privacy"><span class="toc-num">06</span><span class="toc-label">Disconnect Account and Privacy</span></a></li><li class="toc-bab"><a href="#en-permissions-theme-and-language"><span class="toc-num">07</span><span class="toc-label">Permissions, Theme, and Language</span></a></li><li class="toc-bab"><a href="#en-troubleshooting"><span class="toc-num">08</span><span class="toc-label">Troubleshooting</span></a></li></ol></div></div></aside></div>
 </main>
-<footer><div class="footer-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><rect x="210" y="210" width="372" height="372" rx="66" fill="none" stroke="#FFFFFF" stroke-width="96"/><rect x="442" y="442" width="372" height="372" rx="66" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="96"/></svg></span><div class="merek-teks"><a class="merek-nama" href="../">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><div class="footer-links"><a class="fl-home" href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="l-id" lang="id">Beranda</span><span class="l-en" lang="en">Home</span></a><a class="fl-home" href="../panduan/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></a><a class="fl-priv" href="../privacy.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></a><a class="fl-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>GitHub</a><a class="fl-mail" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>Email</a></div></div></footer>
+<footer><div class="footer-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="gold-mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF3B0"/><stop offset="50%" stop-color="#F5D061"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient></defs><rect x="200" y="200" width="380" height="380" rx="74" fill="none" stroke="url(#gold-mk)" stroke-width="96"/><rect x="444" y="444" width="380" height="380" rx="74" fill="none" stroke="#34D399" stroke-width="92"/><path class="spark" d="M810 130l24 62 62 24-62 24-24 62-24-62-62-24 62-24z" fill="#FFF3B0"/></svg></span><div class="merek-teks"><a class="merek-nama" href="../">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><div class="footer-links"><a class="fl-home" href="../"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="l-id" lang="id">Beranda</span><span class="l-en" lang="en">Home</span></a><a class="fl-home" href="../panduan/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></a><a class="fl-priv" href="../privacy.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></a><a class="fl-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>GitHub</a><a class="fl-mail" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>Email</a></div></div></footer>
 </body>
 </html>

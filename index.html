@@ -319,6 +319,103 @@ font-family:var(--mono);text-decoration:none;transition:all .12s}
   .hero{padding:24px 18px}
   .panduan{padding:20px 16px}
 }
+/* === Kilau Emas Metalik, Daftar Isi Bernomor & Paginasi Buku (~70% Layar) === */
+:root{
+  --gold:#C59B27;--gold-hi:#F5D76E;--gold-deep:#8C640B;
+  --gold-grad:linear-gradient(110deg,#8C640B 0%,#D4AF37 28%,#FFF1A8 48%,#D4AF37 68%,#059669 100%);
+  --gold-pill:linear-gradient(135deg,#FBF3CF 0%,#F5E09B 100%);
+  --gold-border:rgba(212,175,55,.42);
+}
+@media (prefers-color-scheme:dark){:root{
+  --gold:#F5D061;--gold-hi:#FFF3B0;--gold-deep:#B8860B;
+  --gold-grad:linear-gradient(110deg,#F5D061 0%,#FFF6C2 32%,#D4AF37 56%,#34D399 100%);
+  --gold-pill:linear-gradient(135deg,rgba(245,208,97,.22) 0%,rgba(212,175,55,.12) 100%);
+  --gold-border:rgba(245,208,97,.40);
+}}
+@keyframes goldSweep{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes sheen{0%{transform:translateX(-140%) skewX(-20deg)}100%{transform:translateX(220%) skewX(-20deg)}}
+@keyframes pageFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.accent-bar{height:4px;background:var(--gold-grad);background-size:260% 100%;animation:goldSweep 7s ease infinite}
+.merek-mark{position:relative;overflow:hidden;width:40px;height:40px;border-radius:12px;
+background:linear-gradient(135deg,#0B1120 0%,#064E3B 55%,#78550A 100%);
+border:1.5px solid var(--gold-border);padding:6px;
+box-shadow:0 4px 14px -4px rgba(212,175,55,.45),inset 0 1px 0 rgba(255,243,176,.5)}
+.merek-mark::after{content:"";position:absolute;inset:0;width:45%;
+background:linear-gradient(90deg,transparent,rgba(255,243,176,.65),transparent);
+animation:sheen 4.2s ease-in-out infinite}
+.merek-mark .spark{animation:twinkle 2.4s ease-in-out infinite;transform-origin:center}
+.merek-nama{background:var(--gold-grad);background-size:240% 100%;animation:goldSweep 6s ease infinite;
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:500;font-size:19px}
+.hero{border-color:var(--gold-border)}
+.hero-sparkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero>*:not(.hero-sparkles){position:relative;z-index:1}
+.hero h1 .grad{background:var(--gold-grad);background-size:240% 100%;animation:goldSweep 6s ease infinite;
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.app-icon{border:1.5px solid var(--gold-border);box-shadow:0 6px 18px -6px rgba(212,175,55,.35),0 4px 10px -4px rgba(15,23,42,.18)}
+.tombol,.btn-next{position:relative;overflow:hidden}
+.tombol::after,.btn-next::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,248,209,.45),transparent);
+animation:sheen 3.6s ease-in-out infinite;pointer-events:none}
+/* Penomoran bab h2 + Daftar isi bernomor 01, 02... & subbab berbutir */
+.h2-num{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);
+font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.04em;
+min-width:28px;height:26px;padding:0 7px;border-radius:7px;
+background:var(--gold-pill);color:var(--gold-deep);border:1px solid var(--gold-border);flex:0 0 auto}
+.daftar-isi .toc-ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.daftar-isi .toc-bab>a{display:flex;align-items:center;gap:8px;padding:6px 8px;margin-left:0;
+border:1px solid transparent;border-radius:9px;font-size:13px;font-weight:500;color:var(--text);
+letter-spacing:-.01em;transition:all .14s}
+.daftar-isi .toc-bab>a:hover{background:var(--surface-v);border-color:var(--gold-border)}
+.daftar-isi .toc-bab>a.aktif{background:var(--gold-pill);color:var(--gold-deep);
+border-color:var(--gold-border);box-shadow:0 2px 10px -4px rgba(212,175,55,.4)}
+.toc-num{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);
+font-size:10.5px;font-weight:500;font-variant-numeric:tabular-nums;min-width:22px;height:20px;
+padding:0 5px;border-radius:6px;background:var(--surface-v);color:var(--gold-deep);
+border:1px solid var(--gold-border);flex:0 0 auto}
+.daftar-isi .toc-bab>a.aktif .toc-num{background:var(--gold);color:#0B1120;border-color:transparent}
+.toc-label{line-height:1.3}
+.daftar-isi .toc-sub{list-style:none;margin:3px 0 6px 22px;padding:0 0 0 10px;
+border-left:1.5px dashed var(--gold-border)}
+.daftar-isi .toc-sub li{margin:3px 0}
+.daftar-isi .toc-sub a{display:flex;align-items:flex-start;gap:7px;padding:3px 6px;margin-left:0;
+border:0;border-radius:7px;font-size:12.5px;font-weight:400;color:var(--text2);line-height:1.35}
+.daftar-isi .toc-sub a::before{content:"•";color:var(--gold);font-size:14px;line-height:1.1;flex:0 0 auto}
+.daftar-isi .toc-sub a:hover{color:var(--text);background:var(--surface-v)}
+.daftar-isi .toc-sub a.aktif{color:var(--gold-deep);background:var(--gold-pill);font-weight:500}
+/* Buku Panduan — Jendela Paginasi ~70% Layar */
+.jendela-halaman{display:flex;flex-direction:column;gap:0}
+.buku-bar-atas{display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:10px 18px;background:var(--surface);border:1px solid var(--outline);border-bottom:0;
+border-radius:18px 18px 0 0;font-size:12px;color:var(--text2)}
+.buku-status{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-variant-numeric:tabular-nums;
+font-size:11.5px;color:var(--gold-deep);font-weight:500}
+.buku-status .ico{width:14px;height:14px;color:var(--gold)}
+.rel-kemajuan{height:4px;background:var(--surface-v);overflow:hidden;border-left:1px solid var(--outline);border-right:1px solid var(--outline)}
+.rel-isi{height:100%;width:0%;background:var(--gold-grad);background-size:200% 100%;
+animation:goldSweep 5s ease infinite;transition:width .28s ease}
+.jendela-halaman .panduan{border-radius:0;border-top:0;border-bottom:0;min-height:42vh}
+.halaman-blok.tersembunyi{display:none!important}
+.halaman-blok.muncul{animation:pageFade .24s ease}
+.buku-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+padding:14px 18px;background:var(--surface);border:1px solid var(--outline);border-top:1px solid var(--gold-border);
+border-radius:0 0 18px 18px;box-shadow:var(--shadow-sm)}
+.btn-page{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:11px;
+font-family:var(--sans);font-size:13.5px;font-weight:500;cursor:pointer;border:1px solid var(--outline);
+background:var(--bg);color:var(--text);transition:all .15s}
+.btn-page .ico{width:15px;height:15px}
+.btn-page:hover:not(:disabled){border-color:var(--gold);color:var(--gold-deep)}
+.btn-page:disabled{opacity:.4;cursor:not-allowed}
+.btn-next{background:linear-gradient(135deg,#064E3B 0%,#059669 45%,#C59B27 100%);
+color:#FFFFFF;border-color:transparent;box-shadow:0 6px 18px -6px rgba(197,155,39,.5)}
+.btn-next:hover:not(:disabled){filter:brightness(1.07);color:#FFFFFF;transform:translateY(-1px)}
+.indikator-hal{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;
+padding:5px 12px;border-radius:999px;background:var(--gold-pill);color:var(--gold-deep);
+border:1px solid var(--gold-border)}
+@media (prefers-reduced-motion:reduce){
+  .accent-bar,.merek-mark::after,.merek-mark .spark,.merek-nama,.hero h1 .grad,
+  .tombol::after,.btn-next::after,.rel-isi,.halaman-blok.muncul{animation:none!important}
+}
 /* Dua bahasa: tampilkan sesuai bahasa perangkat. Default (tanpa JS) Inggris. */
 html:not([data-l="id"]) .l-id{display:none!important}
 html[data-l="id"] .l-en{display:none!important}
@@ -340,28 +437,194 @@ html[data-l="id"] .l-en{display:none!important}
   window.addEventListener('languagechange',terapkan);
   window.addEventListener('pageshow',terapkan);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)terapkan();});
-  function initUI(){
-    // Scroll spy Daftar isi.
-    var desktop=document.querySelector('.toc-desktop');
-    if(desktop){
-      function update(){
-        var b=root.getAttribute('data-l')||'en';
-        var panel=desktop.querySelector('.l-'+b);
-        if(!panel)return;
-        var items=[].slice.call(panel.querySelectorAll('a[href^="#"]'));
-        var y=window.scrollY+110;
-        var aktif=null;
-        for(var i=0;i<items.length;i++){
-          var el=document.getElementById(items[i].getAttribute('href').slice(1));
-          if(el&&el.getBoundingClientRect().top+window.scrollY<=y)aktif=items[i];
-        }
-        if(!aktif&&items.length)aktif=items[0];
-        items.forEach(function(a){a.classList.toggle('aktif',a===aktif);});
-      }
-      window.addEventListener('scroll',update,{passive:true});
-      window.addEventListener('languagechange',update);
-      update();
+
+  function initSparkles(){
+    var hero=document.querySelector('.hero');
+    if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var c=document.createElement('canvas');
+    c.className='hero-sparkles';
+    c.setAttribute('aria-hidden','true');
+    hero.insertBefore(c,hero.firstChild);
+    var ctx=c.getContext('2d');
+    if(!ctx)return;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=0,h=0;
+    function resize(){
+      w=hero.clientWidth;h=hero.clientHeight;
+      c.width=w*dpr;c.height=h*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
     }
+    resize();
+    window.addEventListener('resize',resize);
+    var pts=[];
+    for(var i=0;i<26;i++){
+      pts.push({
+        x:Math.random()*w,y:Math.random()*h,
+        r:1.2+Math.random()*2.4,
+        vy:0.18+Math.random()*0.42,
+        vx:(Math.random()-0.5)*0.22,
+        a:Math.random()*Math.PI*2,
+        da:0.015+Math.random()*0.03,
+        em:i%4===0
+      });
+    }
+    function tick(){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<pts.length;i++){
+        var p=pts[i];
+        p.y-=p.vy;p.x+=p.vx;p.a+=p.da;
+        if(p.y<-8){p.y=h+8;p.x=Math.random()*w;}
+        if(p.x<-8)p.x=w+8;
+        if(p.x>w+8)p.x=-8;
+        var op=0.22+0.55*(0.5+0.5*Math.sin(p.a));
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.a*0.5);
+        ctx.fillStyle=p.em?'rgba(16,185,129,'+(op*0.65)+')':'rgba(212,175,55,'+op+')';
+        ctx.beginPath();
+        ctx.moveTo(0,-p.r*1.6);ctx.lineTo(p.r*0.7,0);
+        ctx.lineTo(0,p.r*1.6);ctx.lineTo(-p.r*0.7,0);
+        ctx.closePath();ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function initBuku(){
+    var jendela=document.querySelector('.jendela-halaman');
+    if(!jendela)return;
+    var btnPrev=jendela.querySelector('.btn-prev');
+    var btnNext=jendela.querySelector('.btn-next');
+    var labelHal=jendela.querySelector('.indikator-hal');
+    var statusAtas=jendela.querySelector('.buku-status-txt');
+    var relIsi=jendela.querySelector('.rel-isi');
+    var panduan=jendela.querySelector('.panduan');
+    var pages=[], cur=0, anchorMap={}, activeLang='';
+
+    function isHeading(el){
+      return el && (el.tagName==='H2'||el.tagName==='H3');
+    }
+
+    function ukurDanBagi(targetId){
+      var b=root.getAttribute('data-l')||'en';
+      activeLang=b;
+      var container=panduan.querySelector('.l-'+b);
+      if(!container)return;
+      var children=[].slice.call(container.children);
+      if(!children.length)return;
+      children.forEach(function(el){
+        el.classList.add('halaman-blok');
+        el.classList.remove('tersembunyi','muncul');
+      });
+      var batas=Math.max(300,Math.round(window.innerHeight*0.70));
+      pages=[];anchorMap={};
+      var group=[], acc=0;
+      for(var i=0;i<children.length;i++){
+        var el=children[i];
+        var h=el.getBoundingClientRect().height+12;
+        var nextH=(i+1<children.length&&isHeading(el))?(children[i+1].getBoundingClientRect().height+12):0;
+        var mulaiBaru=false;
+        if(group.length>0){
+          if(acc+h>batas)mulaiBaru=true;
+          else if(isHeading(el)&&acc+h+Math.min(nextH,260)>batas)mulaiBaru=true;
+        }
+        if(mulaiBaru){
+          pages.push(group);group=[];acc=0;
+        }
+        group.push(el);acc+=h;
+      }
+      if(group.length)pages.push(group);
+      pages.forEach(function(pg,idx){
+        pg.forEach(function(el){
+          if(el.id)anchorMap[el.id]=idx;
+          var nested=el.querySelectorAll('[id]');
+          for(var j=0;j<nested.length;j++)anchorMap[nested[j].id]=idx;
+        });
+      });
+      if(targetId&&anchorMap[targetId]!==undefined)cur=anchorMap[targetId];
+      if(cur>=pages.length)cur=pages.length-1;
+      if(cur<0)cur=0;
+      tampil(cur,false);
+    }
+
+    function updateTocHighlight(pg){
+      var b=activeLang||root.getAttribute('data-l')||'en';
+      var ids={};
+      pg.forEach(function(el){
+        if(el.id)ids[el.id]=true;
+        var hs=el.querySelectorAll('[id]');
+        for(var j=0;j<hs.length;j++)ids[hs[j].id]=true;
+      });
+      var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+      var firstHit=null;
+      links.forEach(function(a){
+        var id=a.getAttribute('href').slice(1);
+        var hit=!!ids[id];
+        if(hit&&!firstHit)firstHit=id;
+        a.classList.toggle('aktif',hit);
+      });
+    }
+
+    function tampil(idx,scrollTop){
+      if(!pages.length)return;
+      cur=Math.max(0,Math.min(idx,pages.length-1));
+      pages.forEach(function(pg,p){
+        pg.forEach(function(el){
+          var show=(p===cur);
+          el.classList.toggle('tersembunyi',!show);
+          el.classList.toggle('muncul',show);
+        });
+      });
+      var total=pages.length;
+      var txt=(activeLang==='id')?('Halaman '+(cur+1)+' dari '+total):('Page '+(cur+1)+' of '+total);
+      if(labelHal)labelHal.textContent=txt;
+      if(statusAtas)statusAtas.textContent=txt;
+      if(relIsi)relIsi.style.width=((cur+1)/total*100).toFixed(1)+'%';
+      if(btnPrev)btnPrev.disabled=(cur===0);
+      if(btnNext)btnNext.disabled=(cur>=total-1);
+      updateTocHighlight(pages[cur]);
+      if(scrollTop){
+        var top=jendela.getBoundingClientRect().top+window.scrollY-78;
+        if(window.scrollY>top+20||window.scrollY<top-120)window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+      }
+    }
+
+    if(btnPrev)btnPrev.addEventListener('click',function(){tampil(cur-1,true);});
+    if(btnNext)btnNext.addEventListener('click',function(){tampil(cur+1,true);});
+    document.addEventListener('click',function(ev){
+      var a=ev.target.closest&&ev.target.closest('.toc a[href^="#"], .panduan a.anchor[href^="#"]');
+      if(!a)return;
+      var id=a.getAttribute('href').slice(1);
+      if(anchorMap[id]!==undefined){
+        ev.preventDefault();
+        tampil(anchorMap[id],true);
+        var det=a.closest('details.toc-mobile');
+        if(det)det.removeAttribute('open');
+        var target=document.getElementById(id);
+        if(target)setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'nearest'});},60);
+      }
+    });
+    document.addEventListener('keydown',function(ev){
+      var tag=(ev.target&&ev.target.tagName)||'';
+      if(tag==='INPUT'||tag==='TEXTAREA'||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+      if(ev.key==='ArrowRight'&&cur<pages.length-1)tampil(cur+1,true);
+      else if(ev.key==='ArrowLeft'&&cur>0)tampil(cur-1,true);
+    });
+    var rt=null;
+    window.addEventListener('resize',function(){
+      clearTimeout(rt);
+      rt=setTimeout(function(){ukurDanBagi(null);},180);
+    });
+    window.addEventListener('languagechange',function(){setTimeout(function(){ukurDanBagi(null);},20);});
+    var h0=(location.hash||'').replace(/^#/,'')||null;
+    ukurDanBagi(h0);
+  }
+
+  function initUI(){
+    initSparkles();
+    initBuku();
     // Filter cari aplikasi instan di beranda.
     var cari=document.getElementById('cari-app');
     if(cari){
@@ -386,9 +649,9 @@ html[data-l="id"] .l-en{display:none!important}
 
 </head>
 <body>
-<div class="accent-bar"></div><header class="topbar"><div class="topbar-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><rect x="210" y="210" width="372" height="372" rx="66" fill="none" stroke="#FFFFFF" stroke-width="96"/><rect x="442" y="442" width="372" height="372" rx="66" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="96"/></svg></span><div class="merek-teks"><a class="merek-nama" href="./">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><nav class="nav"><a class="nav-apps" href="./" title="Apps"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Aplikasi</span><span class="l-en" lang="en">Apps</span></span></a><a class="nav-guide" href="./panduan/" title="Guide"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></span></a><a class="nav-priv" href="./privacy.html" title="Privacy"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></span></a><a class="nav-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener" title="GitHub"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span><span class="nav-txt">GitHub</span></a></nav></div></header>
+<div class="accent-bar"></div><header class="topbar"><div class="topbar-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="gold-mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF3B0"/><stop offset="50%" stop-color="#F5D061"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient></defs><rect x="200" y="200" width="380" height="380" rx="74" fill="none" stroke="url(#gold-mk)" stroke-width="96"/><rect x="444" y="444" width="380" height="380" rx="74" fill="none" stroke="#34D399" stroke-width="92"/><path class="spark" d="M810 130l24 62 62 24-62 24-24 62-24-62-62-24 62-24z" fill="#FFF3B0"/></svg></span><div class="merek-teks"><a class="merek-nama" href="./">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><nav class="nav"><a class="nav-apps" href="./" title="Apps"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Aplikasi</span><span class="l-en" lang="en">Apps</span></span></a><a class="nav-guide" href="./panduan/" title="Guide"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></span></a><a class="nav-priv" href="./privacy.html" title="Privacy"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="nav-txt"><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></span></a><a class="nav-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener" title="GitHub"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span><span class="nav-txt">GitHub</span></a></nav></div></header>
 <main id="atas">
-<section class="hero"><div class="hero-kicker"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></span><span class="l-id" lang="id">Ringan, bersih, tanpa pelacak</span><span class="l-en" lang="en">Lightweight, clean, zero trackers</span></div><h1><span class="grad">runee.fun</span></h1><p><span class="l-id" lang="id">Aplikasi kecil untuk satu tujuan — lengkap dengan ikon asli, panduan terstruktur, dan unduhan langsung.</span><span class="l-en" lang="en">Small apps built for one purpose each — with real icons, structured guides, and direct downloads.</span></p><div class="hero-chips"><span class="chip c-emerald"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android 8+</span><span class="chip c-indigo"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span class="l-id" lang="id">Ringan & cepat</span><span class="l-en" lang="en">Fast & lightweight</span></span><span class="chip c-sky"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="l-id" lang="id">Bahasa otomatis ID/EN</span><span class="l-en" lang="en">Auto ID/EN language</span></span><span class="chip c-violet"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><span class="l-id" lang="id">Terang & gelap</span><span class="l-en" lang="en">Light & dark</span></span><span class="chip c-amber"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Panduan & tabel otomatis</span><span class="l-en" lang="en">Guides & auto tables</span></span></div><div class="hero-cta-row"><a class="tombol-ghost" href="panduan/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Baca Panduan Umum</span><span class="l-en" lang="en">Read General Guide</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a><a class="tombol-ghost" href="privacy.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="l-id" lang="id">Kebijakan Privasi</span><span class="l-en" lang="en">Privacy Policy</span></a></div></section><div class="toolbar"><h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="l-id" lang="id">Aplikasi (3)</span><span class="l-en" lang="en">Apps (3)</span></h2><div class="search-wrap"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input id="cari-app" class="search-input" type="search" placeholder="Cari aplikasi / Search apps..." aria-label="Search apps"></div></div><section class="grid"><a class="kartu" style="--app-accent:#0D9488;--app-soft:#F0FDFA;--app-grad:linear-gradient(135deg,#0D9488,#0284C7)" href="autosync/"><div class="kartu-top"><img class="app-icon" src="autosync/icon.png" alt="AutoSync icon" loading="lazy"><div class="kartu-meta"><strong>AutoSync</strong><div class="badges"><span class="badge b-app"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>v1.0.18</span><span class="badge b-android"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android</span></div></div></div><p class="kartu-desc"><span class="l-id" lang="id">Sinkron dan mirror otomatis folder perangkat ke Google Drive.</span><span class="l-en" lang="en">Automatically sync and mirror device folders to Google Drive.</span></p><div class="kartu-foot"><span class="l-id" lang="id">Unduh & panduan</span><span class="l-en" lang="en">Download & guide</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a><a class="kartu" style="--app-accent:#4F46E5;--app-soft:#EEF2FF;--app-grad:linear-gradient(135deg,#4F46E5,#7C3AED)" href="keyboard/"><div class="kartu-top"><img class="app-icon" src="keyboard/icon.png" alt="Keyboard icon" loading="lazy"><div class="kartu-meta"><strong>Keyboard</strong><div class="badges"><span class="badge b-app"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>v1.0.92</span><span class="badge b-android"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android</span></div></div></div><p class="kartu-desc"><span class="l-id" lang="id">Keyboard Android ringan dengan tombol Ctrl, papan klip, kamus pribadi, kode OTP, dan cadangan terenkripsi di perangkat.</span><span class="l-en" lang="en">A light Android keyboard with a Ctrl key, clipboard history, a personal dictionary, OTP codes, and encrypted local backup.</span></p><div class="kartu-foot"><span class="l-id" lang="id">Unduh & panduan</span><span class="l-en" lang="en">Download & guide</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a><a class="kartu" style="--app-accent:#D97706;--app-soft:#FFFBEB;--app-grad:linear-gradient(135deg,#D97706,#EA580C)" href="inspect/"><div class="kartu-top"><img class="app-icon" src="inspect/icon.png" alt="Inspect icon" loading="lazy"><div class="kartu-meta"><strong>Inspect</strong><div class="badges"><span class="badge b-app"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>v1.0.47</span><span class="badge b-android"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android</span></div></div></div><p class="kartu-desc"><span class="l-id" lang="id">Penjelajah Markdown dan JSON GitHub, ruang kerja, bookmark, dan chat agen.</span><span class="l-en" lang="en">GitHub Markdown and JSON browser, workspace spaces, bookmarks, and agent chat.</span></p><div class="kartu-foot"><span class="l-id" lang="id">Unduh & panduan</span><span class="l-en" lang="en">Download & guide</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a></section><p id="kosong-cari" class="kosong-cari"><span class="l-id" lang="id">Tidak ada aplikasi yang cocok.</span><span class="l-en" lang="en">No matching apps found.</span></p><section class="overview-box"><div class="overview-head"><h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span class="l-id" lang="id">Ringkasan Rilis & Status</span><span class="l-en" lang="en">Release & Status Overview</span></h2><a class="tombol-ghost" href="panduan/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Panduan lengkap</span><span class="l-en" lang="en">Full guide</span></a></div><div class="l-id" lang="id"><div class="tabel-wrap"><table>
+<section class="hero"><div class="hero-kicker"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg></span><span class="l-id" lang="id">Ringan, bersih, tanpa pelacak</span><span class="l-en" lang="en">Lightweight, clean, zero trackers</span></div><h1><span class="grad">runee.fun</span></h1><p><span class="l-id" lang="id">Aplikasi kecil untuk satu tujuan — lengkap dengan ikon asli, panduan terstruktur, dan unduhan langsung.</span><span class="l-en" lang="en">Small apps built for one purpose each — with real icons, structured guides, and direct downloads.</span></p><div class="hero-chips"><span class="chip c-emerald"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android 8+</span><span class="chip c-indigo"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span class="l-id" lang="id">Ringan & cepat</span><span class="l-en" lang="en">Fast & lightweight</span></span><span class="chip c-sky"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="l-id" lang="id">Bahasa otomatis ID/EN</span><span class="l-en" lang="en">Auto ID/EN language</span></span><span class="chip c-violet"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span><span class="l-id" lang="id">Terang & gelap</span><span class="l-en" lang="en">Light & dark</span></span><span class="chip c-amber"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Panduan & tabel otomatis</span><span class="l-en" lang="en">Guides & auto tables</span></span></div><div class="hero-cta-row"><a class="tombol-ghost" href="panduan/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Baca Panduan Umum</span><span class="l-en" lang="en">Read General Guide</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a><a class="tombol-ghost" href="privacy.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="l-id" lang="id">Kebijakan Privasi</span><span class="l-en" lang="en">Privacy Policy</span></a></div></section><div class="toolbar"><h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="l-id" lang="id">Aplikasi (3)</span><span class="l-en" lang="en">Apps (3)</span></h2><div class="search-wrap"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input id="cari-app" class="search-input" type="search" placeholder="Cari aplikasi / Search apps..." aria-label="Search apps"></div></div><section class="grid"><a class="kartu" style="--app-accent:#0D9488;--app-soft:#F0FDFA;--app-grad:linear-gradient(135deg,#0D9488,#0284C7)" href="autosync/"><div class="kartu-top"><img class="app-icon" src="autosync/icon.png" alt="AutoSync icon" loading="lazy"><div class="kartu-meta"><strong>AutoSync</strong><div class="badges"><span class="badge b-app"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>v1.0.18</span><span class="badge b-android"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android</span></div></div></div><p class="kartu-desc"><span class="l-id" lang="id">Sinkron dan mirror otomatis satu arah folder perangkat ke Google Drive.</span><span class="l-en" lang="en">Automatically sync and mirror device folders one-way to Google Drive.</span></p><div class="kartu-foot"><span class="l-id" lang="id">Unduh & panduan</span><span class="l-en" lang="en">Download & guide</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a><a class="kartu" style="--app-accent:#4F46E5;--app-soft:#EEF2FF;--app-grad:linear-gradient(135deg,#4F46E5,#7C3AED)" href="keyboard/"><div class="kartu-top"><img class="app-icon" src="keyboard/icon.png" alt="Keyboard icon" loading="lazy"><div class="kartu-meta"><strong>Keyboard</strong><div class="badges"><span class="badge b-app"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>v1.0.92</span><span class="badge b-android"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android</span></div></div></div><p class="kartu-desc"><span class="l-id" lang="id">Keyboard Android ringan dengan tombol Ctrl, papan klip, kamus pribadi, kode OTP, passkey, AI teks, dan cadangan terenkripsi di perangkat.</span><span class="l-en" lang="en">A light Android keyboard with a Ctrl key, clipboard history, a personal dictionary, OTP codes, passkeys, text AI, and encrypted local backup.</span></p><div class="kartu-foot"><span class="l-id" lang="id">Unduh & panduan</span><span class="l-en" lang="en">Download & guide</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a><a class="kartu" style="--app-accent:#D97706;--app-soft:#FFFBEB;--app-grad:linear-gradient(135deg,#D97706,#EA580C)" href="inspect/"><div class="kartu-top"><img class="app-icon" src="inspect/icon.png" alt="Inspect icon" loading="lazy"><div class="kartu-meta"><strong>Inspect</strong><div class="badges"><span class="badge b-app"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>v1.0.47</span><span class="badge b-android"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.52 9.48l1.64-2.85a.5.5 0 0 0-.87-.5l-1.68 2.91a10.42 10.42 0 0 0-9.22 0L5.71 6.13a.5.5 0 0 0-.87.5l1.64 2.85A9.47 9.47 0 0 0 2 17h20a9.47 9.47 0 0 0-4.48-7.52ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg></span>Android</span></div></div></div><p class="kartu-desc"><span class="l-id" lang="id">Penjelajah Markdown dan JSON, ruang kerja, bookmark, dan chat agen.</span><span class="l-en" lang="en">Markdown and JSON browser, workspace spaces, bookmarks, and agent chat.</span></p><div class="kartu-foot"><span class="l-id" lang="id">Unduh & panduan</span><span class="l-en" lang="en">Download & guide</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></a></section><p id="kosong-cari" class="kosong-cari"><span class="l-id" lang="id">Tidak ada aplikasi yang cocok.</span><span class="l-en" lang="en">No matching apps found.</span></p><section class="overview-box"><div class="overview-head"><h2><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span class="l-id" lang="id">Ringkasan Rilis & Status</span><span class="l-en" lang="en">Release & Status Overview</span></h2><a class="tombol-ghost" href="panduan/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Panduan lengkap</span><span class="l-en" lang="en">Full guide</span></a></div><div class="l-id" lang="id"><div class="tabel-wrap"><table>
 <thead>
 <tr>
 <th>Aplikasi</th>
@@ -448,6 +711,6 @@ html[data-l="id"] .l-en{display:none!important}
 </tbody>
 </table></div></div></section>
 </main>
-<footer><div class="footer-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><rect x="210" y="210" width="372" height="372" rx="66" fill="none" stroke="#FFFFFF" stroke-width="96"/><rect x="442" y="442" width="372" height="372" rx="66" fill="none" stroke="rgba(255,255,255,.78)" stroke-width="96"/></svg></span><div class="merek-teks"><a class="merek-nama" href="./">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><div class="footer-links"><a class="fl-home" href="./"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="l-id" lang="id">Beranda</span><span class="l-en" lang="en">Home</span></a><a class="fl-home" href="./panduan/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></a><a class="fl-priv" href="./privacy.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></a><a class="fl-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>GitHub</a><a class="fl-mail" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>Email</a></div></div></footer>
+<footer><div class="footer-inner"><div class="merek"><span class="merek-mark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="gold-mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF3B0"/><stop offset="50%" stop-color="#F5D061"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient></defs><rect x="200" y="200" width="380" height="380" rx="74" fill="none" stroke="url(#gold-mk)" stroke-width="96"/><rect x="444" y="444" width="380" height="380" rx="74" fill="none" stroke="#34D399" stroke-width="92"/><path class="spark" d="M810 130l24 62 62 24-62 24-24 62-24-62-62-24 62-24z" fill="#FFF3B0"/></svg></span><div class="merek-teks"><a class="merek-nama" href="./">runee.fun</a><a class="merek-by" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>by abdulkarim94786@gmail.com</a></div></div><div class="footer-links"><a class="fl-home" href="./"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="l-id" lang="id">Beranda</span><span class="l-en" lang="en">Home</span></a><a class="fl-home" href="./panduan/"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="l-id" lang="id">Panduan</span><span class="l-en" lang="en">Guide</span></a><a class="fl-priv" href="./privacy.html"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="l-id" lang="id">Privasi</span><span class="l-en" lang="en">Privacy</span></a><a class="fl-gh" href="https://github.com/chucklebytes482" target="_blank" rel="noopener"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>GitHub</a><a class="fl-mail" href="mailto:abdulkarim94786@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg></span>Email</a></div></div></footer>
 </body>
 </html>
